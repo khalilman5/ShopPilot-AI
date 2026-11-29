@@ -36,14 +36,16 @@ class SalesDataset(BaseDataset):
     ShopPilot AI Tabular Dataset for Sales Forecasting.
 
     Features:
-    - Numerical features: units_sold_last_7_days, units_sold_last_30_days,
-      units_sold_last_90_days, price, freight_value.
+    - Numerical features: sales in the latest three consecutive 7-day periods,
+      units_sold_last_30_days, units_sold_last_90_days, price, freight_value.
     - Categorical features: product_category_name (integer encoded).
     - Target: units_sold_next_7_days.
     """
 
     NUMERICAL_COLS = [
         "units_sold_last_7_days",
+        "units_sold_8_to_14_days_ago",
+        "units_sold_15_to_21_days_ago",
         "units_sold_last_30_days",
         "units_sold_last_90_days",
         "price",

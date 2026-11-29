@@ -178,6 +178,13 @@ print("  last_7  ...", end=" ", flush=True)
 arr_last7  = rolling_sum_numpy(arr, 7,  "back")
 print(f"done [{time.time()-t0:.1f}s]")
 
+# Consecutive seven-day buckets before the prediction date:
+# previous week [T-14, T-7), and the week before that [T-21, T-14).
+arr_8_to_14 = np.zeros_like(arr_last7)
+arr_15_to_21 = np.zeros_like(arr_last7)
+arr_8_to_14[7:] = arr_last7[:-7]
+arr_15_to_21[14:] = arr_last7[:-14]
+
 print("  last_30 ...", end=" ", flush=True)
 arr_last30 = rolling_sum_numpy(arr, 30, "back")
 print(f"done [{time.time()-t0:.1f}s]")
@@ -207,6 +214,8 @@ print(f"  Prediction dates: {len(pred_idx):,}")
 
 # Slice matrices to prediction dates
 sl7  = arr_last7 [pred_idx]   # (n_pred, n_prods)
+sl8_14 = arr_8_to_14[pred_idx]
+sl15_21 = arr_15_to_21[pred_idx]
 sl30 = arr_last30[pred_idx]
 sl90 = arr_last90[pred_idx]
 sn7  = arr_next7 [pred_idx]
@@ -224,6 +233,8 @@ print("\n=== Step 8 | Flatten to long format ===")
 dates_col = np.repeat(pred_dates_arr, n_prods)        # (n_pred * n_prods,)
 prods_col = np.tile(np.array(all_prods), n_pred)      # (n_pred * n_prods,)
 l7_col    = sl7.ravel()
+l8_14_col = sl8_14.ravel()
+l15_21_col = sl15_21.ravel()
 l30_col   = sl30.ravel()
 l90_col   = sl90.ravel()
 n7_col    = sn7.ravel()
@@ -232,6 +243,8 @@ dataset = pd.DataFrame({
     "product_id":              prods_col,
     "prediction_date":         dates_col,
     "units_sold_last_7_days":  l7_col,
+    "units_sold_8_to_14_days_ago": l8_14_col,
+    "units_sold_15_to_21_days_ago": l15_21_col,
     "units_sold_last_30_days": l30_col,
     "units_sold_last_90_days": l90_col,
     "units_sold_next_7_days":  n7_col,
@@ -393,6 +406,8 @@ final_cols = [
     "product_id",
     "prediction_date",
     "units_sold_last_7_days",
+    "units_sold_8_to_14_days_ago",
+    "units_sold_15_to_21_days_ago",
     "units_sold_last_30_days",
     "units_sold_last_90_days",
     "price",

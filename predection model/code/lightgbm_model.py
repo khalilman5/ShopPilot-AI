@@ -4,8 +4,8 @@ code/lightgbm_model.py
 ShopPilot AI - LightGBM Model for Sales Prediction
 
 Features:
-- Numeric: units_sold_last_7_days, units_sold_last_30_days,
-           units_sold_last_90_days, price, freight_value
+- Numeric: sales in the latest three consecutive 7-day periods,
+           units_sold_last_30_days, units_sold_last_90_days, price, freight_value
 - Categorical: product_category_name
 - Excluded: product_id, prediction_date
 - Target: units_sold_next_7_days
@@ -31,6 +31,8 @@ class SalesLightGBM:
 
     NUMERICAL_FEATURES: List[str] = [
         "units_sold_last_7_days",
+        "units_sold_8_to_14_days_ago",
+        "units_sold_15_to_21_days_ago",
         "units_sold_last_30_days",
         "units_sold_last_90_days",
         "price",
@@ -110,7 +112,7 @@ class SalesLightGBM:
         cat_dtype = pd.CategoricalDtype(categories=self.category_categories_, ordered=False)
         df_copy["product_category_name"] = df_copy["product_category_name"].astype(cat_dtype)
 
-        # Features X: only the 6 defined features
+        # Features X: only the explicitly defined model features
         X = df_copy[self.feature_names]
 
         # Target y
