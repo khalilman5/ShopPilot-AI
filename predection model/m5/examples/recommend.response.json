@@ -1,0 +1,13 @@
+{
+  "advice": "Verify the supplier can deliver before the week starts to ensure timely replenishment. This prevents stockouts and meets expected sales.",
+  "model": "qwen2.5:7b",
+  "plan": {
+    "available": 6,
+    "packs": 10,
+    "quantity": 10,
+    "remaining": 3.0090576134355462
+  },
+  "priority": "delivery",
+  "source": "ollama",
+  "wording": "generated"
+}

@@ -1,0 +1,60 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ShopPilot AI · Demand forecast</title>
+<link rel="stylesheet" href="/web/style.css"><script defer src="/web/app.js"></script>
+</head>
+<body>
+<header><div class="wrap top">
+<a class="brand" href="/" aria-label="ShopPilot home"><svg width="36" height="36" viewBox="0 0 38 38"><rect x="1" y="1" width="36" height="36" rx="11" fill="#203353"/><path d="M6 16 31 7 21 32 17 21 6 16" fill="white"/><path d="M17 21 31 7 21 32z" fill="#ff904b"/><path d="M9 28 13 24M7 23 9 21" stroke="white" stroke-linecap="round" stroke-width="2"/></svg>ShopPilot <b>AI</b></a>
+<nav><button id="one" class="tab selected"><i data-icon="chart"></i>Forecast</button><button class="tab" id="all"><i data-icon="grid"></i>All products</button></nav>
+<div class="tools"><span class="online"><em></em>Local model</span><button id="export" class="outline"><i data-icon="download"></i>Export</button><button id="upload" class="solid"><i data-icon="upload"></i>Import CSV</button></div>
+</div></header>
+<main class="wrap">
+<div class="titlebar"><div class="title"><h1 id="heading">Demand forecast</h1><button class="badge" id="source" title="Choose sales data"><i data-icon="db"></i><span id="dataset">M5 sample</span><i data-icon="down"></i></button></div>
+<div class="selectors"><label class="select"><i data-icon="store"></i><select aria-label="Store" id="store"></select><i data-icon="down"></i></label><label class="select"><i data-icon="cube"></i><select aria-label="Product" id="item"></select><i data-icon="down"></i></label></div></div>
+<div id="loading" role="status">Loading your local forecast…</div>
+<section id="single" hidden>
+<article class="panel prediction">
+<div class="spread"><div class="eyebrow"><i data-icon="calendar"></i><span id="period"></span></div><button class="link" id="edit"><i data-icon="pen"></i>Edit sales</button></div>
+<div class="value"><strong id="units"></strong><span>units</span><div id="comparison"></div></div>
+<div class="spread chartbar"><div class="legend"><span><b></b>Sales history</span><span><b></b>Forecast</span></div><div class="range"><button id="six">6W</button><button id="twelve" class="current">12W</button></div></div>
+<div id="plot"></div>
+</article>
+<article class="panel reasons">
+<div class="spread"><h2><i data-icon="spark"></i>Why this forecast?</h2><button id="more" class="link">All factors <i data-icon="arrow"></i></button></div>
+<div id="drivers"></div>
+<p id="explanation"></p>
+</article>
+<article class="panel inventory">
+<div class="spread"><h2><i data-icon="layers"></i>Restock planner</h2><button id="reset" class="link" title="Reset inventory inputs"><i data-icon="reset"></i>Reset</button></div>
+<div class="advice" aria-live="polite">
+<div><small>Suggested order</small><div><strong id="qty">—</strong> units</div><span id="packs"></span></div>
+<img alt="" src="/web/boxes.svg"></div>
+<div class="spread scenario"><h3>Inventory inputs</h3><span>What-if scenario</span></div>
+<div id="fields"></div>
+<p id="planError" role="alert"></p>
+<div class="summary"><div><span>Available at start</span><b id="available"></b></div><div><span>After sales &amp; restock</span><b id="left"></b></div></div>
+<details id="calculation"><summary>How is this calculated? <i data-icon="down"></i></summary><p id="math"></p><p>We round up to complete packs. Incoming stock must be confirmed for the start of the week. Exclude reserved units from stock on hand.</p></details>
+<section class="coach" aria-labelledby="coachTitle">
+<div class="spread"><h3 id="coachTitle">AI recommendation</h3>
+<select id="language" aria-label="Recommendation language">
+<option value="en">English</option><option value="fr">Français</option>
+<option value="ar">العربية</option><option value="ary">الدارجة</option>
+</select></div>
+<button id="ask" class="solid" disabled><i data-icon="spark"></i><span>Get recommendation</span></button>
+<div id="response" role="status" aria-live="polite" hidden>
+<strong id="decision"></strong><p id="tipText"></p>
+</div>
+<small id="modelLabel">Qwen 2.5 · Local Ollama API</small>
+</section>
+<div class="hint"><i data-icon="info"></i><span>Assumes immediate delivery and a 7-day review cycle. No orders are placed.</span></div>
+</article>
+</section>
+<article id="list" class="panel" hidden><div class="spread"><h2 id="count"></h2><input id="search" placeholder="Search store, item or region" aria-label="Search products"></div>
+<div class="scroll"><table><thead><tr><th>Store</th><th>Product</th><th>Region</th><th>Last week</th><th>Forecast</th><th></th></tr></thead><tbody id="records"></tbody></table></div></article>
+<footer><span>ShopPilot AI &nbsp; / &nbsp; LightGBM + SHAP</span><span id="note">Sales stay on this computer</span></footer>
+</main>
+<dialog id="modal"><div class="spread"><h2 id="dialogTitle"></h2><button id="close" aria-label="Close"><i data-icon="x"></i></button></div><div id="body"></div><div id="problem" role="alert"></div></dialog>
+</body></html>

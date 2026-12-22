@@ -1,0 +1,14 @@
+{
+  "expected": 12.990942386564454,
+  "stock": 6,
+  "incoming": 0,
+  "safety": 3,
+  "pack": 1,
+  "language": "en",
+  "recent": [
+    14,
+    12,
+    7,
+    16
+  ]
+}
