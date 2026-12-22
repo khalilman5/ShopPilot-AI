@@ -36,7 +36,7 @@ Simulation = Callable[[str], object]  # week -> predictions DataFrame (test_infe
 
 def olist_simulation(week: str):
     """The existing LightGBM projection on the Olist simulation (unchanged)."""
-    model_dir = str(ROOT / "predection model")
+    model_dir = str(ROOT / "olist_simulation")
     if model_dir not in sys.path:
         sys.path.insert(0, model_dir)
     from test_inference import predict_week

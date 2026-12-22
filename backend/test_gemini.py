@@ -510,7 +510,7 @@ def main():
     if not api_key:
         raise SystemExit("Ajoute GEMINI_API_KEY dans le fichier .env.")
 
-    sys.path.insert(0, str(dossier_projet / "predection model"))
+    sys.path.insert(0, str(dossier_projet / "olist_simulation"))
     from test_inference import predict_week
 
     date = "2018-06-16"

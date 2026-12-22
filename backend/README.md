@@ -28,7 +28,7 @@ It is a demonstrator, not a production tool. The product analysis runs on a **hi
 | `strategy/adapters.py` | LightGBM predictions → product candidates (used by the page). |
 | `strategy/brief.py` | `CampaignBrief` (Pydantic, strict and frozen) and `build_campaign_brief`: the structured output for the Creative Studio. See `docs/CAMPAIGN_BRIEF.md`. |
 | `strategy/forecasting.py` | Forecast contract for a future demand model (Olist, labelled mock, none). Not used by the page yet. |
-| `predection model/` | Existing Olist data pipeline and LightGBM model (`predict_week`). Unchanged by the Strategy work. |
+| `olist_simulation/` | Olist simulation: LightGBM model and `predict_week` (folder named `predection model/` in the original project; renamed in the shared repository, content unchanged). Needs the Olist CSV files in `olist_simulation/original data/` (not versioned). |
 | `tests/` | Unit, Streamlit page and campaign-safety tests (Gemini and the model are mocked). |
 | `test_strategy_real.py` | Manual end-to-end script (real Olist data and model). Not part of the test suite. |
 

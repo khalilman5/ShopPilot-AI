@@ -11,7 +11,7 @@ from dotenv import load_dotenv
 from google import genai
 
 ROOT = Path(__file__).resolve().parent
-sys.path.insert(0, str(ROOT / "predection model"))
+sys.path.insert(0, str(ROOT / "olist_simulation"))
 
 from test_inference import predict_week
 from test_gemini import (

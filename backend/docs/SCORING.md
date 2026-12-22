@@ -149,7 +149,7 @@ Example from the tests: three objectives with equal weights give
   They are not the sales of a Moroccan shop. Measured performance of the current LightGBM
   model, from the audit: MAE 0.299, R² 0.193, 87 % zero predictions, 71 % under-estimation
   in total. It must not be presented as a forecast for the merchant.
-- **The model is not modified.** `predection model/` is unchanged. Model-specific column
+- **The model is not modified.** `olist_simulation/` (named `predection model/` in the original project) is unchanged. Model-specific column
   names stay in `strategy/adapters.py`. `strategy/forecasting.py` defines a provider
   contract (predicted, mock or unavailable, with source, reference date and horizon). The
   pipeline does not use it yet, and that will be done when the new model is integrated.

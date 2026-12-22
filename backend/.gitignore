@@ -14,7 +14,7 @@ data/*.db-*
 backups/
 
 # Large Olist datasets and generated files (kept on disk, not versioned)
-predection model/original data/
-predection model/data/
-predection model/shop_pilot_sales_dataset.csv
-predection model/catboost_info/
+olist_simulation/original data/
+olist_simulation/data/
+olist_simulation/shop_pilot_sales_dataset.csv
+olist_simulation/catboost_info/

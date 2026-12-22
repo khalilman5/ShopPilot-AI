@@ -27,7 +27,7 @@ Olist et vrai modèle) ; il ne fait pas partie de la suite de tests.
 - **Sélection des canaux marketing** (`strategy/channels.py`) : classement
   déterministe et expliqué de six canaux, sans appel à Gemini.
 - **Analyse des produits** : `predict_week()` (modèle LightGBM existant, dossier
-  `predection model/`) → `strategy/adapters.py` → `strategy/scoring.py`.
+  `olist_simulation/`) → `strategy/adapters.py` → `strategy/scoring.py`.
 - **Catalogue et stock** (`strategy/inventory.py`, `strategy/storage.py`) :
   stock, prix en MAD et statistiques Instagram saisis par le commerçant, enregistrés
   dans la table `product_inventory`.
@@ -68,5 +68,5 @@ commerçant ; ils ne sont jamais inventés.
 4. API FastAPI et interface React.
 
 ## Notes
-- Le dossier de prédiction conserve son nom d'origine `predection model`.
+- Dans le dépôt partagé, le dossier de prédiction Olist s'appelle `olist_simulation/` (nom d'origine : `predection model/`, contenu inchangé) ; il est distinct du dossier `predection model/` de Khalil (Partie 5).
 - La base `data/shoppilot.db` et les sauvegardes `backups/` restent locales.
