@@ -1,0 +1,6 @@
+# Optional: the FastAPI layer (api/). Install on top of requirements.txt:
+#   .\.venv-fix\Scripts\python.exe -m pip install -r requirements-api.txt
+# fastapi 0.168.4 requires starlette>=1.6.0 and pydantic>=2.9: the versions already
+# installed for Streamlit (starlette 1.10.0, pydantic 2.14.4) satisfy it, nothing else changes.
+fastapi==0.168.4
+uvicorn==0.58.0

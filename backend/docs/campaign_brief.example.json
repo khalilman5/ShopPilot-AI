@@ -1,0 +1,439 @@
+{
+  "schema_version": "1.0",
+  "brief_id": "d6d4502b8d950549f5fdb9b36d066f5ce70cf64a61e9cfb4b338df21108757fa",
+  "generated_at": "2026-12-22T14:45:00+00:00",
+  "language": "fr",
+  "status": "complete",
+  "data_context": {
+    "demand_source": "olist_simulation",
+    "simulation_week": "2018-06-16",
+    "notice": "Les indicateurs de demande viennent d'une simulation historique Olist (ventes brésiliennes de 2018) : ce ne sont ni des ventes de la boutique ni une prévision pour elle. Ils ne doivent jamais être cités dans un contenu."
+  },
+  "business": {
+    "name": "ShopPilot Boutique",
+    "business_type": "Boutique de mode",
+    "sector": "sac a main",
+    "city": "rabat",
+    "description": "Boutique marocaine spécialisée dans la vente de sacs à main, sacs à dos et accessoires de mode pour femmes. Nous proposons des articles tendance à des prix accessibles, principalement via Instagram et WhatsApp. Nous souhaitons développer notre visibilité, attirer de nouveaux clients et augmenter nos ventes.",
+    "target_audience": {
+      "text": "Femmes intéressées par la mode et les accessoires, notamment les étudiantes et les jeunes femmes actives qui recherchent des sacs tendance à des prix accessibles. Cette description est une hypothèse de clientèle cible, à confirmer avec les données réelles des ventes.",
+      "basis": "assumption"
+    },
+    "objectives": [
+      {
+        "id": "increase_sales",
+        "label": "Augmenter les ventes",
+        "weight": 1.0
+      }
+    ],
+    "marketing_budget_mad": 2000.0,
+    "weekly_minutes": 450,
+    "has_physical_store": false,
+    "has_customer_contacts": false,
+    "channels_used": [
+      "Instagram",
+      "WhatsApp Business"
+    ]
+  },
+  "product": {
+    "product_id": "d017a2151d543a9885604dc62a3d9dcc",
+    "commercial_name": "Sac à main Pink Pearle",
+    "eligible_for_promotion": true,
+    "stock_state": "in_stock",
+    "stock_quantity": 12,
+    "price": {
+      "amount": 250.0,
+      "currency": "MAD"
+    },
+    "selection_reasons": [
+      "Potentiel de demande : 100.0/100.",
+      "Tendance récente : 28.3/100."
+    ],
+    "warnings": [],
+    "indicators": {
+      "strategic_score": {
+        "value": 82.07,
+        "unit": "score_0_100",
+        "source": "strategy_agent",
+        "note": "Indice relatif aux produits comparés, pas une probabilité."
+      },
+      "known_criteria_score": {
+        "value": 82.07,
+        "unit": "score_0_100",
+        "source": "strategy_agent",
+        "note": null
+      },
+      "data_coverage": {
+        "value": 1.0,
+        "unit": "share_0_1",
+        "source": "strategy_agent",
+        "note": null
+      },
+      "demand_score": {
+        "value": 100.0,
+        "unit": "score_0_100",
+        "source": "olist_simulation",
+        "note": null
+      },
+      "trend_score": {
+        "value": 28.28,
+        "unit": "score_0_100",
+        "source": "olist_simulation",
+        "note": null
+      },
+      "engagement_rate": {
+        "value": 10.299999999999999,
+        "unit": "percent",
+        "source": "merchant_input",
+        "note": "Calculé à partir des statistiques Instagram saisies."
+      },
+      "units_previous_7d": {
+        "value": 1.0,
+        "unit": "units",
+        "source": "olist_simulation",
+        "note": null
+      },
+      "projected_units_next_7d": {
+        "value": 1.3448487981893338,
+        "unit": "units",
+        "source": "olist_simulation",
+        "note": null
+      }
+    }
+  },
+  "strategy": {
+    "primary_objective": "increase_sales",
+    "positioning": null,
+    "campaign_angle": null,
+    "main_message": null,
+    "value_proposition": null,
+    "tone": null,
+    "rationale": null,
+    "status": "not_generated"
+  },
+  "channels": [
+    {
+      "channel_id": "instagram",
+      "name": "Instagram",
+      "level": "prioritaire",
+      "level_label": "Prioritaire",
+      "suitability_score": 100,
+      "feasibility": "feasible",
+      "feasibility_detail": "Aucune condition particulière.",
+      "reasons": [
+        "Soutien fort à l'objectif « Augmenter les ventes ».",
+        "Adapté au type d'activité « Boutique de mode ».",
+        "Temps disponible (450 min/semaine) suffisant pour un usage régulier (environ 120 min estimées)."
+      ],
+      "limitations": [
+        "Demande des publications régulières pour rester visible."
+      ],
+      "weekly_minutes_estimate": [
+        60,
+        120
+      ],
+      "first_action": "Publier une Story présentant un produit disponible et inviter à écrire en message privé.",
+      "role": "executed"
+    },
+    {
+      "channel_id": "whatsapp",
+      "name": "WhatsApp Business",
+      "level": "prioritaire",
+      "level_label": "Prioritaire",
+      "suitability_score": 88,
+      "feasibility": "feasible",
+      "feasibility_detail": "Aucune condition particulière.",
+      "reasons": [
+        "Soutien fort à l'objectif « Augmenter les ventes ».",
+        "Temps disponible (450 min/semaine) suffisant pour un usage régulier (environ 60 min estimées)."
+      ],
+      "limitations": [
+        "Touche surtout des personnes qui connaissent déjà la boutique.",
+        "Les messages ne doivent être envoyés qu'aux clients qui l'ont accepté."
+      ],
+      "weekly_minutes_estimate": [
+        30,
+        60
+      ],
+      "first_action": "Créer le catalogue WhatsApp Business avec les produits disponibles.",
+      "role": "recommended_not_generated"
+    },
+    {
+      "channel_id": "tiktok",
+      "name": "TikTok",
+      "level": "prioritaire",
+      "level_label": "Prioritaire",
+      "suitability_score": 75,
+      "feasibility": "feasible",
+      "feasibility_detail": "Aucune condition particulière.",
+      "reasons": [
+        "Adapté au type d'activité « Boutique de mode ».",
+        "Temps disponible (450 min/semaine) suffisant pour un usage régulier (environ 180 min estimées)."
+      ],
+      "limitations": [
+        "La production de vidéos demande du temps.",
+        "La visibilité d'une vidéo est difficile à prévoir."
+      ],
+      "weekly_minutes_estimate": [
+        90,
+        180
+      ],
+      "first_action": "Tourner une vidéo de 15 à 30 secondes montrant un produit en situation d'utilisation.",
+      "role": "recommended_not_generated"
+    },
+    {
+      "channel_id": "facebook",
+      "name": "Facebook",
+      "level": "recommande",
+      "level_label": "Recommandé",
+      "suitability_score": 63,
+      "feasibility": "feasible",
+      "feasibility_detail": "Aucune condition particulière.",
+      "reasons": [
+        "Temps disponible (450 min/semaine) suffisant pour un usage régulier (environ 90 min estimées)."
+      ],
+      "limitations": [
+        "La portée gratuite d'une page peut être limitée."
+      ],
+      "weekly_minutes_estimate": [
+        45,
+        90
+      ],
+      "first_action": "Publier sur la page de la boutique une annonce claire d'un produit disponible.",
+      "role": "recommended_not_generated"
+    },
+    {
+      "channel_id": "in_store",
+      "name": "Promotion en boutique",
+      "level": "non_adapte",
+      "level_label": "Non adapté actuellement",
+      "suitability_score": 88,
+      "feasibility": "not_feasible",
+      "feasibility_detail": "Pas de magasin physique : ce canal n'est pas utilisable.",
+      "reasons": [
+        "Soutien fort à l'objectif « Augmenter les ventes ».",
+        "Temps disponible (450 min/semaine) suffisant pour un usage régulier (environ 45 min estimées)."
+      ],
+      "limitations": [
+        "Pas de magasin physique : ce canal n'est pas utilisable.",
+        "Limité aux personnes qui viennent en magasin."
+      ],
+      "weekly_minutes_estimate": [
+        15,
+        45
+      ],
+      "first_action": "Aucune action en boutique sans magasin physique : privilégiez les canaux en ligne recommandés.",
+      "role": "not_suitable"
+    },
+    {
+      "channel_id": "email",
+      "name": "E-mail",
+      "level": "non_adapte",
+      "level_label": "Non adapté actuellement",
+      "suitability_score": 63,
+      "feasibility": "not_feasible",
+      "feasibility_detail": "Aucune liste de contacts clients : ce canal n'est pas utilisable pour le moment.",
+      "reasons": [
+        "Temps disponible (450 min/semaine) suffisant pour un usage régulier (environ 90 min estimées)."
+      ],
+      "limitations": [
+        "Aucune liste de contacts clients : ce canal n'est pas utilisable pour le moment.",
+        "Ne touche que les clients déjà inscrits.",
+        "Nécessite le consentement des clients."
+      ],
+      "weekly_minutes_estimate": [
+        45,
+        90
+      ],
+      "first_action": "Commencer à collecter, avec leur accord, les adresses e-mail de vos clients (en boutique ou en message privé) avant d'utiliser ce canal.",
+      "role": "not_suitable"
+    }
+  ],
+  "content": [
+    {
+      "content_id": "reel-day1",
+      "platform": "instagram",
+      "format": "reel",
+      "day": 1,
+      "caption": "Le sac Pink Pearle, pour vos journées en ville. 250 MAD.\n\nEnvie d’en savoir plus ? Envoyez-nous INFO en DM.",
+      "call_to_action": {
+        "kind": "dm_keyword",
+        "keyword": "INFO"
+      },
+      "hook": null,
+      "visual_direction": null,
+      "target_audience": null,
+      "objective": null
+    },
+    {
+      "content_id": "story-day3",
+      "platform": "instagram",
+      "format": "story",
+      "day": 3,
+      "caption": "Comment porteriez-vous le sac Pink Pearle ?\n\nEnvie d’en savoir plus ? Envoyez-nous INFO en DM.",
+      "call_to_action": {
+        "kind": "dm_keyword",
+        "keyword": "INFO"
+      },
+      "hook": null,
+      "visual_direction": null,
+      "target_audience": null,
+      "objective": null
+    }
+  ],
+  "schedule": {
+    "items": [
+      {
+        "day": 1,
+        "channel": "instagram",
+        "format": "reel",
+        "action": "Filmer le sac Pink Pearle porté à l'épaule, sous plusieurs angles, en lumière naturelle.",
+        "objective": null,
+        "estimated_minutes": 60,
+        "cost_mad": 0.0
+      },
+      {
+        "day": 2,
+        "channel": "instagram",
+        "format": "other",
+        "action": "Publier une photo en gros plan du sac sur le fil avec son prix confirmé.",
+        "objective": null,
+        "estimated_minutes": 30,
+        "cost_mad": 0.0
+      },
+      {
+        "day": 3,
+        "channel": "instagram",
+        "format": "story",
+        "action": "Publier une Story avec un sondage sur la façon préférée de porter le sac.",
+        "objective": null,
+        "estimated_minutes": 45,
+        "cost_mad": 0.0
+      },
+      {
+        "day": 4,
+        "channel": "instagram",
+        "format": "other",
+        "action": "Répondre aux commentaires reçus sous le Reel et la photo.",
+        "objective": null,
+        "estimated_minutes": 30,
+        "cost_mad": 0.0
+      },
+      {
+        "day": 5,
+        "channel": "instagram",
+        "format": "other",
+        "action": "Partager en Story une question ouverte sur les tenues qui vont avec le sac.",
+        "objective": null,
+        "estimated_minutes": 45,
+        "cost_mad": 0.0
+      },
+      {
+        "day": 6,
+        "channel": "instagram",
+        "format": "other",
+        "action": "Publier un récapitulatif du sac Pink Pearle avec son prix confirmé.",
+        "objective": null,
+        "estimated_minutes": 30,
+        "cost_mad": 0.0
+      },
+      {
+        "day": 7,
+        "channel": "instagram",
+        "format": "other",
+        "action": "Compter une seule fois chaque compte qui envoie INFO en DM pendant la semaine.",
+        "objective": null,
+        "estimated_minutes": 60,
+        "cost_mad": 0.0
+      }
+    ],
+    "total_minutes": 300,
+    "max_minutes": 450,
+    "total_cost_mad": 0.0
+  },
+  "constraints": {
+    "campaign_budget_mad": 0.0,
+    "allowed_feature_source": "product_name_only",
+    "prohibited_claims": [
+      {
+        "id": "physical_store_action",
+        "description": "Aucune action physique en magasin (vitrine, caisse, essayage, dégustation)."
+      },
+      {
+        "id": "store_mention_without_store",
+        "description": "Aucune mention du magasin si sa présence n'est pas confirmée."
+      },
+      {
+        "id": "email_or_list_messaging",
+        "description": "Aucun e-mail, SMS, newsletter ou envoi à une liste."
+      },
+      {
+        "id": "unsolicited_messages",
+        "description": "Aucun message privé envoyé à des abonnés qui n'ont pas écrit."
+      },
+      {
+        "id": "other_platforms",
+        "description": "Aucune action sur une autre plateforme qu'Instagram."
+      },
+      {
+        "id": "paid_promotion",
+        "description": "Aucune publicité payante, sponsorisation ou collaboration rémunérée."
+      },
+      {
+        "id": "sales_figures_and_forecasts",
+        "description": "Aucun chiffre de ventes, prévision ou score interne."
+      },
+      {
+        "id": "availability_without_stock",
+        "description": "Aucune disponibilité affirmée sans stock positif confirmé."
+      },
+      {
+        "id": "scarcity_and_urgency",
+        "description": "Aucune rareté ou urgence (dernières pièces, stock limité)."
+      },
+      {
+        "id": "delivery_terms",
+        "description": "Aucune condition de livraison (zones, délais, gratuité)."
+      },
+      {
+        "id": "payment_terms",
+        "description": "Aucun mode de paiement (paiement à la livraison, en plusieurs fois)."
+      },
+      {
+        "id": "returns_and_refunds",
+        "description": "Aucun échange, retour ou remboursement."
+      },
+      {
+        "id": "invented_social_proof",
+        "description": "Aucun avis, témoignage, note ou photo de cliente inventé."
+      },
+      {
+        "id": "discounts",
+        "description": "Aucune remise, réduction, code promo ou prix barré."
+      },
+      {
+        "id": "unconfirmed_price",
+        "description": "Aucun prix autre que le prix confirmé en MAD."
+      },
+      {
+        "id": "unconfirmed_product_features",
+        "description": "Aucune matière, taille, couleur, nouveauté ou solidité absente du nom du produit."
+      },
+      {
+        "id": "technical_references",
+        "description": "Aucune référence technique (identifiant Olist)."
+      }
+    ],
+    "stock_limitation": "Stock déclaré : 12 unité(s), à reconfirmer le jour de la publication.",
+    "missing_information": [],
+    "assumptions": [
+      "Les indicateurs de demande viennent d'une simulation historique Olist (ventes brésiliennes de 2018) : ce ne sont ni des ventes de la boutique ni une prévision pour elle. Ils ne doivent jamais être cités dans un contenu.",
+      "Niveaux de compatibilité et temps des canaux : hypothèses initiales de ShopPilot.",
+      "Clientèle visée : hypothèse du commerçant, non vérifiée."
+    ]
+  },
+  "validation": {
+    "checked_by": "verifier_campagne",
+    "checks_passed": true
+  }
+}

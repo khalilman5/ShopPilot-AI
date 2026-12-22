@@ -1,0 +1,3559 @@
+{
+ "components": {
+  "schemas": {
+   "ActionInsight": {
+    "additionalProperties": false,
+    "properties": {
+     "action": {
+      "title": "Action",
+      "type": "string"
+     },
+     "evidence_ids": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Evidence Ids",
+      "type": "array"
+     },
+     "priority": {
+      "title": "Priority",
+      "type": "integer"
+     },
+     "reason": {
+      "title": "Reason",
+      "type": "string"
+     }
+    },
+    "required": [
+     "priority",
+     "action",
+     "reason",
+     "evidence_ids"
+    ],
+    "title": "ActionInsight",
+    "type": "object"
+   },
+   "AnalyzeOptions": {
+    "additionalProperties": false,
+    "description": "What an API client may send (the profile is chosen by the server).",
+    "properties": {
+     "include_insights": {
+      "default": false,
+      "title": "Include Insights",
+      "type": "boolean"
+     },
+     "language": {
+      "anyOf": [
+       {
+        "enum": [
+         "fr",
+         "ary"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Language"
+     },
+     "simulation_week": {
+      "default": "2018-06-16",
+      "enum": [
+       "2018-06-16",
+       "2018-06-23"
+      ],
+      "title": "Simulation Week",
+      "type": "string"
+     }
+    },
+    "title": "AnalyzeOptions",
+    "type": "object"
+   },
+   "AnalyzeResponse": {
+    "additionalProperties": false,
+    "properties": {
+     "data": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/DataNotice"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "error": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/ServiceError"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "insights": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/InsightsOutcome"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "report": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/StrategyReport"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "status": {
+      "enum": [
+       "ok",
+       "error"
+      ],
+      "title": "Status",
+      "type": "string"
+     }
+    },
+    "required": [
+     "status"
+    ],
+    "title": "AnalyzeResponse",
+    "type": "object"
+   },
+   "Audience": {
+    "additionalProperties": false,
+    "properties": {
+     "basis": {
+      "enum": [
+       "customer_data",
+       "assumption"
+      ],
+      "title": "Basis",
+      "type": "string"
+     },
+     "text": {
+      "title": "Text",
+      "type": "string"
+     }
+    },
+    "required": [
+     "text",
+     "basis"
+    ],
+    "title": "Audience",
+    "type": "object"
+   },
+   "Baseline": {
+    "additionalProperties": false,
+    "properties": {
+     "evidence_ids": {
+      "default": [],
+      "items": {
+       "type": "string"
+      },
+      "title": "Evidence Ids",
+      "type": "array"
+     },
+     "missing_ids": {
+      "default": [],
+      "items": {
+       "type": "string"
+      },
+      "title": "Missing Ids",
+      "type": "array"
+     },
+     "note": {
+      "title": "Note",
+      "type": "string"
+     },
+     "status": {
+      "enum": [
+       "available",
+       "to_establish",
+       "unavailable"
+      ],
+      "title": "Status",
+      "type": "string"
+     },
+     "unit": {
+      "title": "Unit",
+      "type": "string"
+     },
+     "value": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Value"
+     }
+    },
+    "required": [
+     "status",
+     "unit",
+     "note"
+    ],
+    "title": "Baseline",
+    "type": "object"
+   },
+   "BudgetPosition": {
+    "additionalProperties": false,
+    "properties": {
+     "allocation_status": {
+      "const": "not_available",
+      "title": "Allocation Status",
+      "type": "string"
+     },
+     "campaign_mad": {
+      "minimum": 0.0,
+      "title": "Campaign Mad",
+      "type": "number"
+     },
+     "declared_mad": {
+      "minimum": 0.0,
+      "title": "Declared Mad",
+      "type": "number"
+     },
+     "evidence_ids": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Evidence Ids",
+      "type": "array"
+     },
+     "note": {
+      "title": "Note",
+      "type": "string"
+     }
+    },
+    "required": [
+     "declared_mad",
+     "campaign_mad",
+     "allocation_status",
+     "evidence_ids",
+     "note"
+    ],
+    "title": "BudgetPosition",
+    "type": "object"
+   },
+   "Business": {
+    "additionalProperties": false,
+    "properties": {
+     "business_type": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Business Type"
+     },
+     "channels_used": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Channels Used"
+     },
+     "city": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "City"
+     },
+     "description": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Description"
+     },
+     "has_customer_contacts": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Has Customer Contacts"
+     },
+     "has_physical_store": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Has Physical Store"
+     },
+     "marketing_budget_mad": {
+      "minimum": 0.0,
+      "title": "Marketing Budget Mad",
+      "type": "number"
+     },
+     "name": {
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+     },
+     "objectives": {
+      "items": {
+       "$ref": "#/components/schemas/Objective"
+      },
+      "minItems": 1,
+      "title": "Objectives",
+      "type": "array"
+     },
+     "sector": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Sector"
+     },
+     "target_audience": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/TargetAudience"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "weekly_minutes": {
+      "minimum": 0.0,
+      "title": "Weekly Minutes",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "name",
+     "objectives",
+     "marketing_budget_mad",
+     "weekly_minutes"
+    ],
+    "title": "Business",
+    "type": "object"
+   },
+   "CallToAction": {
+    "additionalProperties": false,
+    "properties": {
+     "keyword": {
+      "minLength": 1,
+      "title": "Keyword",
+      "type": "string"
+     },
+     "kind": {
+      "const": "dm_keyword",
+      "title": "Kind",
+      "type": "string"
+     }
+    },
+    "required": [
+     "kind",
+     "keyword"
+    ],
+    "title": "CallToAction",
+    "type": "object"
+   },
+   "CampaignBrief": {
+    "additionalProperties": false,
+    "properties": {
+     "brief_id": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Brief Id",
+      "type": "string"
+     },
+     "business": {
+      "$ref": "#/components/schemas/Business"
+     },
+     "channels": {
+      "items": {
+       "$ref": "#/components/schemas/ChannelPlan"
+      },
+      "title": "Channels",
+      "type": "array"
+     },
+     "constraints": {
+      "$ref": "#/components/schemas/Constraints"
+     },
+     "content": {
+      "items": {
+       "$ref": "#/components/schemas/ContentItem"
+      },
+      "title": "Content",
+      "type": "array"
+     },
+     "data_context": {
+      "$ref": "#/components/schemas/DataContext"
+     },
+     "generated_at": {
+      "title": "Generated At",
+      "type": "string"
+     },
+     "language": {
+      "enum": [
+       "fr",
+       "ary"
+      ],
+      "title": "Language",
+      "type": "string"
+     },
+     "product": {
+      "$ref": "#/components/schemas/Product"
+     },
+     "schedule": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Schedule"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "schema_version": {
+      "const": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+     },
+     "status": {
+      "enum": [
+       "complete",
+       "follow_up_only",
+       "strategy_only"
+      ],
+      "title": "Status",
+      "type": "string"
+     },
+     "strategy": {
+      "$ref": "#/components/schemas/Strategy"
+     },
+     "validation": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Validation"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "required": [
+     "schema_version",
+     "brief_id",
+     "generated_at",
+     "language",
+     "status",
+     "data_context",
+     "business",
+     "product",
+     "strategy",
+     "channels",
+     "content",
+     "schedule",
+     "constraints",
+     "validation"
+    ],
+    "title": "CampaignBrief",
+    "type": "object"
+   },
+   "CampaignIssue": {
+    "additionalProperties": false,
+    "properties": {
+     "code": {
+      "title": "Code",
+      "type": "string"
+     },
+     "location": {
+      "title": "Location",
+      "type": "string"
+     },
+     "message": {
+      "title": "Message",
+      "type": "string"
+     }
+    },
+    "required": [
+     "location",
+     "code",
+     "message"
+    ],
+    "title": "CampaignIssue",
+    "type": "object"
+   },
+   "CampaignOptions": {
+    "additionalProperties": false,
+    "description": "What an API client may send (the profile is chosen by the server).",
+    "properties": {
+     "expected_report_id": {
+      "anyOf": [
+       {
+        "pattern": "^[0-9a-f]{64}$",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Optional consistency check: report.report_id returned by POST /api/strategy/analyze called with the same simulation_week and language (64 lowercase hex characters). Omit it to skip the check.",
+      "title": "Expected Report Id"
+     },
+     "language": {
+      "anyOf": [
+       {
+        "enum": [
+         "fr",
+         "ary"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Language"
+     },
+     "max_attempts": {
+      "default": 1,
+      "maximum": 2.0,
+      "minimum": 1.0,
+      "title": "Max Attempts",
+      "type": "integer"
+     },
+     "simulation_week": {
+      "default": "2018-06-16",
+      "enum": [
+       "2018-06-16",
+       "2018-06-23"
+      ],
+      "title": "Simulation Week",
+      "type": "string"
+     },
+     "use_insights": {
+      "default": false,
+      "title": "Use Insights",
+      "type": "boolean"
+     }
+    },
+    "title": "CampaignOptions",
+    "type": "object"
+   },
+   "CampaignResponse": {
+    "additionalProperties": false,
+    "properties": {
+     "campaign": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/StrategyCampaign"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "error": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/ServiceError"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "insights": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/InsightsOutcome"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "report_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Report Id"
+     },
+     "status": {
+      "enum": [
+       "ok",
+       "error"
+      ],
+      "title": "Status",
+      "type": "string"
+     }
+    },
+    "required": [
+     "status"
+    ],
+    "title": "CampaignResponse",
+    "type": "object"
+   },
+   "ChannelInsight": {
+    "additionalProperties": false,
+    "properties": {
+     "channel_id": {
+      "title": "Channel Id",
+      "type": "string"
+     },
+     "evidence_ids": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Evidence Ids",
+      "type": "array"
+     },
+     "explanation": {
+      "title": "Explanation",
+      "type": "string"
+     },
+     "level": {
+      "title": "Level",
+      "type": "string"
+     },
+     "name": {
+      "title": "Name",
+      "type": "string"
+     },
+     "role": {
+      "title": "Role",
+      "type": "string"
+     }
+    },
+    "required": [
+     "channel_id",
+     "name",
+     "level",
+     "role",
+     "explanation",
+     "evidence_ids"
+    ],
+    "title": "ChannelInsight",
+    "type": "object"
+   },
+   "ChannelItem": {
+    "additionalProperties": false,
+    "properties": {
+     "channel_id": {
+      "title": "Channel Id",
+      "type": "string"
+     },
+     "name": {
+      "title": "Name",
+      "type": "string"
+     },
+     "role": {
+      "title": "Role",
+      "type": "string"
+     }
+    },
+    "required": [
+     "channel_id",
+     "name",
+     "role"
+    ],
+    "title": "ChannelItem",
+    "type": "object"
+   },
+   "ChannelPlan": {
+    "additionalProperties": false,
+    "properties": {
+     "channel_id": {
+      "title": "Channel Id",
+      "type": "string"
+     },
+     "feasibility": {
+      "enum": [
+       "feasible",
+       "to_verify",
+       "not_feasible"
+      ],
+      "title": "Feasibility",
+      "type": "string"
+     },
+     "feasibility_detail": {
+      "title": "Feasibility Detail",
+      "type": "string"
+     },
+     "first_action": {
+      "title": "First Action",
+      "type": "string"
+     },
+     "level": {
+      "title": "Level",
+      "type": "string"
+     },
+     "level_label": {
+      "title": "Level Label",
+      "type": "string"
+     },
+     "limitations": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Limitations",
+      "type": "array"
+     },
+     "name": {
+      "title": "Name",
+      "type": "string"
+     },
+     "reasons": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Reasons",
+      "type": "array"
+     },
+     "role": {
+      "enum": [
+       "executed",
+       "recommended_not_generated",
+       "not_suitable"
+      ],
+      "title": "Role",
+      "type": "string"
+     },
+     "suitability_score": {
+      "maximum": 100.0,
+      "minimum": 0.0,
+      "title": "Suitability Score",
+      "type": "integer"
+     },
+     "weekly_minutes_estimate": {
+      "maxItems": 2,
+      "minItems": 2,
+      "prefixItems": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "integer"
+       }
+      ],
+      "title": "Weekly Minutes Estimate",
+      "type": "array"
+     }
+    },
+    "required": [
+     "channel_id",
+     "name",
+     "level",
+     "level_label",
+     "suitability_score",
+     "feasibility",
+     "feasibility_detail",
+     "reasons",
+     "limitations",
+     "weekly_minutes_estimate",
+     "first_action",
+     "role"
+    ],
+    "title": "ChannelPlan",
+    "type": "object"
+   },
+   "ChannelRole": {
+    "additionalProperties": false,
+    "properties": {
+     "channel_id": {
+      "title": "Channel Id",
+      "type": "string"
+     },
+     "level": {
+      "title": "Level",
+      "type": "string"
+     },
+     "name": {
+      "title": "Name",
+      "type": "string"
+     },
+     "note": {
+      "title": "Note",
+      "type": "string"
+     },
+     "role": {
+      "enum": [
+       "executed",
+       "recommended_not_generated",
+       "not_suitable"
+      ],
+      "title": "Role",
+      "type": "string"
+     },
+     "weekly_minutes_estimate": {
+      "maxItems": 2,
+      "minItems": 2,
+      "prefixItems": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "integer"
+       }
+      ],
+      "title": "Weekly Minutes Estimate",
+      "type": "array"
+     }
+    },
+    "required": [
+     "channel_id",
+     "name",
+     "level",
+     "role",
+     "weekly_minutes_estimate",
+     "note"
+    ],
+    "title": "ChannelRole",
+    "type": "object"
+   },
+   "Constraints": {
+    "additionalProperties": false,
+    "properties": {
+     "allowed_feature_source": {
+      "const": "product_name_only",
+      "title": "Allowed Feature Source",
+      "type": "string"
+     },
+     "assumptions": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Assumptions",
+      "type": "array"
+     },
+     "campaign_budget_mad": {
+      "minimum": 0.0,
+      "title": "Campaign Budget Mad",
+      "type": "number"
+     },
+     "missing_information": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Missing Information",
+      "type": "array"
+     },
+     "prohibited_claims": {
+      "items": {
+       "$ref": "#/components/schemas/ProhibitedClaim"
+      },
+      "title": "Prohibited Claims",
+      "type": "array"
+     },
+     "stock_limitation": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Stock Limitation"
+     }
+    },
+    "required": [
+     "campaign_budget_mad",
+     "allowed_feature_source",
+     "prohibited_claims",
+     "missing_information",
+     "assumptions"
+    ],
+    "title": "Constraints",
+    "type": "object"
+   },
+   "ContentItem": {
+    "additionalProperties": false,
+    "properties": {
+     "call_to_action": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/CallToAction"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "caption": {
+      "minLength": 1,
+      "title": "Caption",
+      "type": "string"
+     },
+     "content_id": {
+      "title": "Content Id",
+      "type": "string"
+     },
+     "day": {
+      "maximum": 7.0,
+      "minimum": 1.0,
+      "title": "Day",
+      "type": "integer"
+     },
+     "format": {
+      "enum": [
+       "reel",
+       "story"
+      ],
+      "title": "Format",
+      "type": "string"
+     },
+     "hook": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Hook"
+     },
+     "objective": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Objective"
+     },
+     "platform": {
+      "const": "instagram",
+      "title": "Platform",
+      "type": "string"
+     },
+     "target_audience": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Target Audience"
+     },
+     "visual_direction": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Visual Direction"
+     }
+    },
+    "required": [
+     "content_id",
+     "platform",
+     "format",
+     "day",
+     "caption"
+    ],
+    "title": "ContentItem",
+    "type": "object"
+   },
+   "Contribution": {
+    "additionalProperties": false,
+    "description": "One row of the score breakdown, copied from the scoring engine.",
+    "properties": {
+     "contribution": {
+      "title": "Contribution",
+      "type": "number"
+     },
+     "criterion": {
+      "enum": [
+       "demand",
+       "trend",
+       "stock",
+       "engagement"
+      ],
+      "title": "Criterion",
+      "type": "string"
+     },
+     "missing_reason": {
+      "anyOf": [
+       {
+        "enum": [
+         "not_provided",
+         "unavailable",
+         "invalid"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Missing Reason"
+     },
+     "normalized_score": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Normalized Score"
+     },
+     "objective": {
+      "enum": [
+       "increase_sales",
+       "clear_stock",
+       "increase_engagement"
+      ],
+      "title": "Objective",
+      "type": "string"
+     },
+     "status": {
+      "enum": [
+       "known",
+       "missing"
+      ],
+      "title": "Status",
+      "type": "string"
+     },
+     "value_used": {
+      "title": "Value Used",
+      "type": "number"
+     },
+     "weight": {
+      "title": "Weight",
+      "type": "number"
+     }
+    },
+    "required": [
+     "criterion",
+     "objective",
+     "status",
+     "normalized_score",
+     "value_used",
+     "weight",
+     "contribution"
+    ],
+    "title": "Contribution",
+    "type": "object"
+   },
+   "DataContext": {
+    "additionalProperties": false,
+    "properties": {
+     "demand_source": {
+      "const": "olist_simulation",
+      "title": "Demand Source",
+      "type": "string"
+     },
+     "notice": {
+      "title": "Notice",
+      "type": "string"
+     },
+     "simulation_week": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "title": "Simulation Week",
+      "type": "string"
+     }
+    },
+    "required": [
+     "demand_source",
+     "simulation_week",
+     "notice"
+    ],
+    "title": "DataContext",
+    "type": "object"
+   },
+   "DataNotice": {
+    "additionalProperties": false,
+    "properties": {
+     "actual_sales": {
+      "const": "not_recorded",
+      "default": "not_recorded",
+      "title": "Actual Sales",
+      "type": "string"
+     },
+     "demand_source": {
+      "default": "Simulation historique Olist (Brésil, 2018) : ce ne sont pas les ventes de la boutique.",
+      "title": "Demand Source",
+      "type": "string"
+     },
+     "ignored_rows": {
+      "default": [],
+      "items": {
+       "type": "string"
+      },
+      "title": "Ignored Rows",
+      "type": "array"
+     },
+     "simulated_demand": {
+      "const": true,
+      "default": true,
+      "title": "Simulated Demand",
+      "type": "boolean"
+     }
+    },
+    "title": "DataNotice",
+    "type": "object"
+   },
+   "DataQuality": {
+    "additionalProperties": false,
+    "properties": {
+     "commercial_name_known": {
+      "minimum": 0.0,
+      "title": "Commercial Name Known",
+      "type": "integer"
+     },
+     "demand_source": {
+      "const": "olist_simulation",
+      "title": "Demand Source",
+      "type": "string"
+     },
+     "eligible_products": {
+      "minimum": 0.0,
+      "title": "Eligible Products",
+      "type": "integer"
+     },
+     "engagement_known": {
+      "minimum": 0.0,
+      "title": "Engagement Known",
+      "type": "integer"
+     },
+     "evidence_by_kind": {
+      "additionalProperties": {
+       "type": "integer"
+      },
+      "title": "Evidence By Kind",
+      "type": "object"
+     },
+     "missing_items": {
+      "minimum": 0.0,
+      "title": "Missing Items",
+      "type": "integer"
+     },
+     "notes": {
+      "items": {
+       "$ref": "#/components/schemas/Observation"
+      },
+      "title": "Notes",
+      "type": "array"
+     },
+     "price_confirmed": {
+      "minimum": 0.0,
+      "title": "Price Confirmed",
+      "type": "integer"
+     },
+     "products_analysed": {
+      "minimum": 0.0,
+      "title": "Products Analysed",
+      "type": "integer"
+     },
+     "selected_data_coverage": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Selected Data Coverage"
+     },
+     "stock_known": {
+      "minimum": 0.0,
+      "title": "Stock Known",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "products_analysed",
+     "eligible_products",
+     "stock_known",
+     "price_confirmed",
+     "engagement_known",
+     "commercial_name_known",
+     "selected_data_coverage",
+     "evidence_by_kind",
+     "missing_items",
+     "demand_source",
+     "notes"
+    ],
+    "title": "DataQuality",
+    "type": "object"
+   },
+   "Diagnosis": {
+    "additionalProperties": false,
+    "properties": {
+     "data_quality": {
+      "$ref": "#/components/schemas/DataQuality"
+     },
+     "opportunities": {
+      "items": {
+       "$ref": "#/components/schemas/Observation"
+      },
+      "title": "Opportunities",
+      "type": "array"
+     },
+     "products": {
+      "items": {
+       "$ref": "#/components/schemas/ProductAssessment"
+      },
+      "title": "Products",
+      "type": "array"
+     },
+     "readiness": {
+      "$ref": "#/components/schemas/Readiness"
+     },
+     "risks": {
+      "items": {
+       "$ref": "#/components/schemas/Observation"
+      },
+      "title": "Risks",
+      "type": "array"
+     },
+     "selected_product_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Selected Product Id"
+     },
+     "situation": {
+      "items": {
+       "$ref": "#/components/schemas/Observation"
+      },
+      "title": "Situation",
+      "type": "array"
+     }
+    },
+    "required": [
+     "selected_product_id",
+     "situation",
+     "products",
+     "opportunities",
+     "risks",
+     "data_quality",
+     "readiness"
+    ],
+    "title": "Diagnosis",
+    "type": "object"
+   },
+   "Evidence": {
+    "additionalProperties": false,
+    "properties": {
+     "caveat": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Caveat"
+     },
+     "content_use": {
+      "enum": [
+       "allowed",
+       "context_only",
+       "not_allowed"
+      ],
+      "title": "Content Use",
+      "type": "string"
+     },
+     "field": {
+      "minLength": 1,
+      "title": "Field",
+      "type": "string"
+     },
+     "id": {
+      "minLength": 1,
+      "title": "Id",
+      "type": "string"
+     },
+     "kind": {
+      "enum": [
+       "declared",
+       "calculated",
+       "simulated",
+       "assumption"
+      ],
+      "title": "Kind",
+      "type": "string"
+     },
+     "reliability": {
+      "minLength": 1,
+      "title": "Reliability",
+      "type": "string"
+     },
+     "source": {
+      "minLength": 1,
+      "title": "Source",
+      "type": "string"
+     },
+     "statement": {
+      "minLength": 1,
+      "title": "Statement",
+      "type": "string"
+     },
+     "subject": {
+      "minLength": 1,
+      "title": "Subject",
+      "type": "string"
+     },
+     "value": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "items": {
+         "type": "string"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Value"
+     }
+    },
+    "required": [
+     "id",
+     "subject",
+     "field",
+     "statement",
+     "source",
+     "kind",
+     "reliability",
+     "content_use"
+    ],
+    "title": "Evidence",
+    "type": "object"
+   },
+   "Indicator": {
+    "additionalProperties": false,
+    "properties": {
+     "note": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Note"
+     },
+     "source": {
+      "enum": [
+       "strategy_agent",
+       "olist_simulation",
+       "merchant_input"
+      ],
+      "title": "Source",
+      "type": "string"
+     },
+     "unit": {
+      "title": "Unit",
+      "type": "string"
+     },
+     "value": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Value"
+     }
+    },
+    "required": [
+     "value",
+     "unit",
+     "source"
+    ],
+    "title": "Indicator",
+    "type": "object"
+   },
+   "Insight": {
+    "additionalProperties": false,
+    "properties": {
+     "evidence_ids": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Evidence Ids",
+      "type": "array"
+     },
+     "text": {
+      "title": "Text",
+      "type": "string"
+     }
+    },
+    "required": [
+     "text",
+     "evidence_ids"
+    ],
+    "title": "Insight",
+    "type": "object"
+   },
+   "InsightsOutcome": {
+    "additionalProperties": false,
+    "properties": {
+     "attempts": {
+      "default": 0,
+      "title": "Attempts",
+      "type": "integer"
+     },
+     "error_type": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Error Type"
+     },
+     "insights": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/StrategyInsights"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "issues": {
+      "default": [],
+      "items": {
+       "$ref": "#/components/schemas/Issue"
+      },
+      "title": "Issues",
+      "type": "array"
+     },
+     "message": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Message"
+     },
+     "report_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Report Id"
+     },
+     "status": {
+      "enum": [
+       "generated",
+       "rejected",
+       "unavailable",
+       "timeout",
+       "disabled",
+       "invalid_input"
+      ],
+      "title": "Status",
+      "type": "string"
+     }
+    },
+    "required": [
+     "status",
+     "report_id"
+    ],
+    "title": "InsightsOutcome",
+    "type": "object"
+   },
+   "Issue": {
+    "additionalProperties": false,
+    "properties": {
+     "code": {
+      "title": "Code",
+      "type": "string"
+     },
+     "location": {
+      "title": "Location",
+      "type": "string"
+     },
+     "message": {
+      "title": "Message",
+      "type": "string"
+     }
+    },
+    "required": [
+     "location",
+     "code",
+     "message"
+    ],
+    "title": "Issue",
+    "type": "object"
+   },
+   "KPI": {
+    "additionalProperties": false,
+    "properties": {
+     "baseline": {
+      "$ref": "#/components/schemas/Baseline"
+     },
+     "data_to_collect": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Data To Collect",
+      "type": "array"
+     },
+     "frequency": {
+      "title": "Frequency",
+      "type": "string"
+     },
+     "how_to_measure": {
+      "title": "How To Measure",
+      "type": "string"
+     },
+     "id": {
+      "minLength": 1,
+      "title": "Id",
+      "type": "string"
+     },
+     "measurement_source": {
+      "title": "Measurement Source",
+      "type": "string"
+     },
+     "name": {
+      "title": "Name",
+      "type": "string"
+     },
+     "objective": {
+      "enum": [
+       "increase_sales",
+       "clear_stock",
+       "increase_engagement",
+       "follow_up"
+      ],
+      "title": "Objective",
+      "type": "string"
+     },
+     "product_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Product Id"
+     },
+     "target_rule": {
+      "title": "Target Rule",
+      "type": "string"
+     },
+     "target_status": {
+      "const": "not_set",
+      "title": "Target Status",
+      "type": "string"
+     },
+     "tracked_in_shoppilot": {
+      "title": "Tracked In Shoppilot",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "id",
+     "objective",
+     "product_id",
+     "name",
+     "how_to_measure",
+     "measurement_source",
+     "tracked_in_shoppilot",
+     "frequency",
+     "baseline",
+     "target_status",
+     "target_rule",
+     "data_to_collect"
+    ],
+    "title": "KPI",
+    "type": "object"
+   },
+   "MeasureItem": {
+    "additionalProperties": false,
+    "properties": {
+     "baseline": {
+      "title": "Baseline",
+      "type": "string"
+     },
+     "how_to_measure": {
+      "title": "How To Measure",
+      "type": "string"
+     },
+     "name": {
+      "title": "Name",
+      "type": "string"
+     }
+    },
+    "required": [
+     "name",
+     "how_to_measure",
+     "baseline"
+    ],
+    "title": "MeasureItem",
+    "type": "object"
+   },
+   "MeasurementPlan": {
+    "additionalProperties": false,
+    "properties": {
+     "budget": {
+      "$ref": "#/components/schemas/BudgetPosition"
+     },
+     "channel_roles": {
+      "items": {
+       "$ref": "#/components/schemas/ChannelRole"
+      },
+      "title": "Channel Roles",
+      "type": "array"
+     },
+     "data_to_collect": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Data To Collect",
+      "type": "array"
+     },
+     "kpis": {
+      "items": {
+       "$ref": "#/components/schemas/KPI"
+      },
+      "title": "Kpis",
+      "type": "array"
+     },
+     "product_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Product Id"
+     },
+     "review_conditions": {
+      "items": {
+       "$ref": "#/components/schemas/ReviewCondition"
+      },
+      "title": "Review Conditions",
+      "type": "array"
+     },
+     "time_allocation": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/TimeAllocation"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "required": [
+     "product_id",
+     "kpis",
+     "review_conditions",
+     "channel_roles",
+     "time_allocation",
+     "budget",
+     "data_to_collect"
+    ],
+    "title": "MeasurementPlan",
+    "type": "object"
+   },
+   "MissingItem": {
+    "additionalProperties": false,
+    "properties": {
+     "field": {
+      "minLength": 1,
+      "title": "Field",
+      "type": "string"
+     },
+     "id": {
+      "minLength": 1,
+      "title": "Id",
+      "type": "string"
+     },
+     "impact": {
+      "minLength": 1,
+      "title": "Impact",
+      "type": "string"
+     },
+     "reason": {
+      "default": "not_provided",
+      "enum": [
+       "not_provided",
+       "unavailable",
+       "invalid"
+      ],
+      "title": "Reason",
+      "type": "string"
+     },
+     "statement": {
+      "minLength": 1,
+      "title": "Statement",
+      "type": "string"
+     },
+     "subject": {
+      "minLength": 1,
+      "title": "Subject",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "subject",
+     "field",
+     "statement",
+     "impact"
+    ],
+    "title": "MissingItem",
+    "type": "object"
+   },
+   "Objective": {
+    "additionalProperties": false,
+    "properties": {
+     "id": {
+      "enum": [
+       "increase_sales",
+       "clear_stock",
+       "increase_engagement"
+      ],
+      "title": "Id",
+      "type": "string"
+     },
+     "label": {
+      "title": "Label",
+      "type": "string"
+     },
+     "weight": {
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Weight",
+      "type": "number"
+     }
+    },
+    "required": [
+     "id",
+     "label",
+     "weight"
+    ],
+    "title": "Objective",
+    "type": "object"
+   },
+   "ObjectiveItem": {
+    "additionalProperties": false,
+    "properties": {
+     "label": {
+      "title": "Label",
+      "type": "string"
+     },
+     "objective": {
+      "title": "Objective",
+      "type": "string"
+     },
+     "share": {
+      "title": "Share",
+      "type": "number"
+     }
+    },
+    "required": [
+     "objective",
+     "label",
+     "share"
+    ],
+    "title": "ObjectiveItem",
+    "type": "object"
+   },
+   "Observation": {
+    "additionalProperties": false,
+    "properties": {
+     "basis": {
+      "enum": [
+       "fact",
+       "calculated",
+       "assumption",
+       "missing"
+      ],
+      "title": "Basis",
+      "type": "string"
+     },
+     "category": {
+      "enum": [
+       "situation",
+       "strength",
+       "weakness",
+       "opportunity",
+       "risk",
+       "data_quality"
+      ],
+      "title": "Category",
+      "type": "string"
+     },
+     "evidence_ids": {
+      "default": [],
+      "items": {
+       "type": "string"
+      },
+      "title": "Evidence Ids",
+      "type": "array"
+     },
+     "id": {
+      "minLength": 1,
+      "title": "Id",
+      "type": "string"
+     },
+     "missing_ids": {
+      "default": [],
+      "items": {
+       "type": "string"
+      },
+      "title": "Missing Ids",
+      "type": "array"
+     },
+     "statement": {
+      "minLength": 1,
+      "title": "Statement",
+      "type": "string"
+     },
+     "subject": {
+      "minLength": 1,
+      "title": "Subject",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "category",
+     "subject",
+     "statement",
+     "basis"
+    ],
+    "title": "Observation",
+    "type": "object"
+   },
+   "Price": {
+    "additionalProperties": false,
+    "properties": {
+     "amount": {
+      "minimum": 0.0,
+      "title": "Amount",
+      "type": "number"
+     },
+     "currency": {
+      "const": "MAD",
+      "title": "Currency",
+      "type": "string"
+     }
+    },
+    "required": [
+     "amount",
+     "currency"
+    ],
+    "title": "Price",
+    "type": "object"
+   },
+   "Product": {
+    "additionalProperties": false,
+    "properties": {
+     "commercial_name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Commercial Name"
+     },
+     "eligible_for_promotion": {
+      "title": "Eligible For Promotion",
+      "type": "boolean"
+     },
+     "indicators": {
+      "additionalProperties": {
+       "$ref": "#/components/schemas/Indicator"
+      },
+      "title": "Indicators",
+      "type": "object"
+     },
+     "price": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Price"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "product_id": {
+      "minLength": 1,
+      "title": "Product Id",
+      "type": "string"
+     },
+     "selection_reasons": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Selection Reasons",
+      "type": "array"
+     },
+     "stock_quantity": {
+      "anyOf": [
+       {
+        "minimum": 0.0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Stock Quantity"
+     },
+     "stock_state": {
+      "enum": [
+       "unknown",
+       "out_of_stock",
+       "in_stock"
+      ],
+      "title": "Stock State",
+      "type": "string"
+     },
+     "warnings": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Warnings",
+      "type": "array"
+     }
+    },
+    "required": [
+     "product_id",
+     "eligible_for_promotion",
+     "stock_state",
+     "selection_reasons",
+     "warnings",
+     "indicators"
+    ],
+    "title": "Product",
+    "type": "object"
+   },
+   "ProductAssessment": {
+    "additionalProperties": false,
+    "properties": {
+     "commercial_name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Commercial Name"
+     },
+     "confidence": {
+      "default": "high",
+      "enum": [
+       "high",
+       "medium",
+       "low",
+       "none"
+      ],
+      "title": "Confidence",
+      "type": "string"
+     },
+     "contributions": {
+      "default": [],
+      "items": {
+       "$ref": "#/components/schemas/Contribution"
+      },
+      "title": "Contributions",
+      "type": "array"
+     },
+     "data_coverage": {
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Data Coverage",
+      "type": "number"
+     },
+     "data_status": {
+      "default": "complete",
+      "enum": [
+       "complete",
+       "partial",
+       "none"
+      ],
+      "title": "Data Status",
+      "type": "string"
+     },
+     "eligible_for_promotion": {
+      "title": "Eligible For Promotion",
+      "type": "boolean"
+     },
+     "explanation": {
+      "title": "Explanation",
+      "type": "string"
+     },
+     "gap_to_selected": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Gap To Selected"
+     },
+     "product_id": {
+      "title": "Product Id",
+      "type": "string"
+     },
+     "rank": {
+      "minimum": 1.0,
+      "title": "Rank",
+      "type": "integer"
+     },
+     "selected": {
+      "title": "Selected",
+      "type": "boolean"
+     },
+     "strategic_score": {
+      "title": "Strategic Score",
+      "type": "number"
+     },
+     "strengths": {
+      "items": {
+       "$ref": "#/components/schemas/Observation"
+      },
+      "title": "Strengths",
+      "type": "array"
+     },
+     "weaknesses": {
+      "items": {
+       "$ref": "#/components/schemas/Observation"
+      },
+      "title": "Weaknesses",
+      "type": "array"
+     }
+    },
+    "required": [
+     "product_id",
+     "commercial_name",
+     "rank",
+     "selected",
+     "eligible_for_promotion",
+     "strategic_score",
+     "data_coverage",
+     "gap_to_selected",
+     "explanation",
+     "strengths",
+     "weaknesses"
+    ],
+    "title": "ProductAssessment",
+    "type": "object"
+   },
+   "ProductInsight": {
+    "additionalProperties": false,
+    "properties": {
+     "commercial_name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Commercial Name"
+     },
+     "confidence": {
+      "default": "high",
+      "title": "Confidence",
+      "type": "string"
+     },
+     "eligible_for_promotion": {
+      "title": "Eligible For Promotion",
+      "type": "boolean"
+     },
+     "evidence_ids": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Evidence Ids",
+      "type": "array"
+     },
+     "explanation": {
+      "default": "",
+      "title": "Explanation",
+      "type": "string"
+     },
+     "product_id": {
+      "title": "Product Id",
+      "type": "string"
+     },
+     "rank": {
+      "title": "Rank",
+      "type": "integer"
+     },
+     "selected": {
+      "title": "Selected",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "product_id",
+     "commercial_name",
+     "rank",
+     "selected",
+     "eligible_for_promotion",
+     "evidence_ids"
+    ],
+    "title": "ProductInsight",
+    "type": "object"
+   },
+   "ProhibitedClaim": {
+    "additionalProperties": false,
+    "properties": {
+     "description": {
+      "title": "Description",
+      "type": "string"
+     },
+     "id": {
+      "title": "Id",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "description"
+    ],
+    "title": "ProhibitedClaim",
+    "type": "object"
+   },
+   "Publication": {
+    "additionalProperties": false,
+    "properties": {
+     "action": {
+      "title": "Action",
+      "type": "string"
+     },
+     "caption": {
+      "title": "Caption",
+      "type": "string"
+     },
+     "concept": {
+      "title": "Concept",
+      "type": "string"
+     },
+     "day": {
+      "title": "Day",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "day",
+     "concept",
+     "action",
+     "caption"
+    ],
+    "title": "Publication",
+    "type": "object"
+   },
+   "Readiness": {
+    "additionalProperties": false,
+    "properties": {
+     "blocking": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Blocking",
+      "type": "array"
+     },
+     "level": {
+      "enum": [
+       "insufficient",
+       "limited",
+       "sufficient"
+      ],
+      "title": "Level",
+      "type": "string"
+     },
+     "limiting": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Limiting",
+      "type": "array"
+     }
+    },
+    "required": [
+     "level",
+     "blocking",
+     "limiting"
+    ],
+    "title": "Readiness",
+    "type": "object"
+   },
+   "ReviewCondition": {
+    "additionalProperties": false,
+    "properties": {
+     "action": {
+      "title": "Action",
+      "type": "string"
+     },
+     "evidence_ids": {
+      "default": [],
+      "items": {
+       "type": "string"
+      },
+      "title": "Evidence Ids",
+      "type": "array"
+     },
+     "id": {
+      "minLength": 1,
+      "title": "Id",
+      "type": "string"
+     },
+     "missing_ids": {
+      "default": [],
+      "items": {
+       "type": "string"
+      },
+      "title": "Missing Ids",
+      "type": "array"
+     },
+     "trigger": {
+      "title": "Trigger",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "trigger",
+     "action"
+    ],
+    "title": "ReviewCondition",
+    "type": "object"
+   },
+   "Schedule": {
+    "additionalProperties": false,
+    "properties": {
+     "items": {
+      "items": {
+       "$ref": "#/components/schemas/strategy__brief__ScheduleItem"
+      },
+      "maxItems": 7,
+      "minItems": 7,
+      "title": "Items",
+      "type": "array"
+     },
+     "max_minutes": {
+      "minimum": 0.0,
+      "title": "Max Minutes",
+      "type": "integer"
+     },
+     "total_cost_mad": {
+      "minimum": 0.0,
+      "title": "Total Cost Mad",
+      "type": "number"
+     },
+     "total_minutes": {
+      "minimum": 0.0,
+      "title": "Total Minutes",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "items",
+     "total_minutes",
+     "max_minutes",
+     "total_cost_mad"
+    ],
+    "title": "Schedule",
+    "type": "object"
+   },
+   "ServiceError": {
+    "additionalProperties": false,
+    "properties": {
+     "code": {
+      "enum": [
+       "invalid_request",
+       "data_not_found",
+       "profile_missing",
+       "profile_invalid",
+       "simulation_unavailable",
+       "invalid_input",
+       "report_outdated",
+       "internal_error"
+      ],
+      "title": "Code",
+      "type": "string"
+     },
+     "field": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Field"
+     },
+     "message": {
+      "title": "Message",
+      "type": "string"
+     }
+    },
+    "required": [
+     "code",
+     "message"
+    ],
+    "title": "ServiceError",
+    "type": "object"
+   },
+   "Strategy": {
+    "additionalProperties": false,
+    "properties": {
+     "campaign_angle": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Campaign Angle"
+     },
+     "main_message": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Main Message"
+     },
+     "positioning": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Positioning"
+     },
+     "primary_objective": {
+      "enum": [
+       "increase_sales",
+       "clear_stock",
+       "increase_engagement"
+      ],
+      "title": "Primary Objective",
+      "type": "string"
+     },
+     "rationale": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Rationale"
+     },
+     "status": {
+      "enum": [
+       "not_generated",
+       "generated"
+      ],
+      "title": "Status",
+      "type": "string"
+     },
+     "tone": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Tone"
+     },
+     "value_proposition": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Value Proposition"
+     }
+    },
+    "required": [
+     "primary_objective",
+     "status"
+    ],
+    "title": "Strategy",
+    "type": "object"
+   },
+   "StrategyCampaign": {
+    "additionalProperties": false,
+    "properties": {
+     "attempts": {
+      "default": 0,
+      "title": "Attempts",
+      "type": "integer"
+     },
+     "call_to_action": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Call To Action"
+     },
+     "campaign_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Campaign Version",
+      "type": "string"
+     },
+     "channels_executed": {
+      "default": [],
+      "items": {
+       "$ref": "#/components/schemas/ChannelItem"
+      },
+      "title": "Channels Executed",
+      "type": "array"
+     },
+     "channels_later": {
+      "default": [],
+      "items": {
+       "$ref": "#/components/schemas/ChannelItem"
+      },
+      "title": "Channels Later",
+      "type": "array"
+     },
+     "concept": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Concept"
+     },
+     "content_angle": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Content Angle"
+     },
+     "content_ideas": {
+      "default": [],
+      "items": {
+       "type": "string"
+      },
+      "title": "Content Ideas",
+      "type": "array"
+     },
+     "error_type": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Error Type"
+     },
+     "generated_at": {
+      "anyOf": [
+       {
+        "format": "date-time",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Generated At"
+     },
+     "insights_used": {
+      "default": false,
+      "title": "Insights Used",
+      "type": "boolean"
+     },
+     "issues": {
+      "default": [],
+      "items": {
+       "$ref": "#/components/schemas/CampaignIssue"
+      },
+      "title": "Issues",
+      "type": "array"
+     },
+     "key_message": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Key Message"
+     },
+     "language": {
+      "anyOf": [
+       {
+        "enum": [
+         "fr",
+         "ary"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Language"
+     },
+     "measurement": {
+      "default": [],
+      "items": {
+       "$ref": "#/components/schemas/MeasureItem"
+      },
+      "title": "Measurement",
+      "type": "array"
+     },
+     "message": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Message"
+     },
+     "mode": {
+      "anyOf": [
+       {
+        "enum": [
+         "promotion",
+         "follow_up"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Mode"
+     },
+     "objectives": {
+      "default": [],
+      "items": {
+       "$ref": "#/components/schemas/ObjectiveItem"
+      },
+      "title": "Objectives",
+      "type": "array"
+     },
+     "product_confidence": {
+      "anyOf": [
+       {
+        "enum": [
+         "high",
+         "medium",
+         "low",
+         "none"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Product Confidence"
+     },
+     "product_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Product Id"
+     },
+     "product_limitations": {
+      "default": [],
+      "items": {
+       "type": "string"
+      },
+      "title": "Product Limitations",
+      "type": "array"
+     },
+     "product_name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Product Name"
+     },
+     "product_strengths": {
+      "default": [],
+      "items": {
+       "type": "string"
+      },
+      "title": "Product Strengths",
+      "type": "array"
+     },
+     "reel": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Publication"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "report_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Report Id"
+     },
+     "review_conditions": {
+      "default": [],
+      "items": {
+       "type": "string"
+      },
+      "title": "Review Conditions",
+      "type": "array"
+     },
+     "risks": {
+      "default": [],
+      "items": {
+       "type": "string"
+      },
+      "title": "Risks",
+      "type": "array"
+     },
+     "schedule": {
+      "default": [],
+      "items": {
+       "$ref": "#/components/schemas/strategy__campaign_service__ScheduleItem"
+      },
+      "title": "Schedule",
+      "type": "array"
+     },
+     "status": {
+      "enum": [
+       "generated",
+       "rejected",
+       "unavailable",
+       "invalid_input"
+      ],
+      "title": "Status",
+      "type": "string"
+     },
+     "story": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Publication"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "target_audience": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Audience"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "total_cost_mad": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Total Cost Mad"
+     },
+     "total_minutes": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Total Minutes"
+     },
+     "validation": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Validation"
+     }
+    },
+    "required": [
+     "status",
+     "report_id"
+    ],
+    "title": "StrategyCampaign",
+    "type": "object"
+   },
+   "StrategyContext": {
+    "additionalProperties": false,
+    "properties": {
+     "evidence": {
+      "items": {
+       "$ref": "#/components/schemas/Evidence"
+      },
+      "title": "Evidence",
+      "type": "array"
+     },
+     "missing": {
+      "items": {
+       "$ref": "#/components/schemas/MissingItem"
+      },
+      "title": "Missing",
+      "type": "array"
+     },
+     "product_ids": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Product Ids",
+      "type": "array"
+     },
+     "simulation_week": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "title": "Simulation Week",
+      "type": "string"
+     }
+    },
+    "required": [
+     "simulation_week",
+     "product_ids",
+     "evidence",
+     "missing"
+    ],
+    "title": "StrategyContext",
+    "type": "object"
+   },
+   "StrategyInsights": {
+    "additionalProperties": false,
+    "properties": {
+     "actions": {
+      "items": {
+       "$ref": "#/components/schemas/ActionInsight"
+      },
+      "title": "Actions",
+      "type": "array"
+     },
+     "channels": {
+      "items": {
+       "$ref": "#/components/schemas/ChannelInsight"
+      },
+      "title": "Channels",
+      "type": "array"
+     },
+     "diagnosis_explanation": {
+      "title": "Diagnosis Explanation",
+      "type": "string"
+     },
+     "executive_summary": {
+      "title": "Executive Summary",
+      "type": "string"
+     },
+     "first_priority": {
+      "title": "First Priority",
+      "type": "string"
+     },
+     "generated_at": {
+      "format": "date-time",
+      "title": "Generated At",
+      "type": "string"
+     },
+     "generated_by": {
+      "const": "llm",
+      "default": "llm",
+      "title": "Generated By",
+      "type": "string"
+     },
+     "insights_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Insights Version",
+      "type": "string"
+     },
+     "language": {
+      "enum": [
+       "fr",
+       "ary"
+      ],
+      "title": "Language",
+      "type": "string"
+     },
+     "missing_information": {
+      "items": {
+       "$ref": "#/components/schemas/Insight"
+      },
+      "title": "Missing Information",
+      "type": "array"
+     },
+     "model": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Model"
+     },
+     "notice": {
+      "default": "Explications rédigées par une IA à partir des résultats calculés par ShopPilot ; les décisions (produit, canaux, indicateurs) viennent du moteur ShopPilot.",
+      "title": "Notice",
+      "type": "string"
+     },
+     "opportunities": {
+      "items": {
+       "$ref": "#/components/schemas/Insight"
+      },
+      "title": "Opportunities",
+      "type": "array"
+     },
+     "presented_product_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Presented Product Id"
+     },
+     "products": {
+      "items": {
+       "$ref": "#/components/schemas/ProductInsight"
+      },
+      "title": "Products",
+      "type": "array"
+     },
+     "readiness": {
+      "title": "Readiness",
+      "type": "string"
+     },
+     "report_id": {
+      "title": "Report Id",
+      "type": "string"
+     },
+     "review_conditions": {
+      "items": {
+       "$ref": "#/components/schemas/Insight"
+      },
+      "title": "Review Conditions",
+      "type": "array"
+     },
+     "risks": {
+      "items": {
+       "$ref": "#/components/schemas/Insight"
+      },
+      "title": "Risks",
+      "type": "array"
+     },
+     "selected_product_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Selected Product Id"
+     }
+    },
+    "required": [
+     "report_id",
+     "language",
+     "model",
+     "generated_at",
+     "selected_product_id",
+     "presented_product_id",
+     "readiness",
+     "executive_summary",
+     "diagnosis_explanation",
+     "products",
+     "opportunities",
+     "risks",
+     "actions",
+     "channels",
+     "missing_information",
+     "first_priority",
+     "review_conditions"
+    ],
+    "title": "StrategyInsights",
+    "type": "object"
+   },
+   "StrategyReport": {
+    "additionalProperties": false,
+    "description": "JSON output of a pipeline run, for an API or another module.",
+    "properties": {
+     "brief": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/CampaignBrief"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "context": {
+      "$ref": "#/components/schemas/StrategyContext"
+     },
+     "diagnosis": {
+      "$ref": "#/components/schemas/Diagnosis"
+     },
+     "generated_at": {
+      "title": "Generated At",
+      "type": "string"
+     },
+     "language": {
+      "enum": [
+       "fr",
+       "ary"
+      ],
+      "title": "Language",
+      "type": "string"
+     },
+     "plan": {
+      "$ref": "#/components/schemas/MeasurementPlan"
+     },
+     "presented_product_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Presented Product Id"
+     },
+     "promotion_status": {
+      "enum": [
+       "eligible_product",
+       "no_eligible_product",
+       "no_products"
+      ],
+      "title": "Promotion Status",
+      "type": "string"
+     },
+     "report_id": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Report Id",
+      "type": "string"
+     },
+     "report_version": {
+      "const": "1.0",
+      "title": "Report Version",
+      "type": "string"
+     },
+     "selected_product_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Selected Product Id"
+     },
+     "simulation_week": {
+      "title": "Simulation Week",
+      "type": "string"
+     }
+    },
+    "required": [
+     "report_version",
+     "report_id",
+     "generated_at",
+     "simulation_week",
+     "language",
+     "selected_product_id",
+     "presented_product_id",
+     "promotion_status",
+     "context",
+     "diagnosis",
+     "plan",
+     "brief"
+    ],
+    "title": "StrategyReport",
+    "type": "object"
+   },
+   "TargetAudience": {
+    "additionalProperties": false,
+    "properties": {
+     "basis": {
+      "enum": [
+       "assumption",
+       "customer_data"
+      ],
+      "title": "Basis",
+      "type": "string"
+     },
+     "text": {
+      "minLength": 1,
+      "title": "Text",
+      "type": "string"
+     }
+    },
+    "required": [
+     "text",
+     "basis"
+    ],
+    "title": "TargetAudience",
+    "type": "object"
+   },
+   "TimeAllocation": {
+    "additionalProperties": false,
+    "properties": {
+     "evidence_ids": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Evidence Ids",
+      "type": "array"
+     },
+     "executed_channel": {
+      "const": "instagram",
+      "title": "Executed Channel",
+      "type": "string"
+     },
+     "executed_channel_estimate": {
+      "maxItems": 2,
+      "minItems": 2,
+      "prefixItems": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "integer"
+       }
+      ],
+      "title": "Executed Channel Estimate",
+      "type": "array"
+     },
+     "executed_channel_fits": {
+      "title": "Executed Channel Fits",
+      "type": "boolean"
+     },
+     "note": {
+      "title": "Note",
+      "type": "string"
+     },
+     "other_priority_channels": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Other Priority Channels",
+      "type": "array"
+     },
+     "priority_channels_fit": {
+      "title": "Priority Channels Fit",
+      "type": "boolean"
+     },
+     "priority_channels_minimum_total": {
+      "minimum": 0.0,
+      "title": "Priority Channels Minimum Total",
+      "type": "integer"
+     },
+     "weekly_minutes_available": {
+      "minimum": 0.0,
+      "title": "Weekly Minutes Available",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "weekly_minutes_available",
+     "executed_channel",
+     "executed_channel_estimate",
+     "executed_channel_fits",
+     "other_priority_channels",
+     "priority_channels_minimum_total",
+     "priority_channels_fit",
+     "evidence_ids",
+     "note"
+    ],
+    "title": "TimeAllocation",
+    "type": "object"
+   },
+   "Validation": {
+    "additionalProperties": false,
+    "properties": {
+     "checked_by": {
+      "const": "verifier_campagne",
+      "title": "Checked By",
+      "type": "string"
+     },
+     "checks_passed": {
+      "title": "Checks Passed",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "checked_by",
+     "checks_passed"
+    ],
+    "title": "Validation",
+    "type": "object"
+   },
+   "strategy__brief__ScheduleItem": {
+    "additionalProperties": false,
+    "properties": {
+     "action": {
+      "minLength": 1,
+      "title": "Action",
+      "type": "string"
+     },
+     "channel": {
+      "const": "instagram",
+      "title": "Channel",
+      "type": "string"
+     },
+     "cost_mad": {
+      "minimum": 0.0,
+      "title": "Cost Mad",
+      "type": "number"
+     },
+     "day": {
+      "maximum": 7.0,
+      "minimum": 1.0,
+      "title": "Day",
+      "type": "integer"
+     },
+     "estimated_minutes": {
+      "minimum": 0.0,
+      "title": "Estimated Minutes",
+      "type": "integer"
+     },
+     "format": {
+      "enum": [
+       "reel",
+       "story",
+       "other"
+      ],
+      "title": "Format",
+      "type": "string"
+     },
+     "objective": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Objective"
+     }
+    },
+    "required": [
+     "day",
+     "channel",
+     "format",
+     "action",
+     "estimated_minutes",
+     "cost_mad"
+    ],
+    "title": "ScheduleItem",
+    "type": "object"
+   },
+   "strategy__campaign_service__ScheduleItem": {
+    "additionalProperties": false,
+    "properties": {
+     "action": {
+      "title": "Action",
+      "type": "string"
+     },
+     "cost_mad": {
+      "title": "Cost Mad",
+      "type": "integer"
+     },
+     "day": {
+      "title": "Day",
+      "type": "integer"
+     },
+     "format": {
+      "title": "Format",
+      "type": "string"
+     },
+     "minutes": {
+      "title": "Minutes",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "day",
+     "format",
+     "action",
+     "minutes",
+     "cost_mad"
+    ],
+    "title": "ScheduleItem",
+    "type": "object"
+   }
+  }
+ },
+ "info": {
+  "title": "ShopPilot AI — Strategy API",
+  "version": "0.1.0"
+ },
+ "openapi": "3.1.0",
+ "paths": {
+  "/api/strategy/analyze": {
+   "post": {
+    "operationId": "analyze_api_strategy_analyze_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "examples": {
+        "default": {
+         "summary": "Analyse déterministe seule",
+         "value": {
+          "include_insights": false,
+          "simulation_week": "2018-06-16"
+         }
+        },
+        "insights": {
+         "summary": "Avec les explications de l'IA (1 appel)",
+         "value": {
+          "include_insights": true,
+          "simulation_week": "2018-06-16"
+         }
+        }
+       },
+       "schema": {
+        "$ref": "#/components/schemas/AnalyzeOptions"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AnalyzeResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AnalyzeResponse"
+        }
+       }
+      },
+      "description": "data_not_found : aucune base de données pour cette boutique."
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AnalyzeResponse"
+        }
+       }
+      },
+      "description": "profile_missing ou profile_invalid : aucun profil enregistré utilisable."
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AnalyzeResponse"
+        }
+       }
+      },
+      "description": "invalid_request (champ inconnu ou invalide, JSON mal formé) ou invalid_input."
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AnalyzeResponse"
+        }
+       }
+      },
+      "description": "simulation_unavailable : la simulation Olist ou le modèle n'a pas pu s'exécuter."
+     }
+    },
+    "summary": "Analyze",
+    "tags": [
+     "strategy"
+    ]
+   }
+  },
+  "/api/strategy/campaign": {
+   "post": {
+    "operationId": "campaign_api_strategy_campaign_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "examples": {
+        "checked": {
+         "description": "Remplacez la valeur par report.report_id renvoyé par /api/strategy/analyze appelé avec la même semaine et la même langue. S'il ne correspond plus : 409 report_outdated.",
+         "summary": "Avec le report_id de l'analyse",
+         "value": {
+          "expected_report_id": "<report.report_id de /api/strategy/analyze>",
+          "max_attempts": 1,
+          "simulation_week": "2018-06-16",
+          "use_insights": false
+         }
+        },
+        "default": {
+         "description": "La campagne suit l'analyse calculée au moment de l'appel.",
+         "summary": "Sans contrôle de cohérence",
+         "value": {
+          "max_attempts": 1,
+          "simulation_week": "2018-06-16",
+          "use_insights": false
+         }
+        }
+       },
+       "schema": {
+        "$ref": "#/components/schemas/CampaignOptions"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CampaignResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CampaignResponse"
+        }
+       }
+      },
+      "description": "data_not_found : aucune base de données pour cette boutique."
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CampaignResponse"
+        }
+       }
+      },
+      "description": "report_outdated : expected_report_id ne correspond pas à l'analyse actuelle (données modifiées, ou semaine ou langue différentes) ; la réponse contient le report_id actuel. Ou profile_missing / profile_invalid."
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CampaignResponse"
+        }
+       }
+      },
+      "description": "invalid_request (champ inconnu ou invalide, JSON mal formé) ou invalid_input."
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CampaignResponse"
+        }
+       }
+      },
+      "description": "simulation_unavailable : la simulation Olist ou le modèle n'a pas pu s'exécuter."
+     }
+    },
+    "summary": "Campaign",
+    "tags": [
+     "strategy"
+    ]
+   }
+  },
+  "/health": {
+   "get": {
+    "operationId": "health_health_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Health"
+   }
+  }
+ }
+}

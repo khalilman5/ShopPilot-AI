@@ -1,0 +1,993 @@
+{
+  "$defs": {
+    "Business": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "business_type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Business Type"
+        },
+        "sector": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sector"
+        },
+        "city": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "City"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "target_audience": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TargetAudience"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "objectives": {
+          "items": {
+            "$ref": "#/$defs/Objective"
+          },
+          "minItems": 1,
+          "title": "Objectives",
+          "type": "array"
+        },
+        "marketing_budget_mad": {
+          "minimum": 0,
+          "title": "Marketing Budget Mad",
+          "type": "number"
+        },
+        "weekly_minutes": {
+          "minimum": 0,
+          "title": "Weekly Minutes",
+          "type": "integer"
+        },
+        "has_physical_store": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Has Physical Store"
+        },
+        "has_customer_contacts": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Has Customer Contacts"
+        },
+        "channels_used": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Channels Used"
+        }
+      },
+      "required": [
+        "name",
+        "objectives",
+        "marketing_budget_mad",
+        "weekly_minutes"
+      ],
+      "title": "Business",
+      "type": "object"
+    },
+    "CallToAction": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "dm_keyword",
+          "title": "Kind",
+          "type": "string"
+        },
+        "keyword": {
+          "minLength": 1,
+          "title": "Keyword",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "keyword"
+      ],
+      "title": "CallToAction",
+      "type": "object"
+    },
+    "ChannelPlan": {
+      "additionalProperties": false,
+      "properties": {
+        "channel_id": {
+          "title": "Channel Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "level": {
+          "title": "Level",
+          "type": "string"
+        },
+        "level_label": {
+          "title": "Level Label",
+          "type": "string"
+        },
+        "suitability_score": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Suitability Score",
+          "type": "integer"
+        },
+        "feasibility": {
+          "enum": [
+            "feasible",
+            "to_verify",
+            "not_feasible"
+          ],
+          "title": "Feasibility",
+          "type": "string"
+        },
+        "feasibility_detail": {
+          "title": "Feasibility Detail",
+          "type": "string"
+        },
+        "reasons": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Reasons",
+          "type": "array"
+        },
+        "limitations": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Limitations",
+          "type": "array"
+        },
+        "weekly_minutes_estimate": {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "integer"
+            }
+          ],
+          "title": "Weekly Minutes Estimate",
+          "type": "array"
+        },
+        "first_action": {
+          "title": "First Action",
+          "type": "string"
+        },
+        "role": {
+          "enum": [
+            "executed",
+            "recommended_not_generated",
+            "not_suitable"
+          ],
+          "title": "Role",
+          "type": "string"
+        }
+      },
+      "required": [
+        "channel_id",
+        "name",
+        "level",
+        "level_label",
+        "suitability_score",
+        "feasibility",
+        "feasibility_detail",
+        "reasons",
+        "limitations",
+        "weekly_minutes_estimate",
+        "first_action",
+        "role"
+      ],
+      "title": "ChannelPlan",
+      "type": "object"
+    },
+    "Constraints": {
+      "additionalProperties": false,
+      "properties": {
+        "campaign_budget_mad": {
+          "minimum": 0,
+          "title": "Campaign Budget Mad",
+          "type": "number"
+        },
+        "allowed_feature_source": {
+          "const": "product_name_only",
+          "title": "Allowed Feature Source",
+          "type": "string"
+        },
+        "prohibited_claims": {
+          "items": {
+            "$ref": "#/$defs/ProhibitedClaim"
+          },
+          "title": "Prohibited Claims",
+          "type": "array"
+        },
+        "stock_limitation": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Stock Limitation"
+        },
+        "missing_information": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Missing Information",
+          "type": "array"
+        },
+        "assumptions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Assumptions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "campaign_budget_mad",
+        "allowed_feature_source",
+        "prohibited_claims",
+        "missing_information",
+        "assumptions"
+      ],
+      "title": "Constraints",
+      "type": "object"
+    },
+    "ContentItem": {
+      "additionalProperties": false,
+      "properties": {
+        "content_id": {
+          "title": "Content Id",
+          "type": "string"
+        },
+        "platform": {
+          "const": "instagram",
+          "title": "Platform",
+          "type": "string"
+        },
+        "format": {
+          "enum": [
+            "reel",
+            "story"
+          ],
+          "title": "Format",
+          "type": "string"
+        },
+        "day": {
+          "maximum": 7,
+          "minimum": 1,
+          "title": "Day",
+          "type": "integer"
+        },
+        "caption": {
+          "minLength": 1,
+          "title": "Caption",
+          "type": "string"
+        },
+        "call_to_action": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CallToAction"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "hook": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Hook"
+        },
+        "visual_direction": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Visual Direction"
+        },
+        "target_audience": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Target Audience"
+        },
+        "objective": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Objective"
+        }
+      },
+      "required": [
+        "content_id",
+        "platform",
+        "format",
+        "day",
+        "caption"
+      ],
+      "title": "ContentItem",
+      "type": "object"
+    },
+    "DataContext": {
+      "additionalProperties": false,
+      "properties": {
+        "demand_source": {
+          "const": "olist_simulation",
+          "title": "Demand Source",
+          "type": "string"
+        },
+        "simulation_week": {
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "title": "Simulation Week",
+          "type": "string"
+        },
+        "notice": {
+          "title": "Notice",
+          "type": "string"
+        }
+      },
+      "required": [
+        "demand_source",
+        "simulation_week",
+        "notice"
+      ],
+      "title": "DataContext",
+      "type": "object"
+    },
+    "Indicator": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value"
+        },
+        "unit": {
+          "title": "Unit",
+          "type": "string"
+        },
+        "source": {
+          "enum": [
+            "strategy_agent",
+            "olist_simulation",
+            "merchant_input"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        }
+      },
+      "required": [
+        "value",
+        "unit",
+        "source"
+      ],
+      "title": "Indicator",
+      "type": "object"
+    },
+    "Objective": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "enum": [
+            "increase_sales",
+            "clear_stock",
+            "increase_engagement"
+          ],
+          "title": "Id",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "weight": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Weight",
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "weight"
+      ],
+      "title": "Objective",
+      "type": "object"
+    },
+    "Price": {
+      "additionalProperties": false,
+      "properties": {
+        "amount": {
+          "minimum": 0,
+          "title": "Amount",
+          "type": "number"
+        },
+        "currency": {
+          "const": "MAD",
+          "title": "Currency",
+          "type": "string"
+        }
+      },
+      "required": [
+        "amount",
+        "currency"
+      ],
+      "title": "Price",
+      "type": "object"
+    },
+    "Product": {
+      "additionalProperties": false,
+      "properties": {
+        "product_id": {
+          "minLength": 1,
+          "title": "Product Id",
+          "type": "string"
+        },
+        "commercial_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Commercial Name"
+        },
+        "eligible_for_promotion": {
+          "title": "Eligible For Promotion",
+          "type": "boolean"
+        },
+        "stock_state": {
+          "enum": [
+            "unknown",
+            "out_of_stock",
+            "in_stock"
+          ],
+          "title": "Stock State",
+          "type": "string"
+        },
+        "stock_quantity": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Stock Quantity"
+        },
+        "price": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Price"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "selection_reasons": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Selection Reasons",
+          "type": "array"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        },
+        "indicators": {
+          "additionalProperties": {
+            "$ref": "#/$defs/Indicator"
+          },
+          "title": "Indicators",
+          "type": "object"
+        }
+      },
+      "required": [
+        "product_id",
+        "eligible_for_promotion",
+        "stock_state",
+        "selection_reasons",
+        "warnings",
+        "indicators"
+      ],
+      "title": "Product",
+      "type": "object"
+    },
+    "ProhibitedClaim": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "description"
+      ],
+      "title": "ProhibitedClaim",
+      "type": "object"
+    },
+    "Schedule": {
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "items": {
+            "$ref": "#/$defs/ScheduleItem"
+          },
+          "maxItems": 7,
+          "minItems": 7,
+          "title": "Items",
+          "type": "array"
+        },
+        "total_minutes": {
+          "minimum": 0,
+          "title": "Total Minutes",
+          "type": "integer"
+        },
+        "max_minutes": {
+          "minimum": 0,
+          "title": "Max Minutes",
+          "type": "integer"
+        },
+        "total_cost_mad": {
+          "minimum": 0,
+          "title": "Total Cost Mad",
+          "type": "number"
+        }
+      },
+      "required": [
+        "items",
+        "total_minutes",
+        "max_minutes",
+        "total_cost_mad"
+      ],
+      "title": "Schedule",
+      "type": "object"
+    },
+    "ScheduleItem": {
+      "additionalProperties": false,
+      "properties": {
+        "day": {
+          "maximum": 7,
+          "minimum": 1,
+          "title": "Day",
+          "type": "integer"
+        },
+        "channel": {
+          "const": "instagram",
+          "title": "Channel",
+          "type": "string"
+        },
+        "format": {
+          "enum": [
+            "reel",
+            "story",
+            "other"
+          ],
+          "title": "Format",
+          "type": "string"
+        },
+        "action": {
+          "minLength": 1,
+          "title": "Action",
+          "type": "string"
+        },
+        "objective": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Objective"
+        },
+        "estimated_minutes": {
+          "minimum": 0,
+          "title": "Estimated Minutes",
+          "type": "integer"
+        },
+        "cost_mad": {
+          "minimum": 0,
+          "title": "Cost Mad",
+          "type": "number"
+        }
+      },
+      "required": [
+        "day",
+        "channel",
+        "format",
+        "action",
+        "estimated_minutes",
+        "cost_mad"
+      ],
+      "title": "ScheduleItem",
+      "type": "object"
+    },
+    "Strategy": {
+      "additionalProperties": false,
+      "properties": {
+        "primary_objective": {
+          "enum": [
+            "increase_sales",
+            "clear_stock",
+            "increase_engagement"
+          ],
+          "title": "Primary Objective",
+          "type": "string"
+        },
+        "positioning": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Positioning"
+        },
+        "campaign_angle": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Campaign Angle"
+        },
+        "main_message": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Main Message"
+        },
+        "value_proposition": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value Proposition"
+        },
+        "tone": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tone"
+        },
+        "rationale": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rationale"
+        },
+        "status": {
+          "enum": [
+            "not_generated",
+            "generated"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "primary_objective",
+        "status"
+      ],
+      "title": "Strategy",
+      "type": "object"
+    },
+    "TargetAudience": {
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "basis": {
+          "enum": [
+            "assumption",
+            "customer_data"
+          ],
+          "title": "Basis",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text",
+        "basis"
+      ],
+      "title": "TargetAudience",
+      "type": "object"
+    },
+    "Validation": {
+      "additionalProperties": false,
+      "properties": {
+        "checked_by": {
+          "const": "verifier_campagne",
+          "title": "Checked By",
+          "type": "string"
+        },
+        "checks_passed": {
+          "title": "Checks Passed",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "checked_by",
+        "checks_passed"
+      ],
+      "title": "Validation",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "brief_id": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Brief Id",
+      "type": "string"
+    },
+    "generated_at": {
+      "title": "Generated At",
+      "type": "string"
+    },
+    "language": {
+      "enum": [
+        "fr",
+        "ary"
+      ],
+      "title": "Language",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "complete",
+        "follow_up_only",
+        "strategy_only"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "data_context": {
+      "$ref": "#/$defs/DataContext"
+    },
+    "business": {
+      "$ref": "#/$defs/Business"
+    },
+    "product": {
+      "$ref": "#/$defs/Product"
+    },
+    "strategy": {
+      "$ref": "#/$defs/Strategy"
+    },
+    "channels": {
+      "items": {
+        "$ref": "#/$defs/ChannelPlan"
+      },
+      "title": "Channels",
+      "type": "array"
+    },
+    "content": {
+      "items": {
+        "$ref": "#/$defs/ContentItem"
+      },
+      "title": "Content",
+      "type": "array"
+    },
+    "schedule": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Schedule"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "constraints": {
+      "$ref": "#/$defs/Constraints"
+    },
+    "validation": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Validation"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "brief_id",
+    "generated_at",
+    "language",
+    "status",
+    "data_context",
+    "business",
+    "product",
+    "strategy",
+    "channels",
+    "content",
+    "schedule",
+    "constraints",
+    "validation"
+  ],
+  "title": "CampaignBrief",
+  "type": "object"
+}

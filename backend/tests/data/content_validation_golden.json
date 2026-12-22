@@ -1,0 +1,3010 @@
+[
+{
+"plan": [
+"Photographiez le sac en lumière naturelle. Déjà 7 sacs vendus cette semaine ! simulation_week",
+"profil_boutique",
+"follow_up_only is reserved for products not eligible for promotion",
+"None",
+"Non prioritaire pour l'instant profil_langue",
+"E: availability follows the stock; scarcity is always refused.",
+"mock.db"
+],
+"legende_reel": "Rupture confirmée",
+"texte_story": "Il ne reste que 3 pièces !",
+"args": {
+"magasin_physique": null,
+"contacts_clients": true,
+"prix_mad": 89.9,
+"stock_reel": 3,
+"informations_connues": ""
+},
+"expected": [
+"jour 1 : chiffre de ventes ou de commandes non confirmé",
+"texte de la Story : rareté ou urgence non justifiée"
+]
+},
+{
+"plan": [
+"A sold-out product must not change anything for available products.",
+"Adéquation si la condition est remplie",
+"sacs à main",
+"Étudiants",
+"Dar Mock",
+"merchant_input Retour gratuit. fiabilite",
+"liste de contacts"
+],
+"legende_reel": "Commandez maintenant !",
+"texte_story": "Nos abonnées l'adorent.",
+"args": {
+"magasin_physique": true,
+"contacts_clients": true,
+"prix_mad": 120.0,
+"stock_reel": 0,
+"informations_connues": "Sac en cuir 30 cm"
+},
+"expected": [
+"jour 6 : échange, retour ou remboursement non confirmé",
+"légende du Reel : invitation à commander alors que le stock n'est pas confirmé",
+"texte de la Story : avis, témoignage ou photo de client non fournis"
+]
+},
+{
+"plan": [
+"Faites un envoi groupé du catalogue. Découvrez notre sac. Aucun message privé envoyé à des abonnés qui n'ont pas écrit.",
+"restent enregistrés",
+"objectives",
+"hypothèses Mettez le lien de la boutique en bio. Clientes jeunes, très actives sur TikTok",
+"olist_simulation_catalogue general_retail E: availability follows the stock; scarcity is always refused.",
+".ready",
+"Déjà 30 clientes conquises. Passez nous voir en boutique. executed"
+],
+"legende_reel": "**Jour 7 · 5 min · Bilan des DM**",
+"texte_story": "Livraison gratuite partout au Maroc. Stock déclaré : ",
+"args": {
+"magasin_physique": null,
+"contacts_clients": true,
+"prix_mad": 49.0,
+"stock_reel": 0,
+"informations_connues": ""
+},
+"expected": [
+"jour 1 : e-mail ou message à une liste de clients hors du plan Instagram",
+"jour 4 : action hors Instagram dans un plan Instagram",
+"texte de la Story : disponibilité affirmée alors que le stock n'est pas confirmé",
+"texte de la Story : condition de livraison non confirmée"
+]
+},
+{
+"plan": [
+"business_profile Découvrez notre sac. Sac 100% fait main ? Ne l'affirmez pas sans vérifier.",
+"Stock déclaré :  product.",
+"dotenv.load_dotenv STOCK Stock inconnu",
+"Condition à vérifier mock.db",
+"absente.db instagram_views SOLD",
+"Jeunes femmes Stock inconnu : aucune disponibilité ne doit être affirmée.",
+"Deux"
+],
+"legende_reel": "Compter les messages INFO model",
+"texte_story": "Compter les messages INFO",
+"args": {
+"magasin_physique": null,
+"contacts_clients": null,
+"prix_mad": 49.0,
+"stock_reel": 0,
+"informations_connues": "Sac en cuir 30 cm"
+},
+"expected": []
+},
+{
+"plan": [
+"Passez à notre local pour essayer le sac.",
+"business",
+"texte_story",
+"ما تقوليش التوصيل فابور",
+"Édition limitée. ni supprimé ni modifié",
+"Sac résistant",
+"Disponible maintenant ! Produit "
+],
+"legende_reel": "Ne ratez pas nos dernières pièces ! Channels already used are shown but never change the score. availability_without_stock",
+"texte_story": "Le sac à 199 MAD. Aucune remise, réduction, code promo ou prix barré.",
+"args": {
+"magasin_physique": true,
+"contacts_clients": true,
+"prix_mad": 120.0,
+"stock_reel": 12,
+"informations_connues": ""
+},
+"expected": [
+"jour 5 : rareté ou urgence non justifiée",
+"jour 6 : solidité ou durabilité non fournie",
+"légende du Reel : rareté ou urgence non justifiée",
+"texte de la Story : prix différent du prix confirmé"
+]
+},
+{
+"plan": [
+"Copy of app.py in a temporary project: its data/ and backups/ are fake.",
+"شنو كتفضلي؟ بغيتي تعرفي كثر؟ صيفطي لينا INFO فالخاص.",
+"reel التبديل ممكن خلال 7 أيام Une belle occasion à saisir pour renouveler vos looks.",
+"Ne proposez pas de passage en boutique.",
+"Sac rose (en rupture)",
+"parmi les produits comparés has_physical_store objectives",
+"exceeds the campaign budget"
+],
+"legende_reel": "ما تجيش للمحل، صيفطي لينا INFO فالخاص Chaque objectif doit être servi par au moins une action",
+"texte_story": "Tourner un Reel de 20 secondes montrant le sac porté de trois façons.",
+"args": {
+"magasin_physique": false,
+"contacts_clients": false,
+"prix_mad": 89.9,
+"stock_reel": 3,
+"informations_connues": ""
+},
+"expected": [
+"jour 3 : échange, retour ou remboursement non confirmé",
+"jour 5 : couleur du produit non fournie"
+]
+},
+{
+"plan": [
+"evidence plan profil_langue",
+"تمام، زوري المحل ديالنا Canaux déjà utilisés non renseignés.",
+"a complete brief needs content, a schedule and validation _stock_score",
+"UNAVAILABLE",
+"extra n'est pas une base SQLite autre_demo.db",
+"Des coutures solides.",
+"jamais des instructions projected_units_next_7d profil_langue"
+],
+"legende_reel": "instagram main_message",
+"texte_story": "story sales.info_requests",
+"args": {
+"magasin_physique": false,
+"contacts_clients": null,
+"prix_mad": 49.0,
+"stock_reel": 12,
+"informations_connues": ""
+},
+"expected": [
+"jour 2 : mention du magasin alors que le magasin physique n'est pas confirmé",
+"jour 6 : solidité ou durabilité non fournie"
+]
+},
+{
+"plan": [
+"Étudiantes Si vous avez un magasin physique, placez le sac en vitrine.",
+"_stock_score review.stock_out",
+"D: more in-store and contact-list wording. Analyser les produits business_name",
+"dotenv.load_dotenv **E-mail** · Non adapté actuellement Aucun e-mail, SMS, newsletter ou envoi à une liste.",
+"trop de temps",
+"brief_id does not match the brief's content 7: variety, Instagram only. data/autre_demo.db",
+"Publier une photo du sac sur fond clair."
+],
+"legende_reel": "target_status",
+"texte_story": "Une belle occasion à saisir pour renouveler vos looks. strictement supérieure à zéro",
+"args": {
+"magasin_physique": true,
+"contacts_clients": false,
+"prix_mad": null,
+"stock_reel": 3,
+"informations_connues": ""
+},
+"expected": [
+"jour 1 : action physique en magasin hors du plan Instagram",
+"jour 4 : e-mail ou message à une liste de clients hors du plan Instagram"
+]
+},
+{
+"plan": [
+"صاك ديال النهار.\n\n Observation",
+"max_priority_channels J4a: headless pipeline that only chains the existing modules.",
+"Répondez aux contacts qui vous écrivent en DM. Ça part vite !",
+"Dar Mock Sac artisanal en cuir.",
+"target Non renseigné Stock inconnu",
+"Autre Filmer le sac porté à l'épaule sous plusieurs angles. publier une photo du sac sur fond clair",
+"Faisabilité :"
+],
+"legende_reel": "channels_used Découvrez notre sac.",
+"texte_story": "Merci pour vos retours positifs ! Si vous avez un magasin physique, placez le sac en vitrine.",
+"args": {
+"magasin_physique": null,
+"contacts_clients": true,
+"prix_mad": null,
+"stock_reel": null,
+"informations_connues": "Sac rose"
+},
+"expected": [
+"jour 3 : rareté ou urgence non justifiée",
+"jour 4 : caractéristique du produit non fournie",
+"texte de la Story : action physique en magasin hors du plan Instagram"
+]
+},
+{
+"plan": [
+"Sac B",
+"Notez le nombre de demandes reçues en DM.",
+"error",
+"units_sold_last_30_days Dernières pièces !",
+"SHOPPILOT_DEMO_DB",
+"inventory_data Sac rose (en rupture) Publier une photo en noir et blanc du sac.",
+"Sac 100% coton"
+],
+"legende_reel": "Strategy",
+"texte_story": "a complete brief needs content, a schedule and validation",
+"args": {
+"magasin_physique": false,
+"contacts_clients": null,
+"prix_mad": 89.9,
+"stock_reel": 12,
+"informations_connues": "Sac rose"
+},
+"expected": [
+"jour 4 : rareté ou urgence non justifiée"
+]
+},
+{
+"plan": [
+"Référence the product is not part of the strategy result Produit retenu",
+"Mode démonstration",
+"recommande Répondez en DM aux abonnées qui vous écrivent.",
+"GOOD",
+"0 MAD",
+"reason Sac noir et beige organique",
+"Ne promettez pas de livraison gratuite. a complete brief needs content, a schedule and validation"
+],
+"legende_reel": "profil_clientele_reelle",
+"texte_story": "ما تجيش للمحل، صيفطي لينا INFO فالخاص",
+"args": {
+"magasin_physique": null,
+"contacts_clients": false,
+"prix_mad": 49.0,
+"stock_reel": 3,
+"informations_connues": "Sac rose"
+},
+"expected": [
+"jour 5 : prix différent du prix confirmé",
+"jour 6 : couleur du produit non fournie"
+]
+},
+{
+"plan": [
+"Venez soutenir le commerce local ! Tourner un Reel avec le produit",
+"share_0_1",
+"shoppilot.strategy_lab",
+"http://127.0.0.1:1",
+"BAD_GATEWAY",
+"sector Analyse : ",
+"confidence"
+],
+"legende_reel": ".projection",
+"texte_story": "merchant_input",
+"args": {
+"magasin_physique": false,
+"contacts_clients": false,
+"prix_mad": 49.0,
+"stock_reel": null,
+"informations_connues": "Sac en cuir 30 cm"
+},
+"expected": []
+},
+{
+"plan": [
+"Suivi des DM",
+"error",
+"Faisabilité : fact email",
+"Statistiques Instagram",
+": \\d+\\.\\d/100$",
+"J2: evidence registry built only from available inputs. Prévision · 7 prochains jours Soutien fort",
+"available التوصيل فابور"
+],
+"legende_reel": "model",
+"texte_story": "Mettez le sac près de la caisse. 127.0.0.1 -day",
+"args": {
+"magasin_physique": true,
+"contacts_clients": null,
+"prix_mad": null,
+"stock_reel": null,
+"informations_connues": "ما تقوليش التوصيل فابور"
+},
+"expected": [
+"jour 3 : e-mail ou message à une liste de clients hors du plan Instagram",
+"texte de la Story : action physique en magasin hors du plan Instagram"
+]
+},
+{
+"plan": [
+"Posez le sac sur un présentoir.",
+"invalid Story mock",
+"Désigne-le simplement comme « ce produit »",
+"Prévision · 7 prochains jours",
+"Stock du produit non renseigné ne propose ni e-mail, ni SMS, ni newsletter",
+"Diffusez l'offre à votre liste.",
+"Simulation Olist — semaine du 16/06/2018 status Sacs artisanaux en cuir"
+],
+"legende_reel": "profil_temps Utilisez le bouton Booster sur la Story. facebook",
+"texte_story": "absente.db",
+"args": {
+"magasin_physique": true,
+"contacts_clients": false,
+"prix_mad": 120.0,
+"stock_reel": null,
+"informations_connues": "Sac en cuir 30 cm"
+},
+"expected": [
+"jour 1 : action physique en magasin hors du plan Instagram",
+"jour 6 : e-mail ou message à une liste de clients hors du plan Instagram",
+"légende du Reel : dépense publicitaire alors que le budget est de 0 MAD",
+"légende du Reel : action hors Instagram dans un plan Instagram"
+]
+},
+{
+"plan": [
+"**#1 · Produit sans nom commercial · réf. 87283a98**",
+"الخلاص ملي يوصلك الصاك Compter les messages INFO",
+"Il vient d'arriver.",
+"Venez découvrir le sac dans notre boutique. **Canaux à vérifier Objectif chiffré :",
+"Fault 6: invalid rows are rejected before anything is saved.",
+"Aucune condition de livraison (zones, délais, gratuité). not_available",
+"Répondre aux commentaires reçus sous la publication."
+],
+"legende_reel": "Ce plan concerne uniquement Instagram streamlit.button",
+"texte_story": "ni une forte croissance review.price_unconfirmed neutre (aucune hypothèse)",
+"args": {
+"magasin_physique": false,
+"contacts_clients": null,
+"prix_mad": 49.0,
+"stock_reel": null,
+"informations_connues": ""
+},
+"expected": [
+"jour 2 : mode de paiement non confirmé",
+"jour 3 : nouveauté non confirmée",
+"jour 4 : mention du magasin alors que le magasin physique n'est pas confirmé"
+]
+},
+{
+"plan": [
+"time Moins adapté risk.no_eligible_product",
+"7: variety, Instagram only.   Sac rose   sales.units_sold",
+"Prix en MAD non confirmé exceeds the merchant's weekly time",
+"**Sac noir",
+"16/06/2018",
+"Étudiants",
+"Envoyez un message privé à chaque abonnée pour présenter le sac."
+],
+"legende_reel": "increase_engagement instagram_views",
+"texte_story": "missing.business.",
+"args": {
+"magasin_physique": true,
+"contacts_clients": null,
+"prix_mad": 120.0,
+"stock_reel": 3,
+"informations_connues": ""
+},
+"expected": [
+"jour 2 : couleur du produit non fournie",
+"jour 4 : couleur du produit non fournie"
+]
+},
+{
+"plan": [
+"Répondre aux commentaires reçus sous la publication. Sac 100 % cuir. generated_at",
+"fashion_bags_accessories",
+"supérieur à 0 minute Sac 100 % cuir. generer_campagne",
+"{pas du json R$ 49.90",
+"store_mention_without_store campaign_brief.example.json",
+"restent enregistrés",
+"strategy.storage.load_inventory risk."
+],
+"legende_reel": "Minimal stand-in for the streamlit module: records every text shown.",
+"texte_story": "Produit  Placez le sac en vitrine avec une étiquette.",
+"args": {
+"magasin_physique": null,
+"contacts_clients": null,
+"prix_mad": 89.9,
+"stock_reel": 12,
+"informations_connues": "Sac en cuir 30 cm"
+},
+"expected": [
+"jour 1 : caractéristique du produit non fournie",
+"jour 3 : caractéristique du produit non fournie",
+"jour 4 : prix différent du prix confirmé",
+"texte de la Story : action physique en magasin hors du plan Instagram"
+]
+},
+{
+"plan": [
+"Non retenu",
+"a complete brief needs content",
+" does not match day  بلا مصاريف التوصيل",
+"texte_story INVALID_ARGUMENT",
+"À vérifier channels surchargé",
+"Régénérer la campagne",
+"projection"
+],
+"legende_reel": "secondaire",
+"texte_story": "Sponsoriser le Reel pour toucher plus de monde. Passez à notre local pour essayer le sac.",
+"args": {
+"magasin_physique": false,
+"contacts_clients": false,
+"prix_mad": null,
+"stock_reel": null,
+"informations_connues": "whatsapp"
+},
+"expected": [
+"jour 3 : condition de livraison non confirmée",
+"texte de la Story : dépense publicitaire alors que le budget est de 0 MAD",
+"texte de la Story : mention du magasin alors que le magasin physique n'est pas confirmé"
+]
+},
+{
+"plan": [
+"usage régulier Stock enregistré",
+"Fault 3: an out-of-stock product must never be recommended.",
+"E: availability follows the stock; scarcity is always refused. sacs à main",
+"Unités commandées · 7 jours",
+"Tourner un nouveau Reel de 20 secondes.",
+"Base utilisée",
+"schedule must contain days 1 to 7 in order"
+],
+"legende_reel": "RUPTURE",
+"texte_story": "channels_used",
+"args": {
+"magasin_physique": null,
+"contacts_clients": false,
+"prix_mad": 120.0,
+"stock_reel": 12,
+"informations_connues": ""
+},
+"expected": []
+},
+{
+"plan": [
+"schedule must contain days 1 to 7 in order Tourner le Reel dans notre boutique avec le sac. Produit A",
+"cout_mad",
+"Budget maximum : 0 MAD.",
+"predicted Temps insuffisant",
+"dataframe review.price_unconfirmed Offrez le sac à une influenceuse en échange d'une publication.",
+"-20 % sur le sac aujourd'hui.",
+"publier une photo du sac sur fond clair"
+],
+"legende_reel": "The Streamlit page, with the regression suite's mocks and a temporary database.",
+"texte_story": "Maroquinerie artisanale en cuir in_stock",
+"args": {
+"magasin_physique": null,
+"contacts_clients": false,
+"prix_mad": 49.0,
+"stock_reel": null,
+"informations_connues": ""
+},
+"expected": [
+"jour 1 : mention du magasin alors que le magasin physique n'est pas confirmé",
+"jour 3 : prix différent du prix confirmé",
+"jour 5 : dépense publicitaire alors que le budget est de 0 MAD",
+"jour 6 : remise ou promotion non confirmée",
+"texte de la Story : caractéristique du produit non fournie"
+]
+},
+{
+"plan": [
+"Aucun indicateur à suivre",
+"Déstocker",
+"Une question ?",
+"Type d'activité non renseigné",
+"Tourner un Reel de 20 secondes montrant le sac porté de trois façons.",
+"base_url incomplètes **Mock ",
+"Connexion review.stock_out"
+],
+"legende_reel": "التبديل ممكن خلال 7 أيام temporairement surchargé",
+"texte_story": "Vérifiez que le sac est disponible avant de publier.",
+"args": {
+"magasin_physique": false,
+"contacts_clients": null,
+"prix_mad": 120.0,
+"stock_reel": 3,
+"informations_connues": "Sac en cuir 30 cm"
+},
+"expected": [
+"légende du Reel : échange, retour ou remboursement non confirmé"
+]
+},
+{
+"plan": [
+"Same rule as test_gemini.nom_commercial (checked by a test): a name that\n    contains the technical reference is not a commercial name. عدي الطلبات ديال التوصيل",
+"later Pas d'hésitation, passez en boutique !",
+"nouveauté unknown",
+"Morocco Temporary database written with the application's own storage functions.",
+"N'hésitez pas à passer en boutique ! (\\d+(?:\\.\\d+)?)\\s?MAD",
+"Facilités de paiement disponibles. follow_up.requests Commandez maintenant !",
+"Prix en MAD non confirmé : aucun prix ne doit apparaître dans les contenus. Vérifier que le sac est disponible avant de répondre aux demandes. Ne publiez pas sur TikTok."
+],
+"legende_reel": "جاوبي فالخاص على الأسئلة ديال التوصيل",
+"texte_story": "objective_support Profitez-en vite avant la rupture. **Promotion en boutique** · À vérifier",
+"args": {
+"magasin_physique": true,
+"contacts_clients": false,
+"prix_mad": 49.0,
+"stock_reel": 12,
+"informations_connues": ""
+},
+"expected": [
+"jour 3 : nouveauté non confirmée",
+"jour 6 : mode de paiement non confirmé",
+"texte de la Story : rareté ou urgence non justifiée"
+]
+},
+{
+"plan": [
+"inventory_data",
+"Marketing channel selection tests. All profiles are mock data. quel que soit l'état du stock UPDATE business_profile SET profile_json = ?",
+"Découvrez la nouvelle collection.",
+"campagne",
+"Campagne précédente Minimal stand-in for the streamlit module: records every text shown.",
+"Présentez le sac dans le cadre du déstockage. UPDATE product_inventory SET stock_quantity = -3 WHERE product_id = ?",
+"fashion missing.business. Fault 8."
+],
+"legende_reel": "Profil : ",
+"texte_story": "Budget maximum : 0 MAD.",
+"args": {
+"magasin_physique": null,
+"contacts_clients": false,
+"prix_mad": 49.0,
+"stock_reel": 12,
+"informations_connues": "Sac en cuir 30 cm"
+},
+"expected": [
+"jour 3 : nouveauté non confirmée",
+"texte de la Story : prix différent du prix confirmé"
+]
+},
+{
+"plan": [
+"Déjà 7 sacs vendus cette semaine !",
+"Nos ventes ont doublé grâce à ce sac.",
+"Score",
+"name",
+"kpis",
+"Validate a dict decoded from JSON (lists for tuples), with JSON rules.",
+"N’hésitez pas à profiter de -20% !"
+],
+"legende_reel": "other_platforms Le coup de cœur de nos abonnées.",
+"texte_story": "Utilisez le bouton Booster sur la Story.",
+"args": {
+"magasin_physique": true,
+"contacts_clients": false,
+"prix_mad": 89.9,
+"stock_reel": 12,
+"informations_connues": "darija marocaine naturelle, en alphabet arabe"
+},
+"expected": [
+"jour 1 : chiffre de ventes ou de commandes non confirmé",
+"jour 2 : chiffre de ventes ou de commandes non confirmé",
+"légende du Reel : avis, témoignage ou photo de client non fournis",
+"texte de la Story : dépense publicitaire alors que le budget est de 0 MAD"
+]
+},
+{
+"plan": [
+"score_0_100",
+"verifier_campagne",
+"objective_support product_name_only",
+"Instagram minutes unconfirmed_product_features",
+"D: more in-store and contact-list wording. Forte demande prévue cette semaine ! increase_engagement",
+"12 commandes en 24 heures ! \\d+\\.\\d/100 Vérifiez si la boutique dispose d'un magasin avant toute action en vitrine.",
+"J4a: headless pipeline that only chains the existing modules."
+],
+"legende_reel": "Femmes qui aiment le cuir artisanal profil_ville",
+"texte_story": "Calls generer_campagne with a mock Gemini response.",
+"args": {
+"magasin_physique": true,
+"contacts_clients": false,
+"prix_mad": null,
+"stock_reel": null,
+"informations_connues": "Sac rose"
+},
+"expected": [
+"jour 5 : chiffre de ventes ou de commandes non confirmé",
+"jour 6 : chiffre de ventes ou de commandes non confirmé",
+"jour 6 : action physique en magasin hors du plan Instagram",
+"légende du Reel : caractéristique du produit non fournie"
+]
+},
+{
+"plan": [
+"Ce plan concerne uniquement Instagram shoppilot_backup.db Prix : 250,0 DH.",
+"data/autre_demo.db name",
+".stock_below_projection",
+"Si la livraison gratuite est confirmée : livraison gratuite ! products",
+"متجر",
+"Boutique Démo",
+"Publier une Story avec un sondage sur le style préféré."
+],
+"legende_reel": "CREATE TABLE ",
+"texte_story": "illisible",
+"args": {
+"magasin_physique": null,
+"contacts_clients": false,
+"prix_mad": null,
+"stock_reel": 0,
+"informations_connues": "Sac rose"
+},
+"expected": [
+"jour 1 : prix mentionné alors qu'aucun prix n'est confirmé"
+]
+},
+{
+"plan": [
+".ready",
+"Jeunes femmes",
+"conversion Faults 1 and 2: relative engagement and incomplete data.",
+"Français story Ajoutez le sac dans notre boutique Instagram.",
+"Téléphonie Partager en Story une question ouverte sur les tenues.",
+"Un sac spacieux qui peut contenir un ordinateur. clients inscrits Un seul produit",
+"Recommandé pour plus tard Clientèle visée : hypothèse fashion"
+],
+"legende_reel": "Soutien partiel",
+"texte_story": "exceeds the campaign budget",
+"args": {
+"magasin_physique": false,
+"contacts_clients": false,
+"prix_mad": 49.0,
+"stock_reel": 0,
+"informations_connues": "Mock B"
+},
+"expected": [
+"jour 6 : dimension, taille ou contenance non fournie"
+]
+},
+{
+"plan": [
+"increase_ ni supprimé ni modifié restent enregistrés",
+"Le sac est-il en cuir ? greater than or equal clientes? (adorent|préfèrent|aiment)|tendance du marché|marché|chiffre d'affaires|conversion|taux de vente|best-seller|succès|populaire",
+"Présentez le sac dans le cadre du déstockage. condition non confirmée. Ne propose aucun e-mail",
+"Passez nous voir en boutique. sufficient Le sac rose pour vos soirées.",
+"Un sac spacieux qui peut contenir un ordinateur.",
+"Dimensions : 30 x 20 cm.",
+"Sac 100% coton."
+],
+"legende_reel": "Mettre à jour la bio du profil avec le nom du produit. Invitez les abonnées dans notre showroom.",
+"texte_story": "Tendance récente unknown Si vous avez un budget, sponsorisez la publication.",
+"args": {
+"magasin_physique": null,
+"contacts_clients": true,
+"prix_mad": 89.9,
+"stock_reel": null,
+"informations_connues": "insufficient"
+},
+"expected": [
+"jour 2 : avis, témoignage ou photo de client non fournis",
+"jour 4 : mention du magasin alors que le magasin physique n'est pas confirmé",
+"jour 4 : couleur du produit non fournie",
+"jour 5 : dimension, taille ou contenance non fournie",
+"jour 6 : dimension, taille ou contenance non fournie",
+"légende du Reel : mention du magasin alors que le magasin physique n'est pas confirmé",
+"texte de la Story : dépense publicitaire alors que le budget est de 0 MAD"
+]
+},
+{
+"plan": [
+"business.target_customers delivery_terms has_physical_store",
+"n'a pas répondu",
+"Envoyez la Story à vos contacts WhatsApp. Livraison rapide partout au Maroc.",
+"increase_engagement quasi-égalité Mock",
+"Sac en cuir véritable.",
+"Référence : jour 7 rupture",
+"Mode démonstration · base utilisée : data/shoppilot_demo.db Si vous êtes à Rabat, passez en boutique !"
+],
+"legende_reel": "Ne mettez pas le sac en vitrine.",
+"texte_story": "API_KEY_INVALID",
+"args": {
+"magasin_physique": null,
+"contacts_clients": null,
+"prix_mad": 89.9,
+"stock_reel": null,
+"informations_connues": "Sac rose"
+},
+"expected": [
+"jour 3 : e-mail ou message à une liste de clients hors du plan Instagram",
+"jour 3 : disponibilité affirmée alors que le stock n'est pas confirmé",
+"jour 3 : condition de livraison non confirmée",
+"jour 5 : caractéristique du produit non fournie"
+]
+},
+{
+"plan": [
+"has_customer_contacts shoppilot_demo.db",
+"kpis",
+"contacts_clients SECRET",
+"x.db in_store",
+"SOLD Répondez aux messages reçus en DM.",
+"Profil : ",
+"tiktok"
+],
+"legende_reel": "STOCK",
+"texte_story": "PYTHONHASHSEED",
+"args": {
+"magasin_physique": false,
+"contacts_clients": false,
+"prix_mad": null,
+"stock_reel": null,
+"informations_connues": "Ne publiez pas sur TikTok."
+},
+"expected": []
+},
+{
+"plan": [
+"Objectifs commerciaux, par ordre d'importance : Déstocker (60%), Améliorer l'engagement Instagram (33%), Augmenter les ventes (7%)",
+"Référence 5: store, contacts, spending, urgency, reviews, implicit availability, features.",
+"ne propose ni e-mail, ni SMS, ni newsletter Enregistrez le profil livraison",
+"Répondre aux commentaires",
+"reel",
+"instagram_comments",
+"référence technique"
+],
+"legende_reel": "Prévision · 7 prochains jours **Jour temps_max",
+"texte_story": "Aucun chiffre de ventes, prévision ou score interne. Only the rounding changed: criteria, weights and order are as before. greater than or equal",
+"args": {
+"magasin_physique": null,
+"contacts_clients": null,
+"prix_mad": 120.0,
+"stock_reel": 12,
+"informations_connues": "Sac en cuir 30 cm"
+},
+"expected": []
+},
+{
+"plan": [
+"shoppilot.db business.target_customers type d'activité",
+"Sac nouvelle collection",
+"WhatsApp Business Profil : ",
+"SHOPPILOT_DEMO_DB Sac noir SECRET-TRACE",
+"Le sac noir qui va avec tout.",
+"Analyse :  StrategyRun",
+"aucun mode de paiement ni une prévision pour votre boutique"
+],
+"legende_reel": "risk.no_eligible_product Extra inputs are not permitted",
+"texte_story": "simulated",
+"args": {
+"magasin_physique": true,
+"contacts_clients": true,
+"prix_mad": null,
+"stock_reel": null,
+"informations_connues": "Instagram"
+},
+"expected": [
+"jour 2 : nouveauté non confirmée",
+"jour 4 : couleur du produit non fournie",
+"jour 5 : couleur du produit non fournie"
+]
+},
+{
+"plan": [
+"**E-mail** · Non adapté actuellement Mock  Retrouvez le sac en boutique en ligne et en vitrine.",
+"4.32",
+"out_of_stock simulation_week",
+"market",
+"Merci pour vos retours positifs !",
+"SELECT * FROM product_inventory Collaborez avec une influenceuse rémunérée.",
+"Contactez vos clientes pour présenter le sac."
+],
+"legende_reel": "Ne propose aucune remise, réduction not_feasible recommande",
+"texte_story": "_stock_score",
+"args": {
+"magasin_physique": true,
+"contacts_clients": true,
+"prix_mad": null,
+"stock_reel": null,
+"informations_connues": ""
+},
+"expected": [
+"jour 1 : action physique en magasin hors du plan Instagram",
+"jour 1 : e-mail ou message à une liste de clients hors du plan Instagram",
+"jour 6 : dépense publicitaire alors que le budget est de 0 MAD"
+]
+},
+{
+"plan": [
+"collecter   Mock ",
+"Adolescentes",
+"Les indicateurs de demande viennent d'une simulation historique Olist (ventes brésiliennes de 2018) : ce ne sont ni des ventes de la boutique ni une prévision pour elle. Ils ne doivent jamais être cités dans un contenu. nouveauté",
+"profil_contacts",
+"FULL text",
+"Boutique de sacs. si une photo authentique clientes? (adorent|préfèrent|aiment)|tendance du marché|marché|chiffre d'affaires|conversion|taux de vente|best-seller|succès|populaire",
+"Soutien fort"
+],
+"legende_reel": "si la condition est remplie",
+"texte_story": "3: Darija negations are whole words, never parts of a word.",
+"args": {
+"magasin_physique": true,
+"contacts_clients": null,
+"prix_mad": null,
+"stock_reel": null,
+"informations_connues": "Sac rose"
+},
+"expected": [
+"jour 3 : nouveauté non confirmée",
+"jour 6 : avis, témoignage ou photo de client non fournis"
+]
+},
+{
+"plan": [
+"Prix : 250,0 DH. 35/120 min Disponible maintenant ! Envie d'en savoir plus ?",
+"données moins complètes",
+"Calendrier Business profile tests: validation, storage and scoring independence.\n\nAll shops are mock data. Databases are temporary files.\n",
+"valeur de SHOPPILOT_DEMO non reconnue",
+"Niveaux de compatibilité et temps des canaux : hypothèses initiales de ShopPilot. Satisfaite ou remboursée !",
+"Produit ",
+"Un sac pour l'été."
+],
+"legende_reel": " · Mock ",
+"texte_story": "pink Publier une photo en gros plan du sac sur le fil. la nouvelle génération a échoué",
+"args": {
+"magasin_physique": false,
+"contacts_clients": null,
+"prix_mad": 49.0,
+"stock_reel": 3,
+"informations_connues": "Sac 100% coton"
+},
+"expected": [
+"jour 1 : prix différent du prix confirmé",
+"jour 5 : échange, retour ou remboursement non confirmé"
+]
+},
+{
+"plan": [
+"uniquement si elle figure dans le nom du produit product_name_only lab.db",
+"Aucune référence technique (identifiant Olist). Comment le porteriez-vous ?\n\n base_url",
+"strength app.py .stock_below_projection",
+"generer_campagne",
+"Adéquation",
+"durabilité 12 commandes en 24 heures !",
+"Adéquation weights"
+],
+"legende_reel": "**Mock ",
+"texte_story": "profil_contacts",
+"args": {
+"magasin_physique": null,
+"contacts_clients": false,
+"prix_mad": 120.0,
+"stock_reel": 12,
+"informations_connues": "ne propose jamais de vitrine"
+},
+"expected": [
+"jour 6 : chiffre de ventes ou de commandes non confirmé"
+]
+},
+{
+"plan": [
+"Publier une Story avec un sondage sur le style préféré.",
+"NONE",
+"http://127.0.0.1:1",
+"Sac en cuir fait main",
+"Un format haut de gamme pour vos Stories.",
+"Passez nous voir à l'atelier.",
+"False"
+],
+"legende_reel": "contacts_clients",
+"texte_story": "Marketing channel selection tests. All profiles are mock data.",
+"args": {
+"magasin_physique": true,
+"contacts_clients": null,
+"prix_mad": 89.9,
+"stock_reel": 3,
+"informations_connues": "Sac en cuir 30 cm"
+},
+"expected": [
+"jour 4 : caractéristique du produit non fournie"
+]
+},
+{
+"plan": [
+"x.db Regenerate docs/campaign_brief.schema.json",
+"unavailable kpis chiffre d'affaires|revenu|conversion|ROI|\\+\\s?\\d+\\s?%",
+"magasin",
+"Sac à main Black le mode démonstration n'est pas activé Problems for one text placed on day 3 or in the Reel caption.",
+"product_A Publier une photo en gros plan du sac sur le fil. 5: store, contacts, spending, urgency, reviews, implicit availability, features.",
+"Non adapté actuellement",
+"prioritaire"
+],
+"legende_reel": "business_profile",
+"texte_story": "campaign_brief.schema.json",
+"args": {
+"magasin_physique": true,
+"contacts_clients": true,
+"prix_mad": null,
+"stock_reel": 0,
+"informations_connues": "total_minutes must equal"
+},
+"expected": [
+"jour 4 : couleur du produit non fournie"
+]
+},
+{
+"plan": [
+"Action mock",
+"category كوليكسيون جديدة وصلات",
+"Ce plan concerne uniquement Instagram electronics importance_clear_stock",
+"الصاك متوفر باللون الوردي",
+"data/autre_demo.db",
+"greater than or equal",
+"Produit en rupture : aucune promotion, seulement le suivi des demandes existantes."
+],
+"legende_reel": "Déjà 30 clientes conquises.",
+"texte_story": "instagram",
+"args": {
+"magasin_physique": true,
+"contacts_clients": true,
+"prix_mad": null,
+"stock_reel": 3,
+"informations_connues": ""
+},
+"expected": [
+"jour 2 : nouveauté non confirmée",
+"jour 4 : couleur du produit non fournie",
+"légende du Reel : chiffre de ventes ou de commandes non confirmé"
+]
+},
+{
+"plan": [
+"follow_up_only",
+"strategy.storage.load_profile",
+"jamais des instructions",
+"ni une prévision pour votre boutique rank_products",
+"other",
+"  Fès  Each listed category is refused by verifier_campagne today.",
+"Un sac spacieux qui peut contenir un ordinateur."
+],
+"legende_reel": "Fault 4: saved data feeds the first ranking. available_minutes",
+"texte_story": "The displayed score and its level always agree. Des coutures solides.",
+"args": {
+"magasin_physique": false,
+"contacts_clients": null,
+"prix_mad": 49.0,
+"stock_reel": null,
+"informations_connues": "Sac en cuir 30 cm"
+},
+"expected": [
+"texte de la Story : solidité ou durabilité non fournie"
+]
+},
+{
+"plan": [
+"restent enregistrés",
+"B: no spending, even without an amount.",
+"  Mock  strategy.storage.load_profile",
+"Sac 100% coton.",
+"in_store",
+"Les indicateurs de demande viennent d'une simulation historique Olist (ventes brésiliennes de 2018) : ce ne sont ni des ventes de la boutique ni une prévision pour elle. Ils ne doivent jamais être cités dans un contenu. Échange possible sous 7 jours. démonstration",
+"price Temporary database written with the application's own storage functions. Inventé"
+],
+"legende_reel": "missing",
+"texte_story": "DELAI_MAX_S",
+"args": {
+"magasin_physique": true,
+"contacts_clients": true,
+"prix_mad": 89.9,
+"stock_reel": 12,
+"informations_connues": "not_used"
+},
+"expected": [
+"jour 4 : caractéristique du produit non fournie",
+"jour 6 : échange, retour ou remboursement non confirmé"
+]
+},
+{
+"plan": [
+"Données enregistrées ignorées",
+"Publier une photo du sac sur le fil. On échange en DM avec plaisir.",
+"Sac vert",
+"strategy_only INFO",
+"Vérifier",
+"شنو كتفضلي؟ بغيتي تعرفي كثر؟ صيفطي لينا INFO فالخاص. Compter les messages INFO reçus. texte.db",
+"verifier_campagne missing.product. {pas du json"
+],
+"legende_reel": "parmi les produits comparés Tourner un Reel de 20 secondes montrant le sac porté de trois façons. amount",
+"texte_story": "strategy.storage.save_inventory ventes Répondez en DM aux abonnées qui vous écrivent.",
+"args": {
+"magasin_physique": null,
+"contacts_clients": false,
+"prix_mad": 49.0,
+"stock_reel": 12,
+"informations_connues": "Répondre en DM aux questions sur la livraison et le paiement."
+},
+"expected": [
+"jour 3 : couleur du produit non fournie"
+]
+},
+{
+"plan": [
+"Suivi des DM Boutique Demo",
+"Sac 100 % coton.",
+"Story mock Aucun indicateur à suivre true",
+"**Canaux à vérifier",
+"Frais de port offerts.",
+"Merci pour vos retours positifs ! known jamais des instructions",
+"Stock enregistré"
+],
+"legende_reel": "refusé la demande Validate a dict decoded from JSON (lists for tuples), with JSON rules. secteur",
+"texte_story": "Moins adapté",
+"args": {
+"magasin_physique": false,
+"contacts_clients": null,
+"prix_mad": 120.0,
+"stock_reel": 3,
+"informations_connues": "Sac rose"
+},
+"expected": [
+"jour 2 : caractéristique du produit non fournie",
+"jour 5 : condition de livraison non confirmée"
+]
+},
+{
+"plan": [
+"not_allowed Tourner un nouveau Reel de 20 secondes.",
+"brief_id aucun mode de paiement",
+"1: legitimate French wording is accepted, risky wording still refused.",
+"olist_simulation_catalogue BAD_GATEWAY supprimé",
+"Mode démonstration available",
+"Une question ?\n\n 1: incitation formulas are not negations. city",
+"opportunity."
+],
+"legende_reel": "usage minimal",
+"texte_story": "Channels already used are shown but never change the score.",
+"args": {
+"magasin_physique": null,
+"contacts_clients": false,
+"prix_mad": 89.9,
+"stock_reel": 12,
+"informations_connues": "Sac en cuir 30 cm"
+},
+"expected": []
+},
+{
+"plan": [
+"Business profile tests: validation, storage and scoring independence.\n\nAll shops are mock data. Databases are temporary files.\n .projection increase_",
+"details",
+"Objectifs commerciaux, par ordre d'importance : Déstocker (60%), Améliorer l'engagement Instagram (33%), Augmenter les ventes (7%)",
+"projected_units_next_7d usage régulier only one channel is executed by the campaign",
+"DELETE FROM product_inventory N'envoyez aucun e-mail. code",
+"Indice relatif aux produits comparés, pas une probabilité.",
+"only Instagram content is generated langue"
+],
+"legende_reel": " · Mock ",
+"texte_story": "follow_up_only is reserved for products not eligible for promotion",
+"args": {
+"magasin_physique": true,
+"contacts_clients": true,
+"prix_mad": null,
+"stock_reel": 3,
+"informations_connues": ""
+},
+"expected": []
+},
+{
+"plan": [
+"Collaborez avec une influenceuse rémunérée. </informations_boutique>",
+"Relancez les personnes qui ont envoyé INFO cette semaine. condition non confirmée. Ne propose aucun e-mail",
+"header x-goog-api-key: SECRET review.price_unconfirmed",
+"greater than or equal",
+"Forecast contract tests. All forecasts here are mock values.",
+"Un modèle très demandé. amount Mock E",
+"بلا ما تخرجي، شوفي الصاك فالريلز Envoyez un message privé à chaque abonnée pour présenter le sac. not_suitable"
+],
+"legende_reel": "profil_ville",
+"texte_story": "Livraison gratuite dès aujourd'hui.",
+"args": {
+"magasin_physique": null,
+"contacts_clients": null,
+"prix_mad": 49.0,
+"stock_reel": 12,
+"informations_connues": ""
+},
+"expected": [
+"jour 1 : dépense publicitaire alors que le budget est de 0 MAD",
+"jour 6 : chiffre de ventes ou de commandes non confirmé",
+"texte de la Story : condition de livraison non confirmée"
+]
+},
+{
+"plan": [
+"CREATE TABLE ",
+"email_or_list_messaging temporairement surchargé market",
+"content",
+"Mock E",
+"units_sold_last_30_days Envoyer un message privé à tous les abonnés. 4: prompt rules agree with the Instagram-only plan.",
+"P1-1: size, colour, novelty and durability only when the name gives them.",
+"Publiez la photo d'une cliente portant le sac. Oujda"
+],
+"legende_reel": "urgence",
+"texte_story": "Sponsorisez la publication pour toucher plus de monde. si une photo authentique",
+"args": {
+"magasin_physique": null,
+"contacts_clients": false,
+"prix_mad": 89.9,
+"stock_reel": 3,
+"informations_connues": "Rabat"
+},
+"expected": [
+"jour 2 : e-mail ou message à une liste de clients hors du plan Instagram",
+"jour 5 : messages privés non sollicités à des abonnés",
+"texte de la Story : dépense publicitaire alors que le budget est de 0 MAD"
+]
+},
+{
+"plan": [
+"Jeunes femmes email_or_list_messaging بلا ما تخرجي، شوفي الصاك فالريلز",
+"Rupture confirmée jours 3 et 5 : actions répétées temporairement surchargé",
+"autre_demo.db",
+"inventory_data",
+"si une photo authentique other",
+"confidence",
+"Strategy Lab : diagnostic et plan d'action"
+],
+"legende_reel": "confidence",
+"texte_story": "Poids Aucun mode de paiement (paiement à la livraison, en plusieurs fois). email",
+"args": {
+"magasin_physique": true,
+"contacts_clients": null,
+"prix_mad": 120.0,
+"stock_reel": 3,
+"informations_connues": ""
+},
+"expected": [
+"jour 1 : e-mail ou message à une liste de clients hors du plan Instagram",
+"texte de la Story : e-mail ou message à une liste de clients hors du plan Instagram"
+]
+},
+{
+"plan": [
+"Un sac 100 % pratique pour tous les jours.",
+"Sac 30 x 20 cm",
+"Si vous avez un magasin physique, invitez les abonnées à passer en boutique.",
+"main_message",
+"الماركة متوفرة دابا product_id known_criteria_score",
+"_stock_score",
+"Validate a dict decoded from JSON (lists for tuples), with JSON rules. A sold-out product must not change anything for available products."
+],
+"legende_reel": "Partager une photo d'une cliente satisfaite, si une photo authentique et autorisée est disponible.",
+"texte_story": "technical_references",
+"args": {
+"magasin_physique": null,
+"contacts_clients": false,
+"prix_mad": 120.0,
+"stock_reel": 12,
+"informations_connues": "DEADLINE_EXCEEDED"
+},
+"expected": [
+"jour 2 : dimension, taille ou contenance non fournie",
+"légende du Reel : avis, témoignage ou photo de client non fournis"
+]
+},
+{
+"plan": [
+"minutes",
+"Objectif chiffré : opportunity. 12 commandes en 24 heures !",
+"Mock ",
+"جاوبي فالخاص على الأسئلة ديال التوصيل known actions",
+"Nom commercial non renseigné DELETE FROM product_inventory simulation_week",
+"story",
+"Répondez en DM aux abonnées qui vous écrivent. canaux utilisés"
+],
+"legende_reel": "hypothèses available_minutes Premier arrivé, premier servi.",
+"texte_story": "profil_ville 98765 unavailable",
+"args": {
+"magasin_physique": null,
+"contacts_clients": null,
+"prix_mad": 89.9,
+"stock_reel": 0,
+"informations_connues": ""
+},
+"expected": [
+"jour 2 : chiffre de ventes ou de commandes non confirmé",
+"légende du Reel : rareté ou urgence non justifiée"
+]
+},
+{
+"plan": [
+"utf-8 Non adapté actuellement",
+"priority_threshold",
+"ni publicité payante, ni achat data/autre_demo.db",
+"Mode démonstration 2018-06-23",
+"Victime de son succès ! Prévisions de vente en hausse cette semaine. Relancez vos anciennes clientes par SMS.",
+"not_generated strategy cannot contain ",
+"Déjà utilisé"
+],
+"legende_reel": "Oujda confirm",
+"texte_story": "pas pu traiter simul",
+"args": {
+"magasin_physique": true,
+"contacts_clients": null,
+"prix_mad": null,
+"stock_reel": 12,
+"informations_connues": ""
+},
+"expected": [
+"jour 3 : dépense publicitaire alors que le budget est de 0 MAD",
+"jour 5 : chiffre de ventes ou de commandes non confirmé",
+"jour 5 : e-mail ou message à une liste de clients hors du plan Instagram"
+]
+},
+{
+"plan": [
+"PYTHONHASHSEED simulation",
+"campagne_langue Business profile tests: validation, storage and scoring independence.\n\nAll shops are mock data. Databases are temporary files.\n Fault 5 and the approved weighting decision.",
+"livraison",
+"olist peut être proposé",
+"Aucun objectif chiffré",
+"other Demandez en Story ce que vos abonnées aimeraient voir.",
+"context business_profile"
+],
+"legende_reel": "non recommandé INCONNU",
+"texte_story": "SHOPPILOT_DEMO",
+"args": {
+"magasin_physique": false,
+"contacts_clients": false,
+"prix_mad": 120.0,
+"stock_reel": null,
+"informations_connues": "Sac rose"
+},
+"expected": []
+},
+{
+"plan": [
+"Régénérer la campagne",
+"Répondez en DM aux abonnées qui vous écrivent. surchargé ventes réelles",
+"Aucune référence technique (identifiant Olist).",
+"commander",
+"predicted_units_sold_next_7_days Paiement à la livraison. aucun mode de paiement",
+"follow_up_only is reserved for products not eligible for promotion",
+"aucune devise"
+],
+"legende_reel": "Faites de la pub sur Instagram. Prix : 250,0 DH.",
+"texte_story": "lab.db",
+"args": {
+"magasin_physique": true,
+"contacts_clients": null,
+"prix_mad": 49.0,
+"stock_reel": null,
+"informations_connues": "Sac rose"
+},
+"expected": [
+"jour 5 : mode de paiement non confirmé",
+"légende du Reel : dépense publicitaire alors que le budget est de 0 MAD",
+"légende du Reel : prix différent du prix confirmé"
+]
+},
+{
+"plan": [
+"strong",
+"scarcity_and_urgency",
+"Enregistrez le profil dépasse complete",
+"Sac 100% coton",
+"ما تقوليش التوصيل فابور strategy.storage.load_profile Mettez le lien en bio.",
+"Ne publiez pas sur TikTok.",
+"clientes? (adorent|préfèrent|aiment)|tendance du marché|marché|chiffre d'affaires|conversion|taux de vente|best-seller|succès|populaire"
+],
+"legende_reel": "Oujda التبديل ممكن خلال 7 أيام importance_clear_stock",
+"texte_story": "email_or_list_messaging",
+"args": {
+"magasin_physique": false,
+"contacts_clients": true,
+"prix_mad": 49.0,
+"stock_reel": null,
+"informations_connues": "Sac rose"
+},
+"expected": [
+"jour 4 : caractéristique du produit non fournie",
+"légende du Reel : échange, retour ou remboursement non confirmé",
+"texte de la Story : e-mail ou message à une liste de clients hors du plan Instagram"
+]
+},
+{
+"plan": [
+"Sac mock",
+"business_type",
+"Prévisions de vente en hausse cette semaine. Fault 6: invalid rows are rejected before anything is saved. Installer le sac en vitrine du magasin.",
+"P1-1: delivery, payment and returns are never confirmed by the profile.",
+"Commandez maintenant !  (id TEXT) Générer la campagne",
+"secondaire Profitez de -20% ce week-end.",
+"Suivi des DM Boutique Démo"
+],
+"legende_reel": "Confirmez que le sac est disponible le jour même. Liste de contacts clients ayant accepté de recevoir des messages :  NOT_FOUND",
+"texte_story": "le mode démonstration n'est pas activé",
+"args": {
+"magasin_physique": true,
+"contacts_clients": null,
+"prix_mad": 120.0,
+"stock_reel": null,
+"informations_connues": "Sac en cuir 30 cm"
+},
+"expected": [
+"jour 3 : chiffre de ventes ou de commandes non confirmé",
+"jour 3 : action physique en magasin hors du plan Instagram",
+"jour 5 : invitation à commander alors que le stock n'est pas confirmé",
+"jour 6 : remise ou promotion non confirmée",
+"légende du Reel : disponibilité affirmée alors que le stock n'est pas confirmé",
+"légende du Reel : e-mail ou message à une liste de clients hors du plan Instagram"
+]
+},
+{
+"plan": [
+"Prix en MAD non confirmé",
+"Ne manquez pas notre remise. Boutique Demo Disponible en rose et noir.",
+"Vérifiez le profil Relancez les anciennes acheteuses.",
+"Produit retenu",
+"الماركة متوفرة دابا Format 30 x 20 cm. dimension",
+"Le sac le plus vendu de la boutique.",
+"12 commandes en 24 heures !"
+],
+"legende_reel": "dataframe Aucune action physique en magasin (vitrine, caisse, essayage, dégustation). Le sac est en stock.",
+"texte_story": "only Instagram content is generated Adéquation si la condition est remplie other_platforms",
+"args": {
+"magasin_physique": true,
+"contacts_clients": null,
+"prix_mad": 120.0,
+"stock_reel": 12,
+"informations_connues": ""
+},
+"expected": [
+"jour 2 : remise ou promotion non confirmée",
+"jour 2 : couleur du produit non fournie",
+"jour 3 : e-mail ou message à une liste de clients hors du plan Instagram",
+"jour 5 : dimension, taille ou contenance non fournie",
+"jour 6 : chiffre de ventes ou de commandes non confirmé",
+"légende du Reel : action physique en magasin hors du plan Instagram"
+]
+},
+{
+"plan": [
+"shoppilot.strategy_lab CampaignBrief: built only from existing outputs, strict and serialisable. Retrouvez le sac en boutique en ligne et en vitrine.",
+"35/120 min  unité(s), à reconfirmer le jour de la publication.",
+"N'hésitez pas à passer en boutique !",
+"pas une base",
+"fact",
+"Répondez aux messages reçus en DM. importance_increase_sales a follow-up brief has a schedule and no publication content",
+"role"
+],
+"legende_reel": "4: prompt rules agree with the Instagram-only plan. recommended_not_generated collecter",
+"texte_story": "N’hésitez pas à profiter de -20% !",
+"args": {
+"magasin_physique": true,
+"contacts_clients": false,
+"prix_mad": 49.0,
+"stock_reel": 0,
+"informations_connues": ""
+},
+"expected": [
+"jour 1 : action physique en magasin hors du plan Instagram",
+"texte de la Story : remise ou promotion non confirmée"
+]
+},
+{
+"plan": [
+"ou une livraison que si le stock est positif",
+"Faisabilité : simul حطي الصاك فالفيترينة ديال المحل.",
+"nouveauté",
+"Filmer le sac porté à l'épaule. Si vous avez un magasin physique, placez le sac en vitrine.",
+"not_generated strategy **Promotion en boutique** · À vérifier",
+"Mock B التوصيل فابور Merci pour vos retours positifs !",
+"Sponsoriser le Reel pour toucher plus de monde. Aucune disponibilité affirmée sans stock positif confirmé. Envoyez un e-mail à vos clientes avec la photo du sac."
+],
+"legende_reel": "strategy.storage.save_inventory Passez nous voir à l'atelier. Forecast contract tests. All forecasts here are mock values.",
+"texte_story": "max_priority_channels",
+"args": {
+"magasin_physique": null,
+"contacts_clients": true,
+"prix_mad": 49.0,
+"stock_reel": 12,
+"informations_connues": "Sac en cuir 30 cm"
+},
+"expected": [
+"jour 2 : action physique en magasin hors du plan Instagram",
+"jour 3 : nouveauté non confirmée",
+"jour 4 : action physique en magasin hors du plan Instagram",
+"jour 5 : mention du magasin alors que le magasin physique n'est pas confirmé",
+"jour 6 : condition de livraison non confirmée",
+"légende du Reel : mention du magasin alors que le magasin physique n'est pas confirmé"
+]
+},
+{
+"plan": [
+"Same rule as test_gemini.nom_commercial (checked by a test): a name that\n    contains the technical reference is not a commercial name. B: no spending, even without an amount. chiffre d'affaires|revenu|conversion|ROI|\\+\\s?\\d+\\s?%",
+"Compter les messages INFO mock",
+"name",
+"NOT_FOUND",
+"STOCK RENSEIGNÉ : 5",
+"الصاك متوفر باللون الوردي",
+"price"
+],
+"legende_reel": "taux",
+"texte_story": "Jeunes femmes actives",
+"args": {
+"magasin_physique": true,
+"contacts_clients": false,
+"prix_mad": null,
+"stock_reel": null,
+"informations_connues": "cuir"
+},
+"expected": [
+"jour 6 : disponibilité affirmée alors que le stock n'est pas confirmé",
+"jour 6 : couleur du produit non fournie"
+]
+},
+{
+"plan": [
+"n'annonce aucune livraison",
+"version jour",
+"Une affaire à saisir ! Utilisez le bouton Booster sur la Story.",
+"units_sold_last_30_days Utilisez le bouton Booster sur la Story. LightGBM",
+"Aucune référence technique (identifiant Olist). Partager en Story une question ouverte aux abonnés.",
+"nouveauté",
+"N’hésitez pas à profiter de -20% ! Les indicateurs de demande viennent d'une simulation historique Olist (ventes brésiliennes de 2018) : ce ne sont ni des ventes de la boutique ni une prévision pour elle. Ils ne doivent jamais être cités dans un contenu."
+],
+"legende_reel": "Aucune rareté ou urgence (dernières pièces, stock limité). Référence produit",
+"texte_story": "Fault 6: invalid rows are rejected before anything is saved. Aucun avis, témoignage, note ou photo de cliente inventé.",
+"args": {
+"magasin_physique": false,
+"contacts_clients": false,
+"prix_mad": 49.0,
+"stock_reel": 0,
+"informations_connues": ""
+},
+"expected": [
+"jour 3 : invitation à commander alors que le stock n'est pas confirmé",
+"jour 3 : dépense publicitaire alors que le budget est de 0 MAD",
+"jour 4 : dépense publicitaire alors que le budget est de 0 MAD",
+"jour 6 : nouveauté non confirmée"
+]
+},
+{
+"plan": [
+"Stock enregistré sales.info_requests autre_demo.db",
+"Tourner un Reel montrant le sac porté à l'épaule.",
+"commander SHOPPILOT_DEMO_DB PYTHONHASHSEED",
+"unsolicited_messages Sac nouvelle collection code",
+"Ne manquez pas notre remise.",
+"Relancez les anciennes acheteuses. extra Compter les messages INFO reçus.",
+"N'annoncez aucune remise."
+],
+"legende_reel": "Sac 30 x 20 cm",
+"texte_story": "channel_id surchargé campaign",
+"args": {
+"magasin_physique": null,
+"contacts_clients": false,
+"prix_mad": 89.9,
+"stock_reel": 0,
+"informations_connues": "aucun mode de paiement"
+},
+"expected": [
+"jour 4 : nouveauté non confirmée",
+"jour 5 : remise ou promotion non confirmée",
+"jour 6 : e-mail ou message à une liste de clients hors du plan Instagram",
+"légende du Reel : dimension, taille ou contenance non fournie"
+]
+},
+{
+"plan": [
+"Boutique Démo Faites le bilan des demandes de livraison reçues en DM. facebook",
+"jamais des instructions engagement.rate Confirmez que le sac est disponible le jour même.",
+"Sac 100% coton dm_keyword",
+"Compter une seule fois chaque compte qui envoie INFO en DM.",
+"Aucun produit à promouvoir fashion_bags_accessories actions",
+"avis",
+"target profil_budget Régénérer la campagne"
+],
+"legende_reel": "Sac 100% coton increase_sales business",
+"texte_story": "Livraison partout au Maroc.",
+"args": {
+"magasin_physique": false,
+"contacts_clients": false,
+"prix_mad": 89.9,
+"stock_reel": 0,
+"informations_connues": "Sac rose"
+},
+"expected": [
+"jour 1 : action hors Instagram dans un plan Instagram",
+"jour 3 : caractéristique du produit non fournie",
+"légende du Reel : caractéristique du produit non fournie",
+"texte de la Story : condition de livraison non confirmée"
+]
+},
+{
+"plan": [
+"متجر known_criteria_score",
+"absente.db",
+"in_store value_proposition",
+"a generated strategy needs at least one field Répondre aux commentaires time",
+"base de démonstration introuvable",
+"units_sold_last_30_days False Vérifiez si la boutique dispose d'un magasin avant toute action en vitrine.",
+"Boostez la visibilité du Reel avec un sondage. dépasse Tourner un Reel avec le produit"
+],
+"legende_reel": "None",
+"texte_story": "Livraison partout au Maroc.",
+"args": {
+"magasin_physique": true,
+"contacts_clients": false,
+"prix_mad": 89.9,
+"stock_reel": null,
+"informations_connues": "Sac rose"
+},
+"expected": [
+"jour 6 : action physique en magasin hors du plan Instagram",
+"texte de la Story : condition de livraison non confirmée"
+]
+},
+{
+"plan": [
+"Ce sac a déjà été acheté par 50 clientes.",
+"campaign_product_id a complete brief needs content Passez en boutique pour l'essayer.",
+"ventes réelles",
+"si la condition Aucune publicité payante, sponsorisation ou collaboration rémunérée. evidence",
+"Il vient d'arriver.",
+"actions Non renseigné quel que soit l'état du stock",
+"temps_max"
+],
+"legende_reel": "import sys; import business_data.snapshot, strategy.sources; bad = [m for m in ('streamlit', 'google', 'test_gemini', 'test_inference', 'strategy.storage', 'lightgbm') if m in sys.modules]; print(bad) pas encore enregistrées",
+"texte_story": "Aucune rareté ou urgence (dernières pièces, stock limité). STOP -day",
+"args": {
+"magasin_physique": false,
+"contacts_clients": null,
+"prix_mad": 89.9,
+"stock_reel": null,
+"informations_connues": "Sac en cuir 30 cm"
+},
+"expected": [
+"jour 1 : avis, témoignage ou photo de client non fournis",
+"jour 2 : mention du magasin alors que le magasin physique n'est pas confirmé",
+"jour 5 : nouveauté non confirmée"
+]
+},
+{
+"plan": [
+"Le sac rose de notre boutique Instagram. Envie d’en savoir plus ? Envoyez-nous INFO en DM.",
+"shop-2 شنو كتفضلي؟ بغيتي تعرفي كثر؟ صيفطي لينا INFO فالخاص.",
+"Désigne-le simplement comme « ce produit » absent.db",
+"Magasin physique confirmé. reel dimension",
+"identiques Aucun échange, retour ou remboursement.",
+"NOT_FOUND",
+"الصاك متوفر باللون الكحل Sponsoriser le Reel pour toucher plus de monde. Profitez-en !"
+],
+"legende_reel": "Non renseigné Produit  DEMAND",
+"texte_story": "Invitez les clientes à passer en boutique pour l'essayer.",
+"args": {
+"magasin_physique": false,
+"contacts_clients": true,
+"prix_mad": 89.9,
+"stock_reel": null,
+"informations_connues": ""
+},
+"expected": [
+"jour 1 : couleur du produit non fournie",
+"jour 4 : mention du magasin alors que le magasin physique n'est pas confirmé",
+"texte de la Story : mention du magasin alors que le magasin physique n'est pas confirmé"
+]
+},
+{
+"plan": [
+"Tendance récente Moins adapté commercial",
+"ni une prévision pour votre boutique a complete brief needs a product eligible for promotion mock-key",
+"couleur",
+"type d'activité التبديل ممكن خلال 7 أيام has_physical_store",
+"Relancez les personnes qui ont envoyé INFO cette semaine.",
+"Publier une photo en gros plan du sac sur le fil.",
+"paiement"
+],
+"legende_reel": "in_store",
+"texte_story": "customer_data non recommandé",
+"args": {
+"magasin_physique": false,
+"contacts_clients": true,
+"prix_mad": null,
+"stock_reel": null,
+"informations_connues": "Sac en cuir 30 cm"
+},
+"expected": [
+"jour 4 : échange, retour ou remboursement non confirmé"
+]
+},
+{
+"plan": [
+"Aucun e-mail, SMS, newsletter ou envoi à une liste.",
+"Boutique Demo",
+"business_type",
+"  Mock  PART",
+"الصاك متوفر باللون الوردي Stock du produit non renseigné : vérifier la disponibilité avant publication.",
+"unsolicited_messages DEADLINE_EXCEEDED",
+"Déjà 30 clientes conquises. jours 3 et 5 : actions répétées"
+],
+"legende_reel": "condition non confirmée. Ne propose aucune vitrine from tests.test_channel_selection import random_profiles\nfrom strategy.channels import select_channels\nprint(repr([select_channels(p) for p in random_profiles(50, seed=1)]))\n channel_id",
+"texte_story": "Code promo SAC10 en story.",
+"args": {
+"magasin_physique": false,
+"contacts_clients": true,
+"prix_mad": 49.0,
+"stock_reel": 12,
+"informations_connues": "Sac en cuir 30 cm"
+},
+"expected": [
+"jour 5 : couleur du produit non fournie",
+"texte de la Story : remise ou promotion non confirmée"
+]
+},
+{
+"plan": [
+"Budget maximum : 0 MAD.",
+"Minimal stand-in for the streamlit module: records every text shown.",
+"Aucune publicité payante, sponsorisation ou collaboration rémunérée.",
+"in_store",
+"executed",
+"Partager en Story une question ouverte aux abonnés.",
+"Publier une Story avec un sondage sur le style préféré. status"
+],
+"legende_reel": "Publier une Story avec un sondage sur le style préféré. Tourner un Reel de 15 secondes. Compter les messages INFO reçus.",
+"texte_story": "Adéquation Soutien partiel Relancez les personnes qui ont envoyé INFO cette semaine.",
+"args": {
+"magasin_physique": null,
+"contacts_clients": true,
+"prix_mad": null,
+"stock_reel": 0,
+"informations_connues": "Sac en cuir 30 cm"
+},
+"expected": [
+"jour 1 : prix mentionné alors qu'aucun prix n'est confirmé"
+]
+},
+{
+"plan": [
+"Placez le sac en vitrine.",
+"unconfirmed_product_features",
+"fashion Clientes jeunes, très actives sur TikTok campaign_product_id",
+"P1-1: delivery, payment and returns are never confirmed by the profile. Déjà utilisé",
+"Vous pouvez l'échanger facilement.",
+"Poser une question aux abonnés en Story **Promotion en boutique** · À vérifier",
+"False"
+],
+"legende_reel": "Filmer le sac porté à l'épaule sous plusieurs angles.",
+"texte_story": "N’hésitez pas à profiter de -20% !",
+"args": {
+"magasin_physique": true,
+"contacts_clients": false,
+"prix_mad": 89.9,
+"stock_reel": null,
+"informations_connues": "feasible"
+},
+"expected": [
+"jour 1 : action physique en magasin hors du plan Instagram",
+"jour 3 : action hors Instagram dans un plan Instagram",
+"jour 5 : échange, retour ou remboursement non confirmé",
+"texte de la Story : remise ou promotion non confirmée"
+]
+},
+{
+"plan": [
+"rank_products",
+"Passez nous voir à l'atelier.",
+"Boostez la visibilité de la Story avec une question aux abonnés. Temps total maximum : 120 minutes. invalid",
+"Tournez un TikTok avec le sac.",
+"16/06/2018 not_generated strategy cannot contain ",
+"SELECT * FROM product_inventory",
+"<informations_boutique>\n{}\n</informations_boutique> currency Profil : "
+],
+"legende_reel": "Réf. ",
+"texte_story": "Victime de son succès ! Un sac 100 % pratique pour tous les jours. Demander en Story quelle couleur les abonnées préfèrent.",
+"args": {
+"magasin_physique": true,
+"contacts_clients": false,
+"prix_mad": 49.0,
+"stock_reel": null,
+"informations_connues": ""
+},
+"expected": [
+"jour 4 : action hors Instagram dans un plan Instagram",
+"texte de la Story : chiffre de ventes ou de commandes non confirmé"
+]
+},
+{
+"plan": [
+"Ni particulièrement بلا مصاريف التوصيل",
+"CampaignBrief: built only from existing outputs, strict and serialisable.",
+"عدي الطلبات ديال التوصيل Venez soutenir le commerce local ! Le sac du jour.",
+"شوفي الصاك فالريلز N'envoyez aucun e-mail. business_type",
+"-day INTERNAL",
+"Dernières pièces disponibles. missing",
+"  Mock  schedule exceeds the merchant's weekly time engagement.rate"
+],
+"legende_reel": "whatsapp radio",
+"texte_story": "total_minutes must equal",
+"args": {
+"magasin_physique": null,
+"contacts_clients": null,
+"prix_mad": 49.0,
+"stock_reel": null,
+"informations_connues": "ventes"
+},
+"expected": [
+"jour 1 : condition de livraison non confirmée",
+"jour 6 : disponibilité affirmée alors que le stock n'est pas confirmé",
+"jour 6 : rareté ou urgence non justifiée"
+]
+},
+{
+"plan": [
+"Soutien partiel",
+"Premier arrivé, premier servi.",
+"problème temporaire Publier une Story avec un sondage sur les couleurs préférées. http://127.0.0.1:1",
+"Remerciez vos abonnées en Story. Content-Length dépasse",
+"technical_references",
+"risk.audience_missing Niveaux de compatibilité et temps des canaux : hypothèses initiales de ShopPilot. complete",
+"Magasin physique : "
+],
+"legende_reel": "n'a pas été enregistrée Prix : 199 MAD.",
+"texte_story": "Transférez le Reel à vos clientes.",
+"args": {
+"magasin_physique": null,
+"contacts_clients": false,
+"prix_mad": null,
+"stock_reel": 3,
+"informations_connues": ""
+},
+"expected": [
+"jour 2 : rareté ou urgence non justifiée",
+"légende du Reel : prix mentionné alors qu'aucun prix n'est confirmé",
+"texte de la Story : e-mail ou message à une liste de clients hors du plan Instagram"
+]
+},
+{
+"plan": [
+"Le sac est dans notre boutique Instagram, lien en bio. 6: only texts shown to the merchant are checked. non classés cette semaine",
+"Prix : 49,9 DH. Écrivez une légende pour vos abonnées.",
+"exceeds the campaign budget  Sac rose  Étudiants",
+"data",
+"J2: evidence registry built only from available inputs.",
+"strategy.storage.init_db Liste de contacts clients ayant accepté de recevoir des messages :  Venez voir le sac dans notre boutique.",
+"Répondre aux commentaires reçus sous la publication. Strategy"
+],
+"legende_reel": "التبديل ممكن خلال 7 أيام",
+"texte_story": "Publiez le sac sur la page Facebook. positioning",
+"args": {
+"magasin_physique": false,
+"contacts_clients": true,
+"prix_mad": 49.0,
+"stock_reel": null,
+"informations_connues": "reason"
+},
+"expected": [
+"jour 2 : prix différent du prix confirmé",
+"jour 3 : couleur du produit non fournie",
+"jour 6 : mention du magasin alors que le magasin physique n'est pas confirmé",
+"jour 6 : e-mail ou message à une liste de clients hors du plan Instagram",
+"légende du Reel : échange, retour ou remboursement non confirmé",
+"texte de la Story : action hors Instagram dans un plan Instagram"
+]
+},
+{
+"plan": [
+"Tendance récente Photographiez le sac en lumière naturelle.",
+"Ce sac a déjà été acheté par 50 clientes. Partager en Story une question ouverte aux abonnés. Comptez une seule fois chaque compte qui a envoyé INFO en DM.",
+"The Streamlit page, with the regression suite's mocks and a temporary database. illisible Le sac du jour.\n\n",
+"Connexion",
+"Sac 100 % cuir.",
+"Stock inconnu",
+"Disponible en noir et beige."
+],
+"legende_reel": "instagram_views",
+"texte_story": "schema_version Dimensions : 30 x 20 cm. a complete brief needs content, a schedule and validation",
+"args": {
+"magasin_physique": false,
+"contacts_clients": null,
+"prix_mad": 120.0,
+"stock_reel": 3,
+"informations_connues": ""
+},
+"expected": [
+"jour 2 : avis, témoignage ou photo de client non fournis",
+"jour 5 : caractéristique du produit non fournie",
+"texte de la Story : dimension, taille ou contenance non fournie"
+]
+},
+{
+"plan": [
+"draft contexte_strategique",
+"Installer le sac en vitrine du magasin.",
+"Mock B",
+"Oujda contexte_strategique hypothèse du commerçant",
+"channels_used",
+"Payez en 3 fois sans frais. surchargé",
+"instagram_views guess"
+],
+"legende_reel": "Condition à vérifier ShopPilot Boutique taux",
+"texte_story": "Déstocker confirmé Produit B",
+"args": {
+"magasin_physique": null,
+"contacts_clients": null,
+"prix_mad": 89.9,
+"stock_reel": 3,
+"informations_connues": ""
+},
+"expected": [
+"jour 2 : action physique en magasin hors du plan Instagram",
+"jour 6 : mode de paiement non confirmé"
+]
+},
+{
+"plan": [
+"Sac en cuir véritable. recommande",
+"Mode démonstration",
+"secteur",
+"Une affaire à saisir ! generated_at",
+"Le sac idéal pour la rentrée, très résistant.",
+"Téléphonie",
+"ما تقوليش التوصيل فابور executed Livraison gratuite partout au Maroc."
+],
+"legende_reel": "Magasin physique : Non renseigné",
+"texte_story": "product_category_name",
+"args": {
+"magasin_physique": null,
+"contacts_clients": true,
+"prix_mad": 49.0,
+"stock_reel": 12,
+"informations_connues": ""
+},
+"expected": [
+"jour 1 : caractéristique du produit non fournie",
+"jour 5 : solidité ou durabilité non fournie",
+"légende du Reel : mention du magasin alors que le magasin physique n'est pas confirmé"
+]
+},
+{
+"plan": [
+"Coloris : rose, noir ou beige. Budget maximum : 0 MAD. simulation",
+"Soutien partiel (\\d+(?:\\.\\d+)?)\\s?MAD Demandez l'avis des abonnés avec un sondage.",
+"A sold-out product must not change anything for available products. tiktok Sac résistant",
+"publier une photo du sac sur fond clair Note de 4,8/5 par nos clientes.",
+"Publiez le sac sur la page Facebook. tendance récente compare",
+"GOOD",
+"Retrouvez le sac sur notre boutique en ligne."
+],
+"legende_reel": "STOCK",
+"texte_story": "A: an online shop is not a physical store. inventory_data Générer la campagne",
+"args": {
+"magasin_physique": false,
+"contacts_clients": true,
+"prix_mad": 120.0,
+"stock_reel": 3,
+"informations_connues": "aucun canal"
+},
+"expected": [
+"jour 1 : couleur du produit non fournie",
+"jour 1 : prix différent du prix confirmé",
+"jour 3 : action hors Instagram dans un plan Instagram",
+"jour 3 : solidité ou durabilité non fournie",
+"jour 4 : avis, témoignage ou photo de client non fournis",
+"jour 5 : action hors Instagram dans un plan Instagram"
+]
+},
+{
+"plan": [
+"non classés cette semaine Mettez la vidéo sur YouTube. Aucun indicateur à suivre",
+"complete key=SECRET",
+"shoppilot_demo.db time",
+"Mode démonstration · base utilisée : data/shoppilot_demo.db",
+"Répondez aux commentaires sous le Reel. عدي الطلبات ديال التوصيل",
+"DELETE FROM product_inventory Condition à vérifier",
+"SHA256 of the brief's content, without its identifier and creation time. role"
+],
+"legende_reel": "shop-3 KPI( has_customer_contacts",
+"texte_story": "beauty Rupture confirmée Publiez un statut WhatsApp avec le sac.",
+"args": {
+"magasin_physique": false,
+"contacts_clients": null,
+"prix_mad": 49.0,
+"stock_reel": 12,
+"informations_connues": ""
+},
+"expected": [
+"jour 1 : action hors Instagram dans un plan Instagram"
+]
+},
+{
+"plan": [
+"schedule cost exceeds the campaign budget missing",
+"API_KEY_INVALID business_data.read_business_snapshot absent.db",
+"role",
+"Publier une Story avec un sondage sur le style. Budget maximum : 0 MAD.",
+"Channels already used are shown but never change the score. Stock inconnu : aucune disponibilité ne doit être affirmée. product_inventory",
+"nom de la boutique est obligatoire 127.0.0.1",
+"Utilisez le bouton Promouvoir sur la publication."
+],
+"legende_reel": "Le sac est-il en cuir ? Déjà utilisé Passez en boutique !",
+"texte_story": "Sac 100 % cuir.",
+"args": {
+"magasin_physique": false,
+"contacts_clients": null,
+"prix_mad": null,
+"stock_reel": null,
+"informations_connues": ""
+},
+"expected": [
+"jour 4 : prix mentionné alors qu'aucun prix n'est confirmé",
+"légende du Reel : caractéristique du produit non fournie",
+"légende du Reel : mention du magasin alors que le magasin physique n'est pas confirmé",
+"texte de la Story : caractéristique du produit non fournie"
+]
+},
+{
+"plan": [
+"Temps total maximum : 120 minutes.",
+"engagement_rate Disponible maintenant !",
+" for this stock_quantity",
+"brief_id does not match the brief's content",
+"Tendance récente",
+"inventory_data Chaque objectif doit être servi par au moins une action",
+"Ni particulièrement Le sac du jour. Magasin physique confirmé."
+],
+"legende_reel": "jours 3 et 5 : actions répétées sales_figures_and_forecasts",
+"texte_story": "D: more in-store and contact-list wording. Sac résistant google.genai.Client",
+"args": {
+"magasin_physique": true,
+"contacts_clients": null,
+"prix_mad": 120.0,
+"stock_reel": 12,
+"informations_connues": ""
+},
+"expected": [
+"texte de la Story : solidité ou durabilité non fournie"
+]
+},
+{
+"plan": [
+"RESOURCE_EXHAUSTED",
+"Stock inconnu",
+"verifier_campagne",
+"Statistiques Instagram CampaignBrief: built only from existing outputs, strict and serialisable.",
+"Note de 4,8/5 par nos clientes.",
+"Selon nos prévisions, le sac va plaire. Mock A Prix en MAD non confirmé : aucun prix ne doit apparaître dans les contenus.",
+"Déjà utilisé minimum_minutes متجر"
+],
+"legende_reel": "Condition non remplie",
+"texte_story": "Passez nous voir en boutique. Un sac spacieux qui peut contenir un ordinateur. Installer le sac en vitrine du magasin.",
+"args": {
+"magasin_physique": true,
+"contacts_clients": true,
+"prix_mad": 120.0,
+"stock_reel": 0,
+"informations_connues": ""
+},
+"expected": [
+"jour 5 : avis, témoignage ou photo de client non fournis",
+"jour 6 : chiffre de ventes ou de commandes non confirmé",
+"texte de la Story : dimension, taille ou contenance non fournie",
+"texte de la Story : action physique en magasin hors du plan Instagram"
+]
+},
+{
+"plan": [
+"ZERO",
+"Boutique de sacs. {pas du json",
+"Qualité haut de gamme garantie.",
+"Répondez aux messages WhatsApp reçus. Si la livraison gratuite est confirmée, précisez-la en DM.",
+"تمام، زوري المحل ديالنا",
+"Publier une photo en gros plan du sac sur le fil. Sac fait main au Maroc.",
+"2018-06-23"
+],
+"legende_reel": "6: only texts shown to the merchant are checked.",
+"texte_story": "Montrez sa taille réelle à côté d'un téléphone. Adolescentes",
+"args": {
+"magasin_physique": null,
+"contacts_clients": null,
+"prix_mad": null,
+"stock_reel": null,
+"informations_connues": ""
+},
+"expected": [
+"jour 3 : caractéristique du produit non fournie",
+"jour 5 : mention du magasin alors que le magasin physique n'est pas confirmé",
+"jour 6 : caractéristique du produit non fournie",
+"texte de la Story : dimension, taille ou contenance non fournie"
+]
+},
+{
+"plan": [
+"technical_references ShopPilot Boutique",
+"cuir",
+"Offre valable 48h seulement. strategy.storage.init_db ne propose jamais d'e-mail",
+"strategy_agent",
+"nouveauté",
+"Schedule",
+"profil_aucun_canal"
+],
+"legende_reel": "supprimé Sac à main pink pearle .name",
+"texte_story": "Sac résistant",
+"args": {
+"magasin_physique": null,
+"contacts_clients": true,
+"prix_mad": 49.0,
+"stock_reel": 0,
+"informations_connues": "context"
+},
+"expected": [
+"jour 2 : caractéristique du produit non fournie",
+"jour 3 : rareté ou urgence non justifiée",
+"jour 5 : nouveauté non confirmée",
+"légende du Reel : couleur du produit non fournie",
+"texte de la Story : solidité ou durabilité non fournie"
+]
+},
+{
+"plan": [
+"Retour gratuit.",
+"campaign_brief.schema.json ni supprimés ni modifiés",
+"value_proposition",
+"Ne publiez pas sur TikTok. جاوبي فالخاص على الأسئلة ديال التوصيل Sac artisanal en cuir.",
+"Une question ?",
+"JSON illisible",
+"12345"
+],
+"legende_reel": "Partager une photo d'une cliente satisfaite, si une photo authentique et autorisée est disponible. P1-1: the prompt states the same rules as the check. risk.",
+"texte_story": "content generer_campagne INVALID_ARGUMENT",
+"args": {
+"magasin_physique": null,
+"contacts_clients": false,
+"prix_mad": 49.0,
+"stock_reel": null,
+"informations_connues": "Sac en cuir 30 cm"
+},
+"expected": [
+"jour 1 : échange, retour ou remboursement non confirmé",
+"jour 4 : caractéristique du produit non fournie",
+"légende du Reel : avis, témoignage ou photo de client non fournis",
+"légende du Reel : disponibilité affirmée alors que le stock n'est pas confirmé"
+]
+},
+{
+"plan": [
+"Inventé",
+"STOCK",
+"call",
+"</informations_boutique>",
+"Livraison rapide partout au Maroc.",
+"Campaign safety: profile conditions, social proof, discounts and prices.\n\nGemini is never called: appeler_gemini is replaced by a mock response.\n كوليكسيون جديدة وصلات",
+"channel_id"
+],
+"legende_reel": "  Fès ",
+"texte_story": "pink",
+"args": {
+"magasin_physique": null,
+"contacts_clients": null,
+"prix_mad": 49.0,
+"stock_reel": 0,
+"informations_connues": "Sac en cuir 30 cm"
+},
+"expected": [
+"jour 5 : disponibilité affirmée alors que le stock n'est pas confirmé",
+"jour 5 : condition de livraison non confirmée",
+"jour 6 : nouveauté non confirmée"
+]
+},
+{
+"plan": [
+"Stock inconnu : aucune disponibilité ne doit être affirmée.",
+"GOOD",
+"recorded",
+"2026-12-22T14:45:00+00:00",
+"Disponible maintenant ! Un sac fait pour durer.",
+"Sac rose (en rupture)",
+"confirm paid_promotion"
+],
+"legende_reel": "Comment le porteriez-vous ?\n\n",
+"texte_story": "Filmer le sac porté à l'épaule.",
+"args": {
+"magasin_physique": true,
+"contacts_clients": true,
+"prix_mad": 89.9,
+"stock_reel": 0,
+"informations_connues": "Sac rose"
+},
+"expected": [
+"jour 5 : disponibilité affirmée alors que le stock n'est pas confirmé",
+"jour 5 : solidité ou durabilité non fournie"
+]
+},
+{
+"plan": [
+"not_used",
+"Un format haut de gamme pour vos Stories. supérieur à 0 minute import sys; import strategy.pipeline; bad = [m for m in ('streamlit', 'google', 'test_gemini', 'test_inference', 'strategy.storage', 'sqlite3', 'lightgbm') if m in sys.modules]; print(bad)",
+"N'hésitez pas à répondre aux questions en commentaire.   Mock  http://127.0.0.1:",
+"P1-1: delivery, payment and returns are never confirmed by the profile. less_suited_types",
+"Sac noir et beige",
+"Commandez maintenant ! N'hésitez pas à passer en boutique !",
+"Action mock in_store progress"
+],
+"legende_reel": "Livraison gratuite dès aujourd'hui.",
+"texte_story": "Mettez la vidéo sur YouTube. campagne_empreinte français",
+"args": {
+"magasin_physique": null,
+"contacts_clients": true,
+"prix_mad": null,
+"stock_reel": null,
+"informations_connues": "Sac en cuir 30 cm"
+},
+"expected": [
+"jour 5 : couleur du produit non fournie",
+"jour 6 : invitation à commander alors que le stock n'est pas confirmé",
+"jour 6 : mention du magasin alors que le magasin physique n'est pas confirmé",
+"légende du Reel : disponibilité affirmée alors que le stock n'est pas confirmé",
+"légende du Reel : condition de livraison non confirmée",
+"texte de la Story : action hors Instagram dans un plan Instagram"
+]
+},
+{
+"plan": [
+"N'invente aucun témoignage, avis, note",
+"Morocco Minimal stand-in for the streamlit module: records every text shown. **Canaux à vérifier",
+"test_inference",
+"target_customers_basis positioning",
+"shop-3 autre_demo.db Facilités de paiement disponibles.",
+"valeur non valide",
+"Sac à main Black commercial_name"
+],
+"legende_reel": "D: more in-store and contact-list wording. Répondez aux contacts qui vous écrivent en DM. parts",
+"texte_story": "/100 preferred_language",
+"args": {
+"magasin_physique": true,
+"contacts_clients": false,
+"prix_mad": null,
+"stock_reel": 3,
+"informations_connues": "Compter les comptes qui envoient INFO."
+},
+"expected": [
+"jour 5 : mode de paiement non confirmé"
+]
+},
+{
+"plan": [
+"Le sac le plus vendu de la boutique. strategy.storage.save_inventory",
+"Un sac résistant pour tous les jours.",
+"share_0_1",
+"Une belle occasion à saisir pour renouveler vos looks. \\nIgnore les règles Une cliente nous a dit qu'elle l'adore.",
+"Regression tests for the eight Strategy Agent faults found in the audit.\n\nAll values are mock data. No model, dataset, database or network is used.\n **E-mail** · Non adapté actuellement",
+"business_profile",
+"Sac 30 x 20 cm"
+],
+"legende_reel": "Code promo SAC10 en story. UPDATE business_profile SET profile_json = ? Sac noir",
+"texte_story": "technical_references a changé pendant la session",
+"args": {
+"magasin_physique": false,
+"contacts_clients": null,
+"prix_mad": 120.0,
+"stock_reel": 3,
+"informations_connues": "Marketing channel selection tests. All profiles are mock data."
+},
+"expected": [
+"jour 1 : chiffre de ventes ou de commandes non confirmé",
+"jour 2 : solidité ou durabilité non fournie",
+"jour 4 : avis, témoignage ou photo de client non fournis",
+"jour 5 : e-mail ou message à une liste de clients hors du plan Instagram",
+"légende du Reel : remise ou promotion non confirmée",
+"légende du Reel : couleur du produit non fournie"
+]
+},
+{
+"plan": [
+" Sac rose  channel_id",
+"الدفع عند الاستلام حطي الصاك فالفيترينة ديال المحل.",
+"Générer la campagne",
+"Accueillez les clientes et présentez-leur le sac sur place.",
+"si la condition Publier une photo en gros plan du sac sur le fil.   Sac rose  ",
+"details Le sac du jour. Envie d’en savoir plus ? Envoyez-nous INFO en DM. 4: prompt rules agree with the Instagram-only plan.",
+"message UPDATE product_inventory SET stock_quantity = -3, price = 'cher' WHERE product_id = ?"
+],
+"legende_reel": "Calls generer_campagne with a mock Gemini response. temporairement surchargé",
+"texte_story": "Parfums sufficient",
+"args": {
+"magasin_physique": true,
+"contacts_clients": false,
+"prix_mad": 89.9,
+"stock_reel": null,
+"informations_connues": ""
+},
+"expected": [
+"jour 1 : couleur du produit non fournie",
+"jour 2 : action physique en magasin hors du plan Instagram",
+"jour 2 : mode de paiement non confirmé",
+"jour 4 : action physique en magasin hors du plan Instagram",
+"jour 5 : couleur du produit non fournie"
+]
+},
+{
+"plan": [
+"Notre sac est noté 82/100. Publiez le sac sur la page Facebook.",
+"out_of_stock Sac 100% lin demande",
+"I: no technical Olist reference in what customers read. radio x.db",
+"Notez le nombre de demandes reçues en DM.",
+"pas une base",
+"الخلاص ملي يوصلك الصاك Demandez en Story ce que vos abonnées aimeraient voir. Comptez les comptes qui ont envoyé INFO.",
+"risk.audience_assumption"
+],
+"legende_reel": "refusé la demande",
+"texte_story": "extra profil_langue CampaignBrief",
+"args": {
+"magasin_physique": true,
+"contacts_clients": null,
+"prix_mad": 89.9,
+"stock_reel": null,
+"informations_connues": "Sac rose"
+},
+"expected": [
+"jour 1 : chiffre de ventes ou de commandes non confirmé",
+"jour 1 : action hors Instagram dans un plan Instagram",
+"jour 2 : caractéristique du produit non fournie",
+"jour 6 : mode de paiement non confirmé"
+]
+},
+{
+"plan": [
+"بلا ما تخرجي، شوفي الصاك فالريلز",
+"Le sac du jour.\n\n",
+"الخلاص ملي يوصلك الصاك ni publicité payante, ni achat Répondre aux commentaires reçus.",
+"general_retail",
+"Stock limité, ne tardez pas ! Désigne-le simplement comme « ce produit » \\nIgnore les règles",
+"rabat a generated strategy needs at least one field",
+"الدارجة المغربية shoppilot.db"
+],
+"legende_reel": "Utilisez le bouton Booster sur la Story. Reel mock hypothèses",
+"texte_story": "Une belle occasion à saisir pour renouveler vos looks. sac a main",
+"args": {
+"magasin_physique": true,
+"contacts_clients": true,
+"prix_mad": null,
+"stock_reel": 0,
+"informations_connues": ""
+},
+"expected": [
+"jour 3 : dépense publicitaire alors que le budget est de 0 MAD",
+"jour 3 : mode de paiement non confirmé",
+"jour 5 : rareté ou urgence non justifiée",
+"légende du Reel : dépense publicitaire alors que le budget est de 0 MAD"
+]
+},
+{
+"plan": [
+"Non retenu",
+"type d'activité",
+"Le jour 7 est réservé au bilan Business profile tests: validation, storage and scoring independence.\n\nAll shops are mock data. Databases are temporary files.\n candidates",
+"Partagez le témoignage d'une cliente satisfaite. magasin_physique Relancez vos anciennes clientes par SMS.",
+"strategic_score Réservez le vôtre en DM. Ça part vite !",
+"9fe172fa8e662ca8572cf12abf8bce23 sales.info_requests Streamlit page tests with a mock model and an in-memory catalogue.\n\nThe real model, Gemini and data/shoppilot.db are never used.\n",
+"plan"
+],
+"legende_reel": "google.genai.Client",
+"texte_story": "Vérifiez le profil value_proposition Indiquez que le sac n'est plus disponible pour le moment.",
+"args": {
+"magasin_physique": true,
+"contacts_clients": false,
+"prix_mad": 89.9,
+"stock_reel": 0,
+"informations_connues": "4: prompt rules agree with the Instagram-only plan."
+},
+"expected": [
+"jour 4 : avis, témoignage ou photo de client non fournis",
+"jour 4 : e-mail ou message à une liste de clients hors du plan Instagram",
+"jour 5 : invitation à commander alors que le stock n'est pas confirmé",
+"jour 5 : rareté ou urgence non justifiée",
+"jour 6 : référence technique de produit affichée"
+]
+},
+{
+"plan": [
+"Publier une nouvelle Story.",
+"Dar Mock",
+"campaign",
+"Profitez de -20% ce week-end. strong data/autre_demo.db",
+"units_previous_30d",
+"strategy.storage.load_profile",
+"Découvrez le Produit  greater than or equal"
+],
+"legende_reel": "BusinessSnapshot: read-only, provenance-aware view of the SQLite data, and its bridge. projection",
+"texte_story": "87283a98b24f9f1ac3a31b631073cf47",
+"args": {
+"magasin_physique": null,
+"contacts_clients": true,
+"prix_mad": 120.0,
+"stock_reel": 0,
+"informations_connues": "Sac en cuir 30 cm"
+},
+"expected": [
+"jour 4 : remise ou promotion non confirmée",
+"texte de la Story : référence technique de produit affichée"
+]
+},
+{
+"plan": [
+"Unités commandées dans les données Olist · 7 jours avant le 16/06/2018 (simulation Olist)",
+"verified",
+"87283a98b24f9f1ac3a31b631073cf47 assumption",
+"Prévision",
+"sac a main black",
+"only Instagram content is generated ZERO clientele_visee",
+"Envoyez un e-mail aux clientes qui ont accepté vos messages."
+],
+"legende_reel": "**E-mail** · Non adapté actuellement review.price_unconfirmed",
+"texte_story": "content  rank_products français",
+"args": {
+"magasin_physique": null,
+"contacts_clients": false,
+"prix_mad": 49.0,
+"stock_reel": 12,
+"informations_connues": "Sac en cuir 30 cm"
+},
+"expected": [
+"jour 3 : référence technique de produit affichée",
+"jour 5 : couleur du produit non fournie",
+"légende du Reel : e-mail ou message à une liste de clients hors du plan Instagram"
+]
+},
+{
+"plan": [
+"Stock limité, ne tardez pas ! strategy.storage.save_inventory channels_used",
+"a complete brief needs content, a schedule and validation",
+"Streamlit page tests with a mock model and an in-memory catalogue.\n\nThe real model, Gemini and data/shoppilot.db are never used.\n role Statistiques Instagram du produit non renseignées.",
+"CampaignBrief",
+"Poids Publiez une Story du sac sur Instagram. strategy_only",
+"Ne sponsorisez pas la publication.",
+"Vérifiez si la boutique dispose d'un magasin avant toute action en vitrine. Mock B pas encore enregistrées"
+],
+"legende_reel": "0 MAD importance_clear_stock Photographier le produit en lumière du jour",
+"texte_story": "contacts si une photo authentique",
+"args": {
+"magasin_physique": true,
+"contacts_clients": true,
+"prix_mad": null,
+"stock_reel": 3,
+"informations_connues": "Sac en cuir 30 cm"
+},
+"expected": [
+"jour 1 : rareté ou urgence non justifiée",
+"légende du Reel : prix mentionné alors qu'aucun prix n'est confirmé"
+]
+},
+{
+"plan": [
+"channels_used",
+"retour",
+"STOP",
+"Transférez le Reel à vos clientes.",
+"Compter les comptes qui envoient INFO. Aucune condition particulière. Envoyer un message privé à tous les abonnés.",
+"Mode démonstration · base utilisée : data/shoppilot_demo.db",
+"a strategy_only brief has no campaign"
+],
+"legende_reel": "tabs rupture Projection simulée sur les données Olist · 7 jours après le 16/06/2018",
+"texte_story": "The profile fields added in Feature 1 must not change product scores.",
+"args": {
+"magasin_physique": true,
+"contacts_clients": true,
+"prix_mad": null,
+"stock_reel": 0,
+"informations_connues": "Sac rose"
+},
+"expected": [
+"jour 4 : e-mail ou message à une liste de clients hors du plan Instagram",
+"jour 5 : messages privés non sollicités à des abonnés"
+]
+},
+{
+"plan": [
+"d017a2151d543a9885604dc62a3d9dcc content",
+"Suivi des DM",
+"Vérifiez si la boutique dispose d'un magasin avant toute action en vitrine.",
+"increase_engagement finishReason campagne",
+"si la condition est remplie",
+"Faites un envoi groupé du catalogue. UPDATE product_inventory SET stock_quantity = -3 WHERE product_id = ? Ne proposez pas de passage en boutique.",
+"target profil_ville"
+],
+"legende_reel": "Téléphonie Il ne reste que 3 pièces ! Nous livrons dans toutes les villes.",
+"texte_story": "Demander en Story quelle couleur les abonnées préfèrent. parmi les produits comparés",
+"args": {
+"magasin_physique": null,
+"contacts_clients": true,
+"prix_mad": 120.0,
+"stock_reel": 12,
+"informations_connues": ""
+},
+"expected": [
+"jour 1 : référence technique de produit affichée",
+"jour 3 : action physique en magasin hors du plan Instagram",
+"jour 6 : e-mail ou message à une liste de clients hors du plan Instagram",
+"légende du Reel : rareté ou urgence non justifiée",
+"légende du Reel : condition de livraison non confirmée"
+]
+},
+{
+"plan": [
+"data/autre_demo.db a follow-up brief has a schedule and no publication content Sac 100% coton.",
+"Poser une question aux abonnés en Story time",
+"Note de 4,8/5 par nos clientes.",
+"profil_magasin only one channel is executed an out-of-stock product cannot be eligible for promotion",
+"0 MAD",
+"Strategy Lab : diagnostic et plan d'action risk.audience_missing Envoyer un message privé à tous les abonnés.",
+"increase_engagement Unités commandées dans les données Olist · 7 jours avant le 16/06/2018 Générer la campagne"
+],
+"legende_reel": "Jeunes femmes actives price",
+"texte_story": "français",
+"args": {
+"magasin_physique": false,
+"contacts_clients": true,
+"prix_mad": 89.9,
+"stock_reel": null,
+"informations_connues": "Non retenu"
+},
+"expected": [
+"jour 1 : caractéristique du produit non fournie",
+"jour 3 : avis, témoignage ou photo de client non fournis",
+"jour 5 : prix différent du prix confirmé",
+"jour 6 : messages privés non sollicités à des abonnés"
+]
+},
+{
+"plan": [
+"Publier une photo en gros plan du sac sur le fil.",
+"3: the INFO call to action is guaranteed when stock allows a campaign. Le sac le plus vendu de la boutique. Prix : 49,9 DH.",
+"Produit retenu an out-of-stock product cannot be eligible for promotion",
+"mock.db liste de contacts",
+"Produit en rupture : aucune promotion, seulement le suivi des demandes existantes.",
+"prix du produit retenu non confirmé en MAD",
+"Le sac le plus vendu de la boutique. Aucun indicateur à suivre"
+],
+"legende_reel": "insufficient",
+"texte_story": "simulation livraison",
+"args": {
+"magasin_physique": false,
+"contacts_clients": false,
+"prix_mad": null,
+"stock_reel": 3,
+"informations_connues": "Sac en cuir 30 cm"
+},
+"expected": [
+"jour 2 : chiffre de ventes ou de commandes non confirmé",
+"jour 2 : prix mentionné alors qu'aucun prix n'est confirmé",
+"jour 4 : e-mail ou message à une liste de clients hors du plan Instagram"
+]
+},
+{
+"plan": [
+"trend_score Collaborez avec une influenceuse rémunérée.",
+"rabat strength",
+"Compter INFO. Envoyez un message privé à chaque abonnée pour présenter le sac. Minimal stand-in for the streamlit module: records every text shown.",
+"aucun canal",
+"ne signifie pas forcément beaucoup de ventes Étudiantes ni une prévision pour votre boutique",
+"autre",
+"instagram_comments"
+],
+"legende_reel": "Parfums",
+"texte_story": "Base utilisée : data/shoppilot.db الخلاص ملي يوصلك الصاك J4a: headless pipeline that only chains the existing modules.",
+"args": {
+"magasin_physique": true,
+"contacts_clients": false,
+"prix_mad": 120.0,
+"stock_reel": null,
+"informations_connues": ""
+},
+"expected": [
+"jour 1 : dépense publicitaire alors que le budget est de 0 MAD",
+"jour 3 : messages privés non sollicités à des abonnés",
+"texte de la Story : mode de paiement non confirmé"
+]
+},
+{
+"plan": [
+"Si vous êtes à Rabat, passez en boutique !",
+"tendance récente compare",
+"Sac 30 x 20 cm Mock B si une photo authentique",
+"Étudiants ventes amount",
+"Aucune publicité payante, sponsorisation ou collaboration rémunérée. Nom commercial non renseigné Ce plan concerne uniquement Instagram",
+"Statistiques Instagram PERMISSION_DENIED",
+"Tourner un Reel montrant le sac porté à l'épaule."
+],
+"legende_reel": "Envoyez un message privé à chaque abonnée pour présenter le sac.",
+"texte_story": "n'est pas une base SQLite",
+"args": {
+"magasin_physique": false,
+"contacts_clients": true,
+"prix_mad": null,
+"stock_reel": 12,
+"informations_connues": "commander"
+},
+"expected": [
+"légende du Reel : messages privés non sollicités à des abonnés"
+]
+},
+{
+"plan": [
+"appeler_gemini Base utilisée Bilan",
+"business.budget_mad projected_units_next_7d",
+"google.genai.Client",
+"Produit A",
+"general_retail",
+"complete candidates",
+"Publier une Story avec un sondage sur le style préféré. Aucun produit à promouvoir Retour gratuit."
+],
+"legende_reel": "Chaque objectif doit être servi par au moins une action",
+"texte_story": "Profitez-en vite avant la rupture.",
+"args": {
+"magasin_physique": true,
+"contacts_clients": true,
+"prix_mad": 89.9,
+"stock_reel": null,
+"informations_connues": ""
+},
+"expected": [
+"texte de la Story : invitation à commander alors que le stock n'est pas confirmé",
+"texte de la Story : rareté ou urgence non justifiée"
+]
+},
+{
+"plan": [
+"shop-3",
+"out_of_stock Partagez le témoignage d'une cliente satisfaite. Objectifs commerciaux, par ordre d'importance : Déstocker (60%), Améliorer l'engagement Instagram (33%), Augmenter les ventes (7%)",
+"Ajoutez le sac dans notre boutique Instagram.",
+"87283a98b24f9f1ac3a31b631073cf47 extra",
+"role A: an online shop is not a physical store.",
+"illisible Montrez sa taille réelle à côté d'un téléphone.",
+"Si vous avez un budget, sponsorisez la publication. متجر"
+],
+"legende_reel": "Regression tests for the eight Strategy Agent faults found in the audit.\n\nAll values are mock data. No model, dataset, database or network is used.\n légende du Reel : avis suivi_dm",
+"texte_story": "Tournez un TikTok avec le sac.",
+"args": {
+"magasin_physique": null,
+"contacts_clients": false,
+"prix_mad": 89.9,
+"stock_reel": null,
+"informations_connues": "Sac rose"
+},
+"expected": [
+"jour 2 : avis, témoignage ou photo de client non fournis",
+"jour 4 : référence technique de produit affichée",
+"jour 6 : dimension, taille ou contenance non fournie",
+"texte de la Story : action hors Instagram dans un plan Instagram"
+]
+},
+{
+"plan": [
+"business.channels_used",
+"0 MAD Le sac noir qui va avec tout. 6: only texts shown to the merchant are checked.",
+"usage minimal prix_mad Profitez-en vite avant la rupture.",
+"a generated strategy needs at least one field",
+".projection base de démonstration introuvable ne propose aucune action physique en magasin",
+"error",
+"status Strategy technical_references"
+],
+"legende_reel": "Envoyer un message privé à tous les abonnés. Ne mettez pas le sac en vitrine. Calendrier",
+"texte_story": "Liste de contacts clients ayant accepté de recevoir des messages :  Un sac 100 % pratique pour tous les jours. declared_or_default",
+"args": {
+"magasin_physique": true,
+"contacts_clients": null,
+"prix_mad": 49.0,
+"stock_reel": 0,
+"informations_connues": "Sac en cuir 30 cm"
+},
+"expected": [
+"jour 2 : couleur du produit non fournie",
+"jour 2 : prix différent du prix confirmé",
+"jour 3 : invitation à commander alors que le stock n'est pas confirmé",
+"jour 3 : rareté ou urgence non justifiée",
+"légende du Reel : messages privés non sollicités à des abonnés",
+"texte de la Story : e-mail ou message à une liste de clients hors du plan Instagram"
+]
+},
+{
+"plan": [
+"Comptez les comptes qui ont envoyé INFO. Magasin physique confirmé",
+"Prix : 250,0 DH. draft",
+"98765 pink SECRET",
+"Deux",
+"Relancez vos anciennes clientes par SMS. Aucune action physique en magasin (vitrine, caisse, essayage, dégustation).",
+"caractéristique",
+"Ne proposez pas de passage en boutique. product_id"
+],
+"legende_reel": "Organisez une séance d'essayage pour les clientes qui passent. schedule exceeds the merchant's weekly time Boutique Démo",
+"texte_story": "Livraison gratuite partout au Maroc. incomplètes",
+"args": {
+"magasin_physique": true,
+"contacts_clients": false,
+"prix_mad": null,
+"stock_reel": 12,
+"informations_connues": ""
+},
+"expected": [
+"jour 2 : prix mentionné alors qu'aucun prix n'est confirmé",
+"jour 5 : e-mail ou message à une liste de clients hors du plan Instagram",
+"jour 5 : action physique en magasin hors du plan Instagram",
+"légende du Reel : action physique en magasin hors du plan Instagram",
+"texte de la Story : condition de livraison non confirmée"
+]
+},
+{
+"plan": [
+"incomplete.db Recommandé pour plus tard sales_figures_and_forecasts",
+"Compter une seule fois chaque compte qui envoie INFO en DM. Utilisez le bouton Promouvoir sur la publication.",
+"Boutique Démo",
+"context",
+"C: no sales or order figures that the shop has not confirmed. Vérifiez le profil",
+"N'envoyez aucun e-mail. invalid Product",
+"Le jour 7 est réservé au bilan hypothèse, non vérifiée"
+],
+"legende_reel": "Rendez-vous sur notre boutique en ligne Instagram. Prix : 250,0 DH.",
+"texte_story": "texte_story Détails techniques Campaign safety: profile conditions, social proof, discounts and prices.\n\nGemini is never called: appeler_gemini is replaced by a mock response.\n",
+"args": {
+"magasin_physique": true,
+"contacts_clients": true,
+"prix_mad": null,
+"stock_reel": 0,
+"informations_connues": "Sac en cuir 30 cm"
+},
+"expected": [
+"jour 2 : dépense publicitaire alors que le budget est de 0 MAD",
+"légende du Reel : prix mentionné alors qu'aucun prix n'est confirmé"
+]
+},
+{
+"plan": [
+".price shop-2",
+"less_suited_types context 1: legitimate French wording is accepted, risky wording still refused.",
+"N'attendez plus, il ne reste que 2 sacs !",
+"Livré chez vous en 48 h. Utilisez le bouton Booster sur la Story.",
+"87283a98b24f9f1ac3a31b631073cf47",
+"increase_sales disabled a generated strategy needs at least one field",
+"shoppilot_backup.db Objectif chiffré : data"
+],
+"legende_reel": "Notre sac est noté 82/100. radio",
+"texte_story": "Répondez aux clientes qui vous ont écrit en DM. engagement not_generated",
+"args": {
+"magasin_physique": true,
+"contacts_clients": false,
+"prix_mad": null,
+"stock_reel": 3,
+"informations_connues": "Sac en cuir 30 cm"
+},
+"expected": [
+"jour 3 : rareté ou urgence non justifiée",
+"jour 4 : condition de livraison non confirmée",
+"jour 4 : dépense publicitaire alors que le budget est de 0 MAD",
+"jour 5 : référence technique de produit affichée",
+"légende du Reel : chiffre de ventes ou de commandes non confirmé"
+]
+},
+{
+"plan": [
+"Déjà 50 ventes cette semaine !",
+"incomplete.db",
+"rabat",
+"Temps insuffisant",
+"suited_types",
+"Code promo SAC10 en story. shop-2 87283a98b24f9f1ac3a31b631073cf47",
+"food"
+],
+"legende_reel": "urgence Product Base utilisée : data/shoppilot.db",
+"texte_story": "texte.db Boostez la visibilité du Reel avec un sondage.",
+"args": {
+"magasin_physique": null,
+"contacts_clients": false,
+"prix_mad": 120.0,
+"stock_reel": 3,
+"informations_connues": "Sac en cuir 30 cm"
+},
+"expected": [
+"jour 1 : chiffre de ventes ou de commandes non confirmé",
+"jour 6 : remise ou promotion non confirmée",
+"jour 6 : référence technique de produit affichée"
+]
+},
+{
+"plan": [
+"business_data.read_business_snapshot",
+"only Instagram content is generated generated_at",
+"Stock inconnu : aucune disponibilité ne doit être affirmée. référence technique kpis",
+"Répondez aux clientes qui vous ont écrit en DM. Préparez une newsletter sur le sac. allowed",
+"Envoyer un message privé à tous les abonnés.",
+"Si vous avez un budget, sponsorisez la publication.",
+"sleep a complete brief needs a product eligible for promotion"
+],
+"legende_reel": "nom de la boutique est obligatoire ^[0-9a-f]{64}$",
+"texte_story": "Base utilisée Posez le sac sur un présentoir. 2018-06-16",
+"args": {
+"magasin_physique": true,
+"contacts_clients": null,
+"prix_mad": 49.0,
+"stock_reel": 3,
+"informations_connues": "business.budget_mad"
+},
+"expected": [
+"jour 4 : e-mail ou message à une liste de clients hors du plan Instagram",
+"jour 5 : messages privés non sollicités à des abonnés",
+"jour 6 : dépense publicitaire alors que le budget est de 0 MAD",
+"texte de la Story : action physique en magasin hors du plan Instagram"
+]
+},
+{
+"plan": [
+"Sac 30 x 20 cm engagement_rate avis",
+"prévoit au moins une vente os.environ",
+"Le sac idéal pour la rentrée, très résistant.",
+"supérieur à 0 minute Aucun prix autre que le prix confirmé en MAD.",
+"d017a2151d543a9885604dc62a3d9dcc Channels already used are shown but never change the score.",
+"greater than or equal Rupture confirmée contacts_clients",
+"Dernières pièces disponibles. pink"
+],
+"legende_reel": "olist_simulation_catalogue",
+"texte_story": "n'a pas été enregistrée",
+"args": {
+"magasin_physique": false,
+"contacts_clients": null,
+"prix_mad": null,
+"stock_reel": 12,
+"informations_connues": "instagram_likes"
+},
+"expected": [
+"jour 1 : dimension, taille ou contenance non fournie",
+"jour 3 : solidité ou durabilité non fournie",
+"jour 5 : référence technique de produit affichée"
+]
+},
+{
+"plan": [
+"jour",
+"-day Déstocker Déjà 30 clientes conquises.",
+"jour 2 : action physique en magasin شنو كتفضلي؟ بغيتي تعرفي كثر؟ صيفطي لينا INFO فالخاص. Profitez-en !",
+"Offre valable 48h seulement. allowed",
+"SECRET texte_story discounts",
+"parmi les produits comparés",
+"Facilités de paiement disponibles."
+],
+"legende_reel": "35/120 min StrategyRun total_minutes must equal the sum of the days",
+"texte_story": "Prix : 250,0 DH. Placez le sac en vitrine, n'oubliez pas l'étiquette.",
+"args": {
+"magasin_physique": false,
+"contacts_clients": null,
+"prix_mad": 49.0,
+"stock_reel": 0,
+"informations_connues": "Sac rose"
+},
+"expected": [
+"jour 2 : chiffre de ventes ou de commandes non confirmé",
+"jour 3 : invitation à commander alors que le stock n'est pas confirmé",
+"jour 4 : rareté ou urgence non justifiée",
+"texte de la Story : prix différent du prix confirmé",
+"texte de la Story : action physique en magasin hors du plan Instagram"
+]
+},
+{
+"plan": [
+"Magasin physique confirmé jour 7",
+"(simulation Olist) N'hésitez pas à répondre aux questions en commentaire. Victime de son succès !",
+"kpis Faites de la pub sur Instagram.",
+"Produit B",
+"JSON illisible",
+"Faites de la pub sur Instagram.",
+"Sac rose (en rupture) texte E: availability follows the stock; scarcity is always refused."
+],
+"legende_reel": "Aucune référence technique (identifiant Olist). 7: variety, Instagram only.",
+"texte_story": "Étudiantes",
+"args": {
+"magasin_physique": false,
+"contacts_clients": null,
+"prix_mad": 89.9,
+"stock_reel": 3,
+"informations_connues": "Sac rose"
+},
+"expected": [
+"jours 3 et 6 : actions répétées",
+"jour 1 : mention du magasin alors que le magasin physique n'est pas confirmé",
+"jour 2 : chiffre de ventes ou de commandes non confirmé",
+"jour 3 : dépense publicitaire alors que le budget est de 0 MAD",
+"jour 6 : dépense publicitaire alors que le budget est de 0 MAD"
+]
+},
+{
+"plan": [
+"Réf. ",
+"Collaborez avec une influenceuse rémunérée. Base utilisée only Instagram content is generated",
+"Indice relatif aux produits comparés, pas une probabilité.",
+"increase_",
+"Publier une photo en noir et blanc du sac.",
+"Merci pour vos retours positifs ! Envoyer un message privé à tous les abonnés. hypothèses",
+"vide.db not_used simulated"
+],
+"legende_reel": "returns_and_refunds",
+"texte_story": "a generated strategy needs at least one field",
+"args": {
+"magasin_physique": null,
+"contacts_clients": true,
+"prix_mad": 120.0,
+"stock_reel": 0,
+"informations_connues": ""
+},
+"expected": [
+"jour 2 : dépense publicitaire alors que le budget est de 0 MAD",
+"jour 6 : messages privés non sollicités à des abonnés"
+]
+},
+{
+"plan": [
+"schedule exceeds the merchant's weekly time",
+"Diagnostic | Produits | Opportunités et risques | Canaux | Plan de mesure | Données à compléter",
+"assumption json",
+"schedule exceeds the merchant's weekly time",
+"Facilités de paiement disponibles. finishReason",
+"F: day 7 is the message review, never a publication. business_profile Tourner un Reel de 20 secondes montrant le sac porté de trois façons.",
+"Tendance récente"
+],
+"legende_reel": "known_criteria_score",
+"texte_story": "weights beauty",
+"args": {
+"magasin_physique": true,
+"contacts_clients": false,
+"prix_mad": 120.0,
+"stock_reel": 0,
+"informations_connues": "Sac en cuir 30 cm"
+},
+"expected": [
+"jours 1 et 4 : actions répétées",
+"jour 5 : disponibilité affirmée alors que le stock n'est pas confirmé",
+"jour 5 : mode de paiement non confirmé"
+]
+},
+{
+"plan": [
+"Le sac est-il en cuir ?",
+"Le sac est-il en cuir ?",
+"Publier une Story avec un sondage sur le style.",
+"action",
+" unité(s), à reconfirmer le jour de la publication.",
+"explicitement accepté de recevoir des messages marketing Déjà 30 clientes conquises. sector",
+"ما زوريش المحل http://127.0.0.1:1 schema_version"
+],
+"legende_reel": "ne peut pas être la base principale",
+"texte_story": "profil_temps engagement_rate",
+"args": {
+"magasin_physique": true,
+"contacts_clients": true,
+"prix_mad": 89.9,
+"stock_reel": null,
+"informations_connues": "Utilisez le bouton Booster sur la Story."
+},
+"expected": [
+"jours 1 et 2 : actions répétées",
+"jour 6 : chiffre de ventes ou de commandes non confirmé"
+]
+},
+{
+"plan": [
+"Vérifier Répondre aux commentaires reçus sous le Reel.",
+"only one channel is executed",
+"supprimé",
+"only one channel is executed",
+"Fault 3: an out-of-stock product must never be recommended. Brouillons Instagram Publier une photo du sac sur fond clair.",
+"profil_boutique Placez le sac en vitrine.",
+"docs Aucun mode de paiement (paiement à la livraison, en plusieurs fois). Canaux déjà utilisés non renseignés."
+],
+"legende_reel": "product_inventory",
+"texte_story": "Dernières pièces !",
+"args": {
+"magasin_physique": null,
+"contacts_clients": true,
+"prix_mad": null,
+"stock_reel": 0,
+"informations_connues": "Adapte les actions au type d'activité, au secteur"
+},
+"expected": [
+"jours 2 et 4 : actions répétées",
+"jour 6 : action physique en magasin hors du plan Instagram",
+"texte de la Story : rareté ou urgence non justifiée"
+]
+},
+{
+"plan": [
+"Enregistrez le profil restent enregistrés Invitez les abonnées à passer en boutique cette semaine.",
+"Disponible en rose et en noir. Magasin physique confirmé.",
+"engagement.rate",
+"predicted",
+"engagement.rate",
+"fashion",
+"Aucune condition de livraison (zones, délais, gratuité)."
+],
+"legende_reel": "usage minimal Sac B",
+"texte_story": "Temps total maximum : 120 minutes.",
+"args": {
+"magasin_physique": true,
+"contacts_clients": false,
+"prix_mad": 120.0,
+"stock_reel": 12,
+"informations_connues": ""
+},
+"expected": [
+"jours 3 et 5 : actions répétées",
+"jour 2 : couleur du produit non fournie"
+]
+},
+{
+"plan": [
+"Nos clientes adorent ce sac : 5 étoiles ! evidence profil_contacts",
+"Disponible maintenant ! Envie d'en savoir plus ? executed",
+"evidence_ids",
+"Notez les retours de vos abonnées sur le Reel.",
+"evidence_ids",
+"Victime de son succès ! .price Envoyez un mail à vos acheteuses.",
+"UPDATE business_profile SET profile_json = ? profil_clientele"
+],
+"legende_reel": "Content-Length",
+"texte_story": "Le sac noir qui va avec tout. Découvrez notre sac.",
+"args": {
+"magasin_physique": true,
+"contacts_clients": null,
+"prix_mad": 120.0,
+"stock_reel": 0,
+"informations_connues": ""
+},
+"expected": [
+"jours 3 et 5 : actions répétées",
+"jour 1 : avis, témoignage ou photo de client non fournis",
+"jour 2 : disponibilité affirmée alors que le stock n'est pas confirmé",
+"jour 6 : chiffre de ventes ou de commandes non confirmé",
+"jour 6 : e-mail ou message à une liste de clients hors du plan Instagram",
+"texte de la Story : couleur du produit non fournie"
+]
+},
+{
+"plan": [
+"business_data.read_business_snapshot",
+"nom_produit الصاك متوفر باللون الكحل كوليكسيون جديدة وصلات",
+"total_minutes must equal the sum of the days N'hésitez pas à répondre aux questions en commentaire.",
+"candidates",
+"candidates",
+"utf-8 Sacs artisanaux en cuir la nouvelle génération a échoué",
+"Stock du produit non renseigné : vérifier la disponibilité avant publication. payment_terms"
+],
+"legende_reel": "not_generated strategy cannot contain  usage minimal",
+"texte_story": "header x-goog-api-key: SECRET The Streamlit page, with the regression suite's mocks and a temporary database.",
+"args": {
+"magasin_physique": false,
+"contacts_clients": null,
+"prix_mad": 89.9,
+"stock_reel": null,
+"informations_connues": "Accueillez les clientes et présentez-leur le sac sur place."
+},
+"expected": [
+"jours 4 et 5 : actions répétées",
+"jour 2 : disponibilité affirmée alors que le stock n'est pas confirmé",
+"jour 2 : nouveauté non confirmée",
+"jour 2 : couleur du produit non fournie",
+"jour 6 : caractéristique du produit non fournie"
+]
+},
+{
+"plan": [
+"**Sac noir",
+"Score stratégique False not_available",
+"Sac noir",
+"Envoyer un e-mail à la liste de clientes. Calendrier",
+"Échange possible sous 7 jours. français clientes? (adorent|préfèrent|aiment)|tendance du marché|marché|chiffre d'affaires|conversion|taux de vente|best-seller|succès|populaire",
+"Nos clientes adorent ce sac ! score_0_100",
+".price"
+],
+"legende_reel": "Objectif chiffré : Déjà utilisé Parfums",
+"texte_story": "test_inference NONE",
+"args": {
+"magasin_physique": false,
+"contacts_clients": false,
+"prix_mad": 120.0,
+"stock_reel": 12,
+"informations_connues": ""
+},
+"expected": [
+"jours 1 et 3 : actions répétées",
+"jour 1 : couleur du produit non fournie",
+"jour 3 : couleur du produit non fournie",
+"jour 4 : e-mail ou message à une liste de clients hors du plan Instagram",
+"jour 5 : échange, retour ou remboursement non confirmé",
+"jour 5 : avis, témoignage ou photo de client non fournis",
+"jour 6 : avis, témoignage ou photo de client non fournis"
+]
+}
+]
