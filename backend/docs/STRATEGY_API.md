@@ -4,6 +4,8 @@
 - **Implemented and tested:** the service layer (`strategy/service.py`) and a minimal
   FastAPI layer (`api/`) with three routes: `GET /health`,
   `POST /api/strategy/analyze` and `POST /api/strategy/campaign`.
+- **Part 1 routes (phase 5a):** `/api/business/*` (profile, channels, catalogue), served by
+  the same app. They are documented in `docs/BUSINESS_API.md`; the routes above are unchanged.
 - **Not implemented:** authentication. One API instance serves one profile, chosen by its
   server configuration. Keep the API on localhost until authentication exists.
 
