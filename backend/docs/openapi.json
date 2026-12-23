@@ -640,6 +640,352 @@
     "title": "CampaignResponse",
     "type": "object"
    },
+   "CatalogueInput": {
+    "additionalProperties": false,
+    "properties": {
+     "rows": {
+      "items": {
+       "$ref": "#/components/schemas/CatalogueRowInput"
+      },
+      "maxItems": 2000,
+      "title": "Rows",
+      "type": "array"
+     },
+     "simulation_week": {
+      "default": "2018-06-16",
+      "enum": [
+       "2018-06-16",
+       "2018-06-23"
+      ],
+      "title": "Simulation Week",
+      "type": "string"
+     }
+    },
+    "required": [
+     "rows"
+    ],
+    "title": "CatalogueInput",
+    "type": "object"
+   },
+   "CatalogueNotice": {
+    "additionalProperties": false,
+    "properties": {
+     "currency": {
+      "const": "MAD",
+      "default": "MAD",
+      "title": "Currency",
+      "type": "string"
+     },
+     "demand_source": {
+      "default": "Simulation historique Olist (Brésil, 2018) : les produits de la semaine viennent de cette simulation, pas des ventes de la boutique.",
+      "title": "Demand Source",
+      "type": "string"
+     },
+     "simulated_demand": {
+      "const": true,
+      "default": true,
+      "title": "Simulated Demand",
+      "type": "boolean"
+     }
+    },
+    "title": "CatalogueNotice",
+    "type": "object"
+   },
+   "CatalogueProduct": {
+    "additionalProperties": false,
+    "properties": {
+     "category": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Category"
+     },
+     "engagement_rate": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Engagement Rate"
+     },
+     "instagram_comments": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Instagram Comments"
+     },
+     "instagram_likes": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Instagram Likes"
+     },
+     "instagram_shares": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Instagram Shares"
+     },
+     "instagram_views": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Instagram Views"
+     },
+     "issue": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Issue"
+     },
+     "name": {
+      "title": "Name",
+      "type": "string"
+     },
+     "name_is_default": {
+      "title": "Name Is Default",
+      "type": "boolean"
+     },
+     "price": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Price"
+     },
+     "product_id": {
+      "title": "Product Id",
+      "type": "string"
+     },
+     "saved": {
+      "title": "Saved",
+      "type": "boolean"
+     },
+     "stock_quantity": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Stock Quantity"
+     }
+    },
+    "required": [
+     "product_id",
+     "name",
+     "name_is_default",
+     "category",
+     "stock_quantity",
+     "price",
+     "instagram_views",
+     "instagram_likes",
+     "instagram_comments",
+     "instagram_shares",
+     "engagement_rate",
+     "saved"
+    ],
+    "title": "CatalogueProduct",
+    "type": "object"
+   },
+   "CatalogueResponse": {
+    "additionalProperties": false,
+    "properties": {
+     "error": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/ServiceError"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "excluded": {
+      "default": [],
+      "items": {
+       "$ref": "#/components/schemas/CatalogueProduct"
+      },
+      "title": "Excluded",
+      "type": "array"
+     },
+     "notice": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/CatalogueNotice"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "products": {
+      "default": [],
+      "items": {
+       "$ref": "#/components/schemas/CatalogueProduct"
+      },
+      "title": "Products",
+      "type": "array"
+     },
+     "simulation_week": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Simulation Week"
+     },
+     "status": {
+      "enum": [
+       "ok",
+       "error"
+      ],
+      "title": "Status",
+      "type": "string"
+     }
+    },
+    "required": [
+     "status"
+    ],
+    "title": "CatalogueResponse",
+    "type": "object"
+   },
+   "CatalogueRowInput": {
+    "additionalProperties": false,
+    "description": "One product of the week. The category is never sent: it comes from the catalogue.",
+    "properties": {
+     "instagram_comments": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Instagram Comments"
+     },
+     "instagram_likes": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Instagram Likes"
+     },
+     "instagram_shares": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Instagram Shares"
+     },
+     "instagram_views": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Instagram Views"
+     },
+     "name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Name"
+     },
+     "price": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Price"
+     },
+     "product_id": {
+      "maxLength": 64,
+      "minLength": 1,
+      "title": "Product Id",
+      "type": "string"
+     },
+     "stock_quantity": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Stock Quantity"
+     }
+    },
+    "required": [
+     "product_id"
+    ],
+    "title": "CatalogueRowInput",
+    "type": "object"
+   },
    "ChannelInsight": {
     "additionalProperties": false,
     "properties": {
@@ -704,6 +1050,154 @@
      "role"
     ],
     "title": "ChannelItem",
+    "type": "object"
+   },
+   "ChannelOut": {
+    "additionalProperties": false,
+    "properties": {
+     "channel_id": {
+      "title": "Channel Id",
+      "type": "string"
+     },
+     "data_coverage": {
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Data Coverage",
+      "type": "number"
+     },
+     "feasibility": {
+      "enum": [
+       "feasible",
+       "to_verify",
+       "not_feasible"
+      ],
+      "title": "Feasibility",
+      "type": "string"
+     },
+     "feasibility_detail": {
+      "title": "Feasibility Detail",
+      "type": "string"
+     },
+     "first_action": {
+      "title": "First Action",
+      "type": "string"
+     },
+     "level": {
+      "enum": [
+       "prioritaire",
+       "recommande",
+       "a_verifier",
+       "secondaire",
+       "non_adapte"
+      ],
+      "title": "Level",
+      "type": "string"
+     },
+     "level_label": {
+      "title": "Level Label",
+      "type": "string"
+     },
+     "limitations": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Limitations",
+      "type": "array"
+     },
+     "missing_information": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Missing Information",
+      "type": "array"
+     },
+     "name": {
+      "title": "Name",
+      "type": "string"
+     },
+     "neutral_points": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Neutral Points",
+      "type": "array"
+     },
+     "reasons": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Reasons",
+      "type": "array"
+     },
+     "resources": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Resources",
+      "type": "array"
+     },
+     "suitability_score": {
+      "maximum": 100.0,
+      "minimum": 0.0,
+      "title": "Suitability Score",
+      "type": "integer"
+     },
+     "supported_objectives": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Supported Objectives",
+      "type": "array"
+     },
+     "usage": {
+      "enum": [
+       "used",
+       "not_used",
+       "unknown"
+      ],
+      "title": "Usage",
+      "type": "string"
+     },
+     "usage_label": {
+      "title": "Usage Label",
+      "type": "string"
+     },
+     "weekly_minutes_estimate": {
+      "maxItems": 2,
+      "minItems": 2,
+      "prefixItems": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "integer"
+       }
+      ],
+      "title": "Weekly Minutes Estimate",
+      "type": "array"
+     }
+    },
+    "required": [
+     "channel_id",
+     "name",
+     "level",
+     "level_label",
+     "suitability_score",
+     "data_coverage",
+     "feasibility",
+     "feasibility_detail",
+     "usage",
+     "usage_label",
+     "reasons",
+     "neutral_points",
+     "limitations",
+     "missing_information",
+     "supported_objectives",
+     "resources",
+     "weekly_minutes_estimate",
+     "first_action"
+    ],
+    "title": "ChannelOut",
     "type": "object"
    },
    "ChannelPlan": {
@@ -855,6 +1349,80 @@
      "note"
     ],
     "title": "ChannelRole",
+    "type": "object"
+   },
+   "ChannelsResponse": {
+    "additionalProperties": false,
+    "properties": {
+     "channels": {
+      "default": [],
+      "items": {
+       "$ref": "#/components/schemas/ChannelOut"
+      },
+      "title": "Channels",
+      "type": "array"
+     },
+     "error": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/ServiceError"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "notes": {
+      "default": [],
+      "items": {
+       "type": "string"
+      },
+      "title": "Notes",
+      "type": "array"
+     },
+     "priority_limit": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Priority Limit"
+     },
+     "status": {
+      "enum": [
+       "ok",
+       "error"
+      ],
+      "title": "Status",
+      "type": "string"
+     }
+    },
+    "required": [
+     "status"
+    ],
+    "title": "ChannelsResponse",
+    "type": "object"
+   },
+   "Choice": {
+    "additionalProperties": false,
+    "properties": {
+     "label": {
+      "title": "Label",
+      "type": "string"
+     },
+     "value": {
+      "title": "Value",
+      "type": "string"
+     }
+    },
+    "required": [
+     "value",
+     "label"
+    ],
+    "title": "Choice",
     "type": "object"
    },
    "Constraints": {
@@ -1920,6 +2488,76 @@
     "title": "Observation",
     "type": "object"
    },
+   "OptionsResponse": {
+    "additionalProperties": false,
+    "properties": {
+     "business_types": {
+      "items": {
+       "$ref": "#/components/schemas/Choice"
+      },
+      "title": "Business Types",
+      "type": "array"
+     },
+     "channels": {
+      "items": {
+       "$ref": "#/components/schemas/Choice"
+      },
+      "title": "Channels",
+      "type": "array"
+     },
+     "languages": {
+      "items": {
+       "$ref": "#/components/schemas/Choice"
+      },
+      "title": "Languages",
+      "type": "array"
+     },
+     "objectives": {
+      "items": {
+       "$ref": "#/components/schemas/Choice"
+      },
+      "title": "Objectives",
+      "type": "array"
+     },
+     "profile_defaults": {
+      "$ref": "#/components/schemas/ProfileDefaults"
+     },
+     "simulation_weeks": {
+      "default": [
+       "2018-06-16",
+       "2018-06-23"
+      ],
+      "items": {
+       "type": "string"
+      },
+      "title": "Simulation Weeks",
+      "type": "array"
+     },
+     "status": {
+      "const": "ok",
+      "default": "ok",
+      "title": "Status",
+      "type": "string"
+     },
+     "text_limits": {
+      "additionalProperties": {
+       "type": "integer"
+      },
+      "title": "Text Limits",
+      "type": "object"
+     }
+    },
+    "required": [
+     "business_types",
+     "objectives",
+     "channels",
+     "languages",
+     "text_limits",
+     "profile_defaults"
+    ],
+    "title": "OptionsResponse",
+    "type": "object"
+   },
    "Price": {
     "additionalProperties": false,
     "properties": {
@@ -2201,6 +2839,517 @@
      "evidence_ids"
     ],
     "title": "ProductInsight",
+    "type": "object"
+   },
+   "ProfileData": {
+    "additionalProperties": false,
+    "description": "The saved profile (profile_to_dict).",
+    "properties": {
+     "available_channels": {
+      "anyOf": [
+       {
+        "items": {
+         "enum": [
+          "instagram",
+          "tiktok",
+          "facebook",
+          "whatsapp",
+          "email",
+          "in_store"
+         ],
+         "type": "string"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Available Channels"
+     },
+     "available_minutes": {
+      "title": "Available Minutes",
+      "type": "integer"
+     },
+     "budget_mad": {
+      "title": "Budget Mad",
+      "type": "number"
+     },
+     "business_name": {
+      "title": "Business Name",
+      "type": "string"
+     },
+     "business_type": {
+      "anyOf": [
+       {
+        "enum": [
+         "fashion",
+         "beauty",
+         "electronics",
+         "food",
+         "home_decor",
+         "general_retail",
+         "other"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Business Type"
+     },
+     "city": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "City"
+     },
+     "description": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Description"
+     },
+     "has_customer_contacts": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Has Customer Contacts"
+     },
+     "has_physical_store": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Has Physical Store"
+     },
+     "market": {
+      "title": "Market",
+      "type": "string"
+     },
+     "objective_weights": {
+      "additionalProperties": {
+       "type": "number"
+      },
+      "title": "Objective Weights",
+      "type": "object"
+     },
+     "objectives": {
+      "items": {
+       "enum": [
+        "increase_sales",
+        "clear_stock",
+        "increase_engagement"
+       ],
+       "type": "string"
+      },
+      "title": "Objectives",
+      "type": "array"
+     },
+     "preferred_language": {
+      "enum": [
+       "fr",
+       "ary"
+      ],
+      "title": "Preferred Language",
+      "type": "string"
+     },
+     "sector": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Sector"
+     },
+     "target_customers": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Target Customers"
+     },
+     "target_customers_basis": {
+      "enum": [
+       "assumption",
+       "customer_data"
+      ],
+      "title": "Target Customers Basis",
+      "type": "string"
+     },
+     "version": {
+      "title": "Version",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "version",
+     "business_name",
+     "market",
+     "objectives",
+     "budget_mad",
+     "available_minutes",
+     "objective_weights",
+     "city",
+     "business_type",
+     "sector",
+     "description",
+     "preferred_language",
+     "available_channels",
+     "target_customers",
+     "target_customers_basis",
+     "has_physical_store",
+     "has_customer_contacts"
+    ],
+    "title": "ProfileData",
+    "type": "object"
+   },
+   "ProfileDefaults": {
+    "additionalProperties": false,
+    "description": "Values the profile form starts from when no profile is saved (BusinessProfile defaults).",
+    "properties": {
+     "available_minutes": {
+      "title": "Available Minutes",
+      "type": "integer"
+     },
+     "budget_mad": {
+      "title": "Budget Mad",
+      "type": "number"
+     },
+     "objective_weights": {
+      "additionalProperties": {
+       "type": "number"
+      },
+      "title": "Objective Weights",
+      "type": "object"
+     },
+     "objectives": {
+      "items": {
+       "enum": [
+        "increase_sales",
+        "clear_stock",
+        "increase_engagement"
+       ],
+       "type": "string"
+      },
+      "title": "Objectives",
+      "type": "array"
+     },
+     "preferred_language": {
+      "enum": [
+       "fr",
+       "ary"
+      ],
+      "title": "Preferred Language",
+      "type": "string"
+     },
+     "target_customers_basis": {
+      "enum": [
+       "assumption",
+       "customer_data"
+      ],
+      "title": "Target Customers Basis",
+      "type": "string"
+     }
+    },
+    "required": [
+     "objectives",
+     "objective_weights",
+     "budget_mad",
+     "available_minutes",
+     "preferred_language",
+     "target_customers_basis"
+    ],
+    "title": "ProfileDefaults",
+    "type": "object"
+   },
+   "ProfileInput": {
+    "additionalProperties": false,
+    "description": "The whole profile, as the merchant enters it. Replaces the saved profile.\n\nTypes are checked here; values (lengths, ranges, duplicates, weights) are checked\nby BusinessProfile, which returns the French message for the field to correct.",
+    "properties": {
+     "available_channels": {
+      "anyOf": [
+       {
+        "items": {
+         "enum": [
+          "instagram",
+          "tiktok",
+          "facebook",
+          "whatsapp",
+          "email",
+          "in_store"
+         ],
+         "type": "string"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Available Channels"
+     },
+     "available_minutes": {
+      "default": 120,
+      "title": "Available Minutes",
+      "type": "integer"
+     },
+     "budget_mad": {
+      "default": 0.0,
+      "title": "Budget Mad",
+      "type": "number"
+     },
+     "business_name": {
+      "title": "Business Name",
+      "type": "string"
+     },
+     "business_type": {
+      "anyOf": [
+       {
+        "enum": [
+         "fashion",
+         "beauty",
+         "electronics",
+         "food",
+         "home_decor",
+         "general_retail",
+         "other"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Business Type"
+     },
+     "city": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "City"
+     },
+     "description": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Description"
+     },
+     "has_customer_contacts": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Has Customer Contacts"
+     },
+     "has_physical_store": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Has Physical Store"
+     },
+     "objective_weights": {
+      "anyOf": [
+       {
+        "additionalProperties": {
+         "type": "number"
+        },
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Objective Weights"
+     },
+     "objectives": {
+      "items": {
+       "enum": [
+        "increase_sales",
+        "clear_stock",
+        "increase_engagement"
+       ],
+       "type": "string"
+      },
+      "title": "Objectives",
+      "type": "array"
+     },
+     "preferred_language": {
+      "default": "fr",
+      "enum": [
+       "fr",
+       "ary"
+      ],
+      "title": "Preferred Language",
+      "type": "string"
+     },
+     "sector": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Sector"
+     },
+     "target_customers": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Target Customers"
+     },
+     "target_customers_basis": {
+      "default": "assumption",
+      "enum": [
+       "assumption",
+       "customer_data"
+      ],
+      "title": "Target Customers Basis",
+      "type": "string"
+     }
+    },
+    "required": [
+     "business_name",
+     "objectives"
+    ],
+    "title": "ProfileInput",
+    "type": "object"
+   },
+   "ProfileResponse": {
+    "additionalProperties": false,
+    "properties": {
+     "error": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/ServiceError"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "message": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Message"
+     },
+     "missing_information": {
+      "default": [],
+      "items": {
+       "type": "string"
+      },
+      "title": "Missing Information",
+      "type": "array"
+     },
+     "profile": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/ProfileData"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "state": {
+      "anyOf": [
+       {
+        "enum": [
+         "saved",
+         "not_saved",
+         "unreadable"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "State"
+     },
+     "status": {
+      "enum": [
+       "ok",
+       "error"
+      ],
+      "title": "Status",
+      "type": "string"
+     },
+     "updated_at": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Updated At"
+     }
+    },
+    "required": [
+     "status"
+    ],
+    "title": "ProfileResponse",
     "type": "object"
    },
    "ProhibitedClaim": {
@@ -3360,6 +4509,301 @@
  },
  "openapi": "3.1.0",
  "paths": {
+  "/api/business/catalogue": {
+   "get": {
+    "operationId": "read_catalogue_api_business_catalogue_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "simulation_week",
+      "required": false,
+      "schema": {
+       "default": "2018-06-16",
+       "enum": [
+        "2018-06-16",
+        "2018-06-23"
+       ],
+       "title": "Simulation Week",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CatalogueResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CatalogueResponse"
+        }
+       }
+      },
+      "description": "invalid_request : semaine de simulation inconnue."
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CatalogueResponse"
+        }
+       }
+      },
+      "description": "simulation_unavailable : la simulation Olist ou le modèle n'a pas pu s'exécuter."
+     }
+    },
+    "summary": "Read Catalogue",
+    "tags": [
+     "business"
+    ]
+   },
+   "put": {
+    "operationId": "write_catalogue_api_business_catalogue_put",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "examples": {
+        "default": {
+         "description": "Remplacez rows par les produits renvoyés par GET /api/business/catalogue pour la même semaine ; une ligne invalide bloque tout l'enregistrement.",
+         "summary": "Aucune ligne (rien n'est écrit)",
+         "value": {
+          "rows": [],
+          "simulation_week": "2018-06-16"
+         }
+        }
+       },
+       "schema": {
+        "$ref": "#/components/schemas/CatalogueInput"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CatalogueResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CatalogueResponse"
+        }
+       }
+      },
+      "description": "invalid_request (champ inconnu, type invalide, JSON mal formé) ou invalid_input (valeur refusée : message en français et champ à corriger dans error.field)."
+     },
+     "500": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CatalogueResponse"
+        }
+       }
+      },
+      "description": "internal_error : le catalogue n'a pas pu être enregistré."
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CatalogueResponse"
+        }
+       }
+      },
+      "description": "simulation_unavailable : la simulation Olist ou le modèle n'a pas pu s'exécuter."
+     }
+    },
+    "summary": "Write Catalogue",
+    "tags": [
+     "business"
+    ]
+   }
+  },
+  "/api/business/channels": {
+   "get": {
+    "operationId": "read_channels_api_business_channels_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ChannelsResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ChannelsResponse"
+        }
+       }
+      },
+      "description": "data_not_found : aucune base de données pour cette boutique."
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ChannelsResponse"
+        }
+       }
+      },
+      "description": "profile_missing ou profile_invalid : aucun profil enregistré utilisable."
+     }
+    },
+    "summary": "Read Channels",
+    "tags": [
+     "business"
+    ]
+   }
+  },
+  "/api/business/options": {
+   "get": {
+    "operationId": "options_api_business_options_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/OptionsResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Options",
+    "tags": [
+     "business"
+    ]
+   }
+  },
+  "/api/business/profile": {
+   "get": {
+    "operationId": "read_profile_api_business_profile_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ProfileResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "500": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ProfileResponse"
+        }
+       }
+      },
+      "description": "internal_error : le profil n'a pas pu être lu."
+     }
+    },
+    "summary": "Read Profile",
+    "tags": [
+     "business"
+    ]
+   },
+   "put": {
+    "operationId": "write_profile_api_business_profile_put",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "examples": {
+        "default": {
+         "summary": "Profil complet",
+         "value": {
+          "available_channels": [
+           "instagram",
+           "whatsapp"
+          ],
+          "available_minutes": 120,
+          "budget_mad": 0,
+          "business_name": "Boutique Amal",
+          "business_type": "fashion",
+          "city": "Berkane",
+          "has_physical_store": true,
+          "objective_weights": {
+           "clear_stock": 5,
+           "increase_sales": 8
+          },
+          "objectives": [
+           "increase_sales",
+           "clear_stock"
+          ],
+          "preferred_language": "fr",
+          "target_customers_basis": "assumption"
+         }
+        }
+       },
+       "schema": {
+        "$ref": "#/components/schemas/ProfileInput"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ProfileResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ProfileResponse"
+        }
+       }
+      },
+      "description": "invalid_request (champ inconnu, type invalide, JSON mal formé) ou invalid_input (valeur refusée : message en français et champ à corriger dans error.field)."
+     },
+     "500": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ProfileResponse"
+        }
+       }
+      },
+      "description": "internal_error : le profil n'a pas pu être enregistré."
+     }
+    },
+    "summary": "Write Profile",
+    "tags": [
+     "business"
+    ]
+   }
+  },
   "/api/strategy/analyze": {
    "post": {
     "operationId": "analyze_api_strategy_analyze_post",

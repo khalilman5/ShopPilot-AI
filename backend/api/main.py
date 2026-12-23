@@ -3,7 +3,8 @@
 Run (Windows, from the project folder, after installing requirements-api.txt):
     .\\.venv-fix\\Scripts\\python.exe -m uvicorn api.main:create_app --factory --host 127.0.0.1 --port 8000
 
-Routes: GET /health, POST /api/strategy/analyze, POST /api/strategy/campaign.
+Routes: GET /health, POST /api/strategy/analyze, POST /api/strategy/campaign,
+GET|PUT /api/business/profile, GET /api/business/options|channels, GET|PUT /api/business/catalogue.
 Interactive documentation: http://127.0.0.1:8000/docs
 No authentication is implemented: keep it on localhost until it is.
 """
@@ -17,6 +18,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
+from .routes.business import router as business_router
 from .routes.strategy import router as strategy_router
 from .settings import ROOT, Settings, settings_from_env
 
@@ -38,7 +40,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app = FastAPI(title="ShopPilot AI — Strategy API", version=VERSION)
     app.state.settings = settings
     app.add_middleware(CORSMiddleware, allow_origins=list(settings.cors_origins),
-                       allow_credentials=False, allow_methods=["GET", "POST"],
+                       allow_credentials=False, allow_methods=["GET", "POST", "PUT"],
                        allow_headers=["Content-Type"])
 
     @app.exception_handler(RequestValidationError)
@@ -64,5 +66,6 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         }
 
     app.include_router(strategy_router)
+    app.include_router(business_router)
     return app
 

@@ -305,7 +305,9 @@ class ApiTests(unittest.TestCase):
         self.assertEqual(published, json.loads(json.dumps(spec)),
                          "regenerate docs/openapi.json (see docs/STRATEGY_API.md)")
         self.assertEqual(sorted(spec["paths"]),
-                         ["/api/strategy/analyze", "/api/strategy/campaign", "/health"])
+                         ["/api/business/catalogue", "/api/business/channels",
+                          "/api/business/options", "/api/business/profile",
+                          "/api/strategy/analyze", "/api/strategy/campaign", "/health"])
         week = spec["components"]["schemas"]["AnalyzeOptions"]["properties"]["simulation_week"]
         self.assertEqual(week["enum"], ["2018-06-16", "2018-06-23"])
         self.assertNotIn("profile_id", spec["components"]["schemas"]["AnalyzeOptions"]["properties"])
