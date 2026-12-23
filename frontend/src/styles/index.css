@@ -1,0 +1,143 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * ShopPilot AI design tokens.
+ * Brand colours are defined once here; components only use the semantic tokens below.
+ * Contrast (WCAG AA) was checked for every text/background pair:
+ * - Light: primary actions use Forest (white text 12.4:1). Emerald white text is 3.7:1,
+ *   so Emerald is kept for icons, indicators and accents, never for small text on light.
+ * - The brand muted grey (#829187) is 3.0:1 on Off-white: in the light theme secondary
+ *   text uses a darker shade of it (#5E6E64, 5.0:1); #829187 is kept for decoration.
+ * - Dark: Emerald buttons carry dark text (4.75:1); #829187 on dark cards is 4.6:1.
+ */
+:root {
+  --brand-forest: #153b2c;
+  --brand-emerald: #26966a;
+  --brand-mint: #ddf3e7;
+  --brand-offwhite: #f3f6f3;
+  --brand-dark-bg: #101b17;
+  --brand-dark-card: #1a2921;
+  --brand-text: #25352c;
+  --brand-muted: #829187;
+
+  --background: var(--brand-offwhite);
+  --foreground: var(--brand-text);
+  --card: #ffffff;
+  --card-foreground: var(--brand-text);
+  --surface: #e9efea;
+  --muted-foreground: #5e6e64;
+  --subtle: var(--brand-muted);
+  --border: #dbe3dd;
+  --ring: var(--brand-emerald);
+  --primary: var(--brand-forest);
+  --primary-hover: #1d4c39;
+  --primary-foreground: #ffffff;
+  --accent: var(--brand-mint);
+  --accent-foreground: var(--brand-forest);
+  --brand: var(--brand-emerald);
+  --brand-strong: #1e7a55;
+  --danger: #b42318;
+  --warning-bg: #fdf6e7;
+  --warning-border: #f0d9a6;
+  --warning-icon: #a15c07;
+  --hero-glow: rgb(38 150 106 / 0.16);
+  --shadow-color: 21 59 44;
+}
+
+.dark {
+  --background: var(--brand-dark-bg);
+  --foreground: var(--brand-offwhite);
+  --card: var(--brand-dark-card);
+  --card-foreground: var(--brand-offwhite);
+  --surface: #20332a;
+  --muted-foreground: var(--brand-muted);
+  --subtle: #6c7b72;
+  --border: #2a3e33;
+  --ring: var(--brand-emerald);
+  --primary: var(--brand-emerald);
+  --primary-hover: #2eab7a;
+  --primary-foreground: var(--brand-dark-bg);
+  --accent: #1e3a2d;
+  --accent-foreground: var(--brand-mint);
+  --brand: var(--brand-emerald);
+  --brand-strong: #4cc08f;
+  --danger: #f97066;
+  --warning-bg: #2b2716;
+  --warning-border: #57491f;
+  --warning-icon: #f5c451;
+  --hero-glow: rgb(38 150 106 / 0.22);
+  --shadow-color: 0 0 0;
+}
+
+@theme inline {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-surface: var(--surface);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-subtle: var(--subtle);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-danger: var(--danger);
+  --color-forest: var(--brand-forest);
+  --color-mint: var(--brand-mint);
+
+  --radius-card: 14px;
+  --radius-control: 10px;
+
+  --shadow-card: 0 1px 2px rgb(var(--shadow-color) / 0.05), 0 6px 20px -8px rgb(var(--shadow-color) / 0.1);
+  --shadow-raised: 0 2px 4px rgb(var(--shadow-color) / 0.06), 0 18px 40px -16px rgb(var(--shadow-color) / 0.22);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv11", "ss01";
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  section[id] {
+    scroll-margin-top: 5rem;
+  }
+}
+
+/* Reduced motion: no smooth scrolling, transitions and CSS animations become instant.
+   Motion (JS) animations are handled by <MotionConfig reducedMotion="user">. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

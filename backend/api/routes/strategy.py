@@ -5,9 +5,11 @@ from __future__ import annotations
 from contextlib import contextmanager
 from typing import Annotated
 
-from fastapi import APIRouter, Body, Request
+from fastapi import APIRouter, Body, Depends, Request
 from fastapi.responses import JSONResponse
 
+from api.auth.schemas import UNAUTHORIZED_DOC
+from api.dependencies import ShopContext, shop_context
 from strategy import llm_config
 from strategy.schemas import (
     HTTP_STATUS, AnalyzeOptions, AnalyzeRequest, AnalyzeResponse, CampaignOptions,
@@ -61,19 +63,22 @@ _CAMPAIGN_EXAMPLES = {
 
 
 def _responses(model, conflict):
-    return {code: {"model": model, "description": text}
-            for code, text in {**_ERRORS, 409: conflict}.items()}
+    return {**{code: {"model": model, "description": text}
+               for code, text in {**_ERRORS, 409: conflict}.items()}, **UNAUTHORIZED_DOC}
+
+
+Shop = Annotated[ShopContext, Depends(shop_context)]
 
 
 @router.post("/analyze", response_model=AnalyzeResponse, responses=_responses(
     AnalyzeResponse, "profile_missing ou profile_invalid : aucun profil enregistré utilisable."))
 def analyze(options: Annotated[AnalyzeOptions, Body(openapi_examples=_ANALYZE_EXAMPLES)],
-            request: Request):
+            request: Request, shop: Shop):
     settings = request.app.state.settings
-    service_request = AnalyzeRequest(profile_id=settings.profile_id, **options.model_dump())
+    service_request = AnalyzeRequest(profile_id=shop.profile_id, **options.model_dump())
     with _gemini(settings) if options.include_insights else _none() as client:
         response = analyze_business(
-            service_request, db_path=settings.db_path, simulate=settings.simulate,
+            service_request, db_path=shop.db_path, simulate=settings.simulate,
             insights_provider=llm_config.insights_provider(client))
     return _respond(response)
 
@@ -84,12 +89,12 @@ def analyze(options: Annotated[AnalyzeOptions, Body(openapi_examples=_ANALYZE_EX
     "modifiées, ou semaine ou langue différentes) ; la réponse contient le report_id actuel. "
     "Ou profile_missing / profile_invalid."))
 def campaign(options: Annotated[CampaignOptions, Body(openapi_examples=_CAMPAIGN_EXAMPLES)],
-             request: Request):
+             request: Request, shop: Shop):
     settings = request.app.state.settings
-    service_request = CampaignRequest(profile_id=settings.profile_id, **options.model_dump())
+    service_request = CampaignRequest(profile_id=shop.profile_id, **options.model_dump())
     with _gemini(settings) as client:
         response = generate_campaign(
-            service_request, db_path=settings.db_path, simulate=settings.simulate,
+            service_request, db_path=shop.db_path, simulate=settings.simulate,
             gemini_client=client, insights_provider=llm_config.insights_provider(client))
     return _respond(response)
 

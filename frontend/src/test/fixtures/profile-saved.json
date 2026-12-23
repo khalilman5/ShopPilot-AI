@@ -1,0 +1,40 @@
+{
+ "status": "ok",
+ "state": "saved",
+ "profile": {
+  "version": 1,
+  "business_name": "Boutique Amal",
+  "market": "Morocco",
+  "objectives": [
+   "increase_sales",
+   "clear_stock"
+  ],
+  "budget_mad": 500.0,
+  "available_minutes": 120,
+  "objective_weights": {
+   "increase_sales": 8.0,
+   "clear_stock": 5.0
+  },
+  "city": "Berkane",
+  "business_type": "fashion",
+  "sector": null,
+  "description": null,
+  "preferred_language": "fr",
+  "available_channels": [
+   "instagram",
+   "whatsapp"
+  ],
+  "target_customers": null,
+  "target_customers_basis": "assumption",
+  "has_physical_store": true,
+  "has_customer_contacts": null
+ },
+ "missing_information": [
+  "secteur",
+  "description",
+  "clientèle visée"
+ ],
+ "updated_at": "2026-12-23 15:01:26",
+ "message": null,
+ "error": null
+}

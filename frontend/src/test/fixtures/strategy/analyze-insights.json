@@ -1,0 +1,1303 @@
+{
+ "status": "ok",
+ "report": {
+  "report_version": "1.0",
+  "report_id": "49143e0336bbb214193974014252793d3963d3a2984d9636226dde6794b64666",
+  "generated_at": "2026-12-23T16:01:46.046474+00:00",
+  "simulation_week": "2018-06-16",
+  "language": "fr",
+  "selected_product_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "presented_product_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "promotion_status": "eligible_product",
+  "context": {
+   "simulation_week": "2018-06-16",
+   "product_ids": [
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+   ],
+   "evidence": [
+    {
+     "id": "business.name",
+     "subject": "business",
+     "field": "name",
+     "statement": "Nom de la boutique : Boutique Test.",
+     "value": "Boutique Test",
+     "source": "business_profile.business_name",
+     "kind": "declared",
+     "reliability": "Déclaré par le commerçant, non vérifié par ShopPilot.",
+     "content_use": "allowed",
+     "caveat": null
+    },
+    {
+     "id": "business.city",
+     "subject": "business",
+     "field": "city",
+     "statement": "Ville : Rabat.",
+     "value": "Rabat",
+     "source": "business_profile.city",
+     "kind": "declared",
+     "reliability": "Déclaré par le commerçant, non vérifié par ShopPilot.",
+     "content_use": "allowed",
+     "caveat": null
+    },
+    {
+     "id": "business.objective.increase_sales",
+     "subject": "business",
+     "field": "objective.increase_sales",
+     "statement": "Objectif : Augmenter les ventes (importance 100%).",
+     "value": 1.0,
+     "source": "business_profile.objectives",
+     "kind": "declared",
+     "reliability": "Déclaré par le commerçant, non vérifié par ShopPilot.",
+     "content_use": "context_only",
+     "caveat": null
+    },
+    {
+     "id": "business.budget_mad",
+     "subject": "business",
+     "field": "budget_mad",
+     "statement": "Budget marketing déclaré : 2750 MAD (non réparti par ShopPilot).",
+     "value": 2750.0,
+     "source": "business_profile.budget_mad",
+     "kind": "declared",
+     "reliability": "Déclaré par le commerçant, non vérifié par ShopPilot.",
+     "content_use": "not_allowed",
+     "caveat": "Les campagnes actuelles restent organiques (0 MAD)."
+    },
+    {
+     "id": "business.weekly_minutes",
+     "subject": "business",
+     "field": "weekly_minutes",
+     "statement": "Temps disponible : 300 minutes par semaine.",
+     "value": 300,
+     "source": "business_profile.available_minutes",
+     "kind": "declared",
+     "reliability": "Déclaré par le commerçant, non vérifié par ShopPilot.",
+     "content_use": "context_only",
+     "caveat": null
+    },
+    {
+     "id": "business.has_physical_store",
+     "subject": "business",
+     "field": "has_physical_store",
+     "statement": "Magasin physique : Non.",
+     "value": false,
+     "source": "business_profile.has_physical_store",
+     "kind": "declared",
+     "reliability": "Déclaré par le commerçant, non vérifié par ShopPilot.",
+     "content_use": "context_only",
+     "caveat": null
+    },
+    {
+     "id": "business.has_customer_contacts",
+     "subject": "business",
+     "field": "has_customer_contacts",
+     "statement": "Liste de contacts clients : Non.",
+     "value": false,
+     "source": "business_profile.has_customer_contacts",
+     "kind": "declared",
+     "reliability": "Déclaré par le commerçant, non vérifié par ShopPilot.",
+     "content_use": "context_only",
+     "caveat": null
+    },
+    {
+     "id": "product.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.name",
+     "subject": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "field": "name",
+     "statement": "Nom commercial : Sac rose.",
+     "value": "Sac rose",
+     "source": "product_inventory.name",
+     "kind": "declared",
+     "reliability": "Déclaré par le commerçant, non vérifié par ShopPilot.",
+     "content_use": "allowed",
+     "caveat": "Seule source admise pour citer une caractéristique du produit."
+    },
+    {
+     "id": "product.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.stock",
+     "subject": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "field": "stock",
+     "statement": "Stock déclaré : 6 unité(s).",
+     "value": 6,
+     "source": "product_inventory.stock_quantity",
+     "kind": "declared",
+     "reliability": "Déclaré par le commerçant, non vérifié par ShopPilot.",
+     "content_use": "context_only",
+     "caveat": "À reconfirmer le jour de la publication ; ne pas en tirer de rareté."
+    },
+    {
+     "id": "product.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.price",
+     "subject": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "field": "price",
+     "statement": "Prix confirmé : 180 MAD.",
+     "value": 180.0,
+     "source": "product_inventory.price",
+     "kind": "declared",
+     "reliability": "Déclaré par le commerçant, non vérifié par ShopPilot.",
+     "content_use": "allowed",
+     "caveat": null
+    },
+    {
+     "id": "product.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.units_previous_7d",
+     "subject": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "field": "units_previous_7d",
+     "statement": "Unités commandées dans la simulation Olist (7 jours avant la semaine) : 5.",
+     "value": 5.0,
+     "source": "olist_simulation.predict_week",
+     "kind": "simulated",
+     "reliability": "Simulation historique Olist (Brésil, 2018) : pas une donnée de la boutique.",
+     "content_use": "not_allowed",
+     "caveat": null
+    },
+    {
+     "id": "product.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.units_previous_30d",
+     "subject": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "field": "units_previous_30d",
+     "statement": "Unités commandées dans la simulation Olist (30 jours avant la semaine) : 20.",
+     "value": 20.0,
+     "source": "olist_simulation.predict_week",
+     "kind": "simulated",
+     "reliability": "Simulation historique Olist (Brésil, 2018) : pas une donnée de la boutique.",
+     "content_use": "not_allowed",
+     "caveat": null
+    },
+    {
+     "id": "product.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.projection",
+     "subject": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "field": "projection",
+     "statement": "Projection simulée sur les données Olist (7 jours suivants) : 8.00.",
+     "value": 8.0,
+     "source": "olist_simulation.predict_week",
+     "kind": "simulated",
+     "reliability": "Simulation historique Olist (Brésil, 2018) : pas une donnée de la boutique.",
+     "content_use": "not_allowed",
+     "caveat": null
+    },
+    {
+     "id": "product.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.name",
+     "subject": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+     "field": "name",
+     "statement": "Nom commercial : Sac noir.",
+     "value": "Sac noir",
+     "source": "product_inventory.name",
+     "kind": "declared",
+     "reliability": "Déclaré par le commerçant, non vérifié par ShopPilot.",
+     "content_use": "allowed",
+     "caveat": "Seule source admise pour citer une caractéristique du produit."
+    },
+    {
+     "id": "product.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.stock",
+     "subject": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+     "field": "stock",
+     "statement": "Stock déclaré : 4 unité(s).",
+     "value": 4,
+     "source": "product_inventory.stock_quantity",
+     "kind": "declared",
+     "reliability": "Déclaré par le commerçant, non vérifié par ShopPilot.",
+     "content_use": "context_only",
+     "caveat": "À reconfirmer le jour de la publication ; ne pas en tirer de rareté."
+    },
+    {
+     "id": "product.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.price",
+     "subject": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+     "field": "price",
+     "statement": "Prix confirmé : 180 MAD.",
+     "value": 180.0,
+     "source": "product_inventory.price",
+     "kind": "declared",
+     "reliability": "Déclaré par le commerçant, non vérifié par ShopPilot.",
+     "content_use": "allowed",
+     "caveat": null
+    },
+    {
+     "id": "product.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.units_previous_7d",
+     "subject": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+     "field": "units_previous_7d",
+     "statement": "Unités commandées dans la simulation Olist (7 jours avant la semaine) : 5.",
+     "value": 5.0,
+     "source": "olist_simulation.predict_week",
+     "kind": "simulated",
+     "reliability": "Simulation historique Olist (Brésil, 2018) : pas une donnée de la boutique.",
+     "content_use": "not_allowed",
+     "caveat": null
+    },
+    {
+     "id": "product.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.units_previous_30d",
+     "subject": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+     "field": "units_previous_30d",
+     "statement": "Unités commandées dans la simulation Olist (30 jours avant la semaine) : 20.",
+     "value": 20.0,
+     "source": "olist_simulation.predict_week",
+     "kind": "simulated",
+     "reliability": "Simulation historique Olist (Brésil, 2018) : pas une donnée de la boutique.",
+     "content_use": "not_allowed",
+     "caveat": null
+    },
+    {
+     "id": "product.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.projection",
+     "subject": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+     "field": "projection",
+     "statement": "Projection simulée sur les données Olist (7 jours suivants) : 2.00.",
+     "value": 2.0,
+     "source": "olist_simulation.predict_week",
+     "kind": "simulated",
+     "reliability": "Simulation historique Olist (Brésil, 2018) : pas une donnée de la boutique.",
+     "content_use": "not_allowed",
+     "caveat": null
+    }
+   ],
+   "missing": [
+    {
+     "id": "missing.business.business_type",
+     "subject": "business",
+     "field": "business_type",
+     "statement": "Type d'activité non renseigné.",
+     "impact": "L'adéquation des canaux au type d'activité est neutre.",
+     "reason": "not_provided"
+    },
+    {
+     "id": "missing.business.sector",
+     "subject": "business",
+     "field": "sector",
+     "statement": "Secteur non renseigné.",
+     "impact": "Contexte d'activité réduit.",
+     "reason": "not_provided"
+    },
+    {
+     "id": "missing.business.description",
+     "subject": "business",
+     "field": "description",
+     "statement": "Description de la boutique non renseignée.",
+     "impact": "Contexte d'activité réduit.",
+     "reason": "not_provided"
+    },
+    {
+     "id": "missing.business.target_customers",
+     "subject": "business",
+     "field": "target_customers",
+     "statement": "Clientèle visée non renseignée.",
+     "impact": "Aucun segment de clientèle ne peut être priorisé.",
+     "reason": "not_provided"
+    },
+    {
+     "id": "missing.business.channels_used",
+     "subject": "business",
+     "field": "channels_used",
+     "statement": "Canaux déjà utilisés non renseignés.",
+     "impact": "L'usage actuel des canaux est inconnu.",
+     "reason": "not_provided"
+    },
+    {
+     "id": "missing.product.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.engagement",
+     "subject": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "field": "engagement",
+     "statement": "Statistiques Instagram du produit non renseignées.",
+     "impact": "L'objectif engagement ne peut pas être mesuré pour ce produit.",
+     "reason": "not_provided"
+    },
+    {
+     "id": "missing.product.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.engagement",
+     "subject": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+     "field": "engagement",
+     "statement": "Statistiques Instagram du produit non renseignées.",
+     "impact": "L'objectif engagement ne peut pas être mesuré pour ce produit.",
+     "reason": "not_provided"
+    }
+   ]
+  },
+  "diagnosis": {
+   "selected_product_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "situation": [
+    {
+     "id": "situation.objectives",
+     "category": "situation",
+     "subject": "business",
+     "statement": "Objectifs déclarés, par importance : Augmenter les ventes (100%).",
+     "basis": "fact",
+     "evidence_ids": [
+      "business.objective.increase_sales"
+     ],
+     "missing_ids": []
+    },
+    {
+     "id": "situation.products",
+     "category": "situation",
+     "subject": "business",
+     "statement": "2 produit(s) analysé(s), dont 2 éligible(s) à une promotion.",
+     "basis": "calculated",
+     "evidence_ids": [
+      "product.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.stock",
+      "product.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.stock"
+     ],
+     "missing_ids": []
+    },
+    {
+     "id": "situation.demand_source",
+     "category": "situation",
+     "subject": "business",
+     "statement": "La demande vient d'une simulation historique Olist (Brésil, 2018) pour la semaine du 2018-06-16 : ce ne sont pas les ventes de la boutique.",
+     "basis": "fact",
+     "evidence_ids": [
+      "product.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.projection",
+      "product.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.projection"
+     ],
+     "missing_ids": []
+    },
+    {
+     "id": "situation.resources",
+     "category": "situation",
+     "subject": "business",
+     "statement": "Ressources déclarées : 300 minutes par semaine et 2750 MAD de budget, non réparti par ShopPilot ; la campagne actuelle reste organique (0 MAD).",
+     "basis": "fact",
+     "evidence_ids": [
+      "business.weekly_minutes",
+      "business.budget_mad"
+     ],
+     "missing_ids": []
+    },
+    {
+     "id": "situation.has_physical_store",
+     "category": "situation",
+     "subject": "business",
+     "statement": "Magasin physique : Non.",
+     "basis": "fact",
+     "evidence_ids": [
+      "business.has_physical_store"
+     ],
+     "missing_ids": []
+    },
+    {
+     "id": "situation.has_customer_contacts",
+     "category": "situation",
+     "subject": "business",
+     "statement": "Liste de contacts clients : Non.",
+     "basis": "fact",
+     "evidence_ids": [
+      "business.has_customer_contacts"
+     ],
+     "missing_ids": []
+    }
+   ],
+   "products": [
+    {
+     "product_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "commercial_name": "Sac rose",
+     "rank": 1,
+     "selected": true,
+     "eligible_for_promotion": true,
+     "strategic_score": 88.32,
+     "data_coverage": 1.0,
+     "gap_to_selected": 0.0,
+     "explanation": "Produit retenu : meilleur indice stratégique parmi les 2 produit(s) éligible(s) (88.3/100, indice relatif, pas une probabilité).",
+     "strengths": [
+      {
+       "id": "strength.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.increase_sales",
+       "category": "strength",
+       "subject": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+       "statement": "Point fort relatif : potentiel de demande (simulation Olist) de 100.0/100 parmi les produits comparés (simulation Olist).",
+       "basis": "calculated",
+       "evidence_ids": [
+        "product.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.projection"
+       ],
+       "missing_ids": []
+      }
+     ],
+     "weaknesses": [],
+     "data_status": "complete",
+     "confidence": "high",
+     "contributions": [
+      {
+       "criterion": "demand",
+       "objective": "increase_sales",
+       "status": "known",
+       "normalized_score": 100.0,
+       "value_used": 100.0,
+       "weight": 0.75,
+       "contribution": 75.0,
+       "missing_reason": null
+      },
+      {
+       "criterion": "trend",
+       "objective": "increase_sales",
+       "status": "known",
+       "normalized_score": 53.28,
+       "value_used": 53.28,
+       "weight": 0.25,
+       "contribution": 13.3203,
+       "missing_reason": null
+      }
+     ]
+    },
+    {
+     "product_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+     "commercial_name": "Sac noir",
+     "rank": 2,
+     "selected": false,
+     "eligible_for_promotion": true,
+     "strategic_score": 13.32,
+     "data_coverage": 1.0,
+     "gap_to_selected": 75.0,
+     "explanation": "Non retenu : 75.0 point(s) de moins que le produit retenu ; principal écart : potentiel de demande (simulation Olist) (0.0 contre 100.0).",
+     "strengths": [],
+     "weaknesses": [
+      {
+       "id": "weakness.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.increase_sales",
+       "category": "weakness",
+       "subject": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+       "statement": "Point faible relatif : potentiel de demande (simulation Olist) de 0.0/100 parmi les produits comparés (simulation Olist).",
+       "basis": "calculated",
+       "evidence_ids": [
+        "product.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.projection"
+       ],
+       "missing_ids": []
+      }
+     ],
+     "data_status": "complete",
+     "confidence": "high",
+     "contributions": [
+      {
+       "criterion": "demand",
+       "objective": "increase_sales",
+       "status": "known",
+       "normalized_score": 0.0,
+       "value_used": 0.0,
+       "weight": 0.75,
+       "contribution": 0.0,
+       "missing_reason": null
+      },
+      {
+       "criterion": "trend",
+       "objective": "increase_sales",
+       "status": "known",
+       "normalized_score": 53.28,
+       "value_used": 53.28,
+       "weight": 0.25,
+       "contribution": 13.3203,
+       "missing_reason": null
+      }
+     ]
+    }
+   ],
+   "opportunities": [
+    {
+     "id": "opportunity.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.ready",
+     "category": "opportunity",
+     "subject": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "statement": "Sac rose peut être présenté avec un stock déclaré, un prix confirmé en MAD et un nom commercial.",
+     "basis": "calculated",
+     "evidence_ids": [
+      "product.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.stock",
+      "product.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.price",
+      "product.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.name"
+     ],
+     "missing_ids": []
+    }
+   ],
+   "risks": [
+    {
+     "id": "risk.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.stock_below_projection",
+     "category": "risk",
+     "subject": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "statement": "Stock déclaré inférieur à la projection simulée : risque de rupture pendant la campagne (projection issue de la simulation Olist).",
+     "basis": "calculated",
+     "evidence_ids": [
+      "product.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.stock",
+      "product.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.projection"
+     ],
+     "missing_ids": []
+    },
+    {
+     "id": "risk.simulated_demand",
+     "category": "risk",
+     "subject": "business",
+     "statement": "L'objectif de ventes est évalué sur une simulation historique, sans ventes réelles de la boutique.",
+     "basis": "fact",
+     "evidence_ids": [
+      "product.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.projection",
+      "product.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.projection"
+     ],
+     "missing_ids": []
+    },
+    {
+     "id": "risk.audience_missing",
+     "category": "risk",
+     "subject": "business",
+     "statement": "Clientèle visée non renseignée : aucun segment ne peut être priorisé.",
+     "basis": "missing",
+     "evidence_ids": [],
+     "missing_ids": [
+      "missing.business.target_customers"
+     ]
+    }
+   ],
+   "data_quality": {
+    "products_analysed": 2,
+    "eligible_products": 2,
+    "stock_known": 2,
+    "price_confirmed": 2,
+    "engagement_known": 0,
+    "commercial_name_known": 2,
+    "selected_data_coverage": 1.0,
+    "evidence_by_kind": {
+     "declared": 13,
+     "simulated": 6
+    },
+    "missing_items": 7,
+    "demand_source": "olist_simulation",
+    "notes": [
+     {
+      "id": "data_quality.gap.1",
+      "category": "data_quality",
+      "subject": "business",
+      "statement": "Métriques Instagram indisponibles : le critère d'engagement est exclu du score.",
+      "basis": "calculated",
+      "evidence_ids": [],
+      "missing_ids": []
+     }
+    ]
+   },
+   "readiness": {
+    "level": "limited",
+    "blocking": [],
+    "limiting": [
+     "demande issue d'une simulation, sans ventes réelles de la boutique",
+     "clientèle visée non renseignée"
+    ]
+   }
+  },
+  "plan": {
+   "product_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "kpis": [
+    {
+     "id": "sales.info_requests",
+     "objective": "increase_sales",
+     "product_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "name": "Comptes uniques ayant envoyé INFO en message privé",
+     "how_to_measure": "Compter une seule fois chaque compte qui envoie INFO en DM pendant les 7 jours de la campagne.",
+     "measurement_source": "Comptage manuel du commerçant dans les messages Instagram",
+     "tracked_in_shoppilot": false,
+     "frequency": "À la fin de la campagne (jour 7)",
+     "baseline": {
+      "status": "to_establish",
+      "value": null,
+      "unit": "comptes",
+      "evidence_ids": [],
+      "missing_ids": [],
+      "note": "Aucun comptage précédent n'est enregistré dans ShopPilot : la première semaine sert de référence."
+     },
+     "target_status": "not_set",
+     "target_rule": "Aucun objectif chiffré : à fixer par le commerçant après au moins une semaine mesurée, en comparant avec la référence.",
+     "data_to_collect": [
+      "Nombre de comptes uniques ayant envoyé INFO sur la semaine."
+     ]
+    },
+    {
+     "id": "sales.units_sold",
+     "objective": "increase_sales",
+     "product_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "name": "Unités vendues du produit pendant la campagne",
+     "how_to_measure": "Relever les ventes réelles du produit pendant la semaine de campagne.",
+     "measurement_source": "Registre de ventes du commerçant (non saisi dans ShopPilot)",
+     "tracked_in_shoppilot": false,
+     "frequency": "Hebdomadaire",
+     "baseline": {
+      "status": "to_establish",
+      "value": null,
+      "unit": "unités",
+      "evidence_ids": [],
+      "missing_ids": [],
+      "note": "Les chiffres de la simulation Olist ne sont pas une référence pour la boutique ; aucune vente réelle n'est enregistrée."
+     },
+     "target_status": "not_set",
+     "target_rule": "Aucun objectif chiffré : à fixer par le commerçant après au moins une semaine mesurée, en comparant avec la référence.",
+     "data_to_collect": [
+      "Ventes réelles du produit sur la semaine précédant la campagne.",
+      "Ventes réelles du produit pendant la campagne."
+     ]
+    }
+   ],
+   "review_conditions": [
+    {
+     "id": "review.stock_out",
+     "trigger": "Le stock déclaré du produit passe à 0.",
+     "action": "Suspendre la promotion de vente et ne suivre que les demandes existantes.",
+     "evidence_ids": [
+      "product.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.stock"
+     ],
+     "missing_ids": []
+    },
+    {
+     "id": "review.end_of_week",
+     "trigger": "Fin de la campagne (jour 7).",
+     "action": "Relever les KPI, les comparer à la référence et décider de la suite ; fixer un premier objectif seulement après une semaine mesurée.",
+     "evidence_ids": [],
+     "missing_ids": []
+    },
+    {
+     "id": "review.catalogue_update",
+     "trigger": "Le stock, le prix ou les statistiques Instagram sont mis à jour.",
+     "action": "Relancer l'analyse : le classement et le diagnostic peuvent changer.",
+     "evidence_ids": [],
+     "missing_ids": []
+    },
+    {
+     "id": "review.profile_update",
+     "trigger": "Les objectifs, leur importance, le magasin physique, la liste de contacts ou le temps disponible changent.",
+     "action": "Relancer l'analyse et la sélection des canaux.",
+     "evidence_ids": [
+      "business.weekly_minutes"
+     ],
+     "missing_ids": []
+    },
+    {
+     "id": "review.real_sales",
+     "trigger": "Des ventes réelles de la boutique deviennent disponibles.",
+     "action": "Les utiliser à la place de la simulation Olist pour évaluer la demande.",
+     "evidence_ids": [
+      "product.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.projection",
+      "product.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.projection"
+     ],
+     "missing_ids": []
+    }
+   ],
+   "channel_roles": [
+    {
+     "channel_id": "instagram",
+     "name": "Instagram",
+     "level": "prioritaire",
+     "role": "executed",
+     "weekly_minutes_estimate": [
+      60,
+      120
+     ],
+     "note": "Canal de la campagne générée (contenus Instagram uniquement)."
+    },
+    {
+     "channel_id": "whatsapp",
+     "name": "WhatsApp Business",
+     "level": "prioritaire",
+     "role": "recommended_not_generated",
+     "weekly_minutes_estimate": [
+      30,
+      60
+     ],
+     "note": "Recommandation pour plus tard : aucun contenu n'est généré."
+    },
+    {
+     "channel_id": "tiktok",
+     "name": "TikTok",
+     "level": "recommande",
+     "role": "recommended_not_generated",
+     "weekly_minutes_estimate": [
+      90,
+      180
+     ],
+     "note": "Recommandation pour plus tard : aucun contenu n'est généré."
+    },
+    {
+     "channel_id": "facebook",
+     "name": "Facebook",
+     "level": "recommande",
+     "role": "recommended_not_generated",
+     "weekly_minutes_estimate": [
+      45,
+      90
+     ],
+     "note": "Recommandation pour plus tard : aucun contenu n'est généré."
+    },
+    {
+     "channel_id": "in_store",
+     "name": "Promotion en boutique",
+     "level": "non_adapte",
+     "role": "not_suitable",
+     "weekly_minutes_estimate": [
+      15,
+      45
+     ],
+     "note": "Non adapté actuellement au profil déclaré."
+    },
+    {
+     "channel_id": "email",
+     "name": "E-mail",
+     "level": "non_adapte",
+     "role": "not_suitable",
+     "weekly_minutes_estimate": [
+      45,
+      90
+     ],
+     "note": "Non adapté actuellement au profil déclaré."
+    }
+   ],
+   "time_allocation": {
+    "weekly_minutes_available": 300,
+    "executed_channel": "instagram",
+    "executed_channel_estimate": [
+     60,
+     120
+    ],
+    "executed_channel_fits": true,
+    "other_priority_channels": [
+     "whatsapp"
+    ],
+    "priority_channels_minimum_total": 90,
+    "priority_channels_fit": true,
+    "evidence_ids": [
+     "business.weekly_minutes"
+    ],
+    "note": "Les temps par canal sont des hypothèses initiales de ShopPilot. La campagne Instagram respecte le temps total déclaré ; ShopPilot ne répartit pas encore le temps entre plusieurs canaux."
+   },
+   "budget": {
+    "declared_mad": 2750.0,
+    "campaign_mad": 0.0,
+    "allocation_status": "not_available",
+    "evidence_ids": [
+     "business.budget_mad"
+    ],
+    "note": "Budget déclaré enregistré mais non réparti : la répartition du budget n'est pas encore disponible et la campagne reste organique."
+   },
+   "data_to_collect": [
+    "Nombre de comptes uniques ayant envoyé INFO sur la semaine.",
+    "Ventes réelles du produit sur la semaine précédant la campagne.",
+    "Ventes réelles du produit pendant la campagne."
+   ]
+  },
+  "brief": {
+   "schema_version": "1.0",
+   "brief_id": "694a96aadb44299dcb85963f01037bca52256ab9723799e1c3fcaeb65efa41c9",
+   "generated_at": "2026-12-23T16:01:46.046474+00:00",
+   "language": "fr",
+   "status": "strategy_only",
+   "data_context": {
+    "demand_source": "olist_simulation",
+    "simulation_week": "2018-06-16",
+    "notice": "Les indicateurs de demande viennent d'une simulation historique Olist (ventes brésiliennes de 2018) : ce ne sont ni des ventes de la boutique ni une prévision pour elle. Ils ne doivent jamais être cités dans un contenu."
+   },
+   "business": {
+    "name": "Boutique Test",
+    "business_type": null,
+    "sector": null,
+    "city": "Rabat",
+    "description": null,
+    "target_audience": null,
+    "objectives": [
+     {
+      "id": "increase_sales",
+      "label": "Augmenter les ventes",
+      "weight": 1.0
+     }
+    ],
+    "marketing_budget_mad": 2750.0,
+    "weekly_minutes": 300,
+    "has_physical_store": false,
+    "has_customer_contacts": false,
+    "channels_used": null
+   },
+   "product": {
+    "product_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "commercial_name": "Sac rose",
+    "eligible_for_promotion": true,
+    "stock_state": "in_stock",
+    "stock_quantity": 6,
+    "price": {
+     "amount": 180.0,
+     "currency": "MAD"
+    },
+    "selection_reasons": [
+     "Potentiel de demande : 100.0/100.",
+     "Tendance récente : 53.3/100."
+    ],
+    "warnings": [
+     "Stock inférieur à la demande prévue : risque de rupture."
+    ],
+    "indicators": {
+     "strategic_score": {
+      "value": 88.32,
+      "unit": "score_0_100",
+      "source": "strategy_agent",
+      "note": "Indice relatif aux produits comparés, pas une probabilité."
+     },
+     "known_criteria_score": {
+      "value": 88.32,
+      "unit": "score_0_100",
+      "source": "strategy_agent",
+      "note": null
+     },
+     "data_coverage": {
+      "value": 1.0,
+      "unit": "share_0_1",
+      "source": "strategy_agent",
+      "note": null
+     },
+     "demand_score": {
+      "value": 100.0,
+      "unit": "score_0_100",
+      "source": "olist_simulation",
+      "note": null
+     },
+     "trend_score": {
+      "value": 53.28,
+      "unit": "score_0_100",
+      "source": "olist_simulation",
+      "note": null
+     },
+     "engagement_rate": {
+      "value": null,
+      "unit": "percent",
+      "source": "merchant_input",
+      "note": "Calculé à partir des statistiques Instagram saisies."
+     },
+     "units_previous_7d": {
+      "value": 5.0,
+      "unit": "units",
+      "source": "olist_simulation",
+      "note": null
+     },
+     "projected_units_next_7d": {
+      "value": 8.0,
+      "unit": "units",
+      "source": "olist_simulation",
+      "note": null
+     }
+    }
+   },
+   "strategy": {
+    "primary_objective": "increase_sales",
+    "positioning": null,
+    "campaign_angle": null,
+    "main_message": null,
+    "value_proposition": null,
+    "tone": null,
+    "rationale": null,
+    "status": "not_generated"
+   },
+   "channels": [
+    {
+     "channel_id": "instagram",
+     "name": "Instagram",
+     "level": "prioritaire",
+     "level_label": "Prioritaire",
+     "suitability_score": 100,
+     "feasibility": "feasible",
+     "feasibility_detail": "Aucune condition particulière.",
+     "reasons": [
+      "Soutien fort à l'objectif « Augmenter les ventes ».",
+      "Temps disponible (300 min/semaine) suffisant pour un usage régulier (environ 120 min estimées)."
+     ],
+     "limitations": [
+      "Demande des publications régulières pour rester visible."
+     ],
+     "weekly_minutes_estimate": [
+      60,
+      120
+     ],
+     "first_action": "Publier une Story présentant un produit disponible et inviter à écrire en message privé.",
+     "role": "executed"
+    },
+    {
+     "channel_id": "whatsapp",
+     "name": "WhatsApp Business",
+     "level": "prioritaire",
+     "level_label": "Prioritaire",
+     "suitability_score": 100,
+     "feasibility": "feasible",
+     "feasibility_detail": "Aucune condition particulière.",
+     "reasons": [
+      "Soutien fort à l'objectif « Augmenter les ventes ».",
+      "Temps disponible (300 min/semaine) suffisant pour un usage régulier (environ 60 min estimées)."
+     ],
+     "limitations": [
+      "Touche surtout des personnes qui connaissent déjà la boutique.",
+      "Les messages ne doivent être envoyés qu'aux clients qui l'ont accepté."
+     ],
+     "weekly_minutes_estimate": [
+      30,
+      60
+     ],
+     "first_action": "Créer le catalogue WhatsApp Business avec les produits disponibles.",
+     "role": "recommended_not_generated"
+    },
+    {
+     "channel_id": "tiktok",
+     "name": "TikTok",
+     "level": "recommande",
+     "level_label": "Recommandé",
+     "suitability_score": 67,
+     "feasibility": "feasible",
+     "feasibility_detail": "Aucune condition particulière.",
+     "reasons": [
+      "Temps disponible (300 min/semaine) suffisant pour un usage régulier (environ 180 min estimées)."
+     ],
+     "limitations": [
+      "La production de vidéos demande du temps.",
+      "La visibilité d'une vidéo est difficile à prévoir."
+     ],
+     "weekly_minutes_estimate": [
+      90,
+      180
+     ],
+     "first_action": "Tourner une vidéo de 15 à 30 secondes montrant un produit en situation d'utilisation.",
+     "role": "recommended_not_generated"
+    },
+    {
+     "channel_id": "facebook",
+     "name": "Facebook",
+     "level": "recommande",
+     "level_label": "Recommandé",
+     "suitability_score": 67,
+     "feasibility": "feasible",
+     "feasibility_detail": "Aucune condition particulière.",
+     "reasons": [
+      "Temps disponible (300 min/semaine) suffisant pour un usage régulier (environ 90 min estimées)."
+     ],
+     "limitations": [
+      "La portée gratuite d'une page peut être limitée."
+     ],
+     "weekly_minutes_estimate": [
+      45,
+      90
+     ],
+     "first_action": "Publier sur la page de la boutique une annonce claire d'un produit disponible.",
+     "role": "recommended_not_generated"
+    },
+    {
+     "channel_id": "in_store",
+     "name": "Promotion en boutique",
+     "level": "non_adapte",
+     "level_label": "Non adapté actuellement",
+     "suitability_score": 100,
+     "feasibility": "not_feasible",
+     "feasibility_detail": "Pas de magasin physique : ce canal n'est pas utilisable.",
+     "reasons": [
+      "Soutien fort à l'objectif « Augmenter les ventes ».",
+      "Temps disponible (300 min/semaine) suffisant pour un usage régulier (environ 45 min estimées)."
+     ],
+     "limitations": [
+      "Pas de magasin physique : ce canal n'est pas utilisable.",
+      "Limité aux personnes qui viennent en magasin."
+     ],
+     "weekly_minutes_estimate": [
+      15,
+      45
+     ],
+     "first_action": "Aucune action en boutique sans magasin physique : privilégiez les canaux en ligne recommandés.",
+     "role": "not_suitable"
+    },
+    {
+     "channel_id": "email",
+     "name": "E-mail",
+     "level": "non_adapte",
+     "level_label": "Non adapté actuellement",
+     "suitability_score": 67,
+     "feasibility": "not_feasible",
+     "feasibility_detail": "Aucune liste de contacts clients : ce canal n'est pas utilisable pour le moment.",
+     "reasons": [
+      "Temps disponible (300 min/semaine) suffisant pour un usage régulier (environ 90 min estimées)."
+     ],
+     "limitations": [
+      "Aucune liste de contacts clients : ce canal n'est pas utilisable pour le moment.",
+      "Ne touche que les clients déjà inscrits.",
+      "Nécessite le consentement des clients."
+     ],
+     "weekly_minutes_estimate": [
+      45,
+      90
+     ],
+     "first_action": "Commencer à collecter, avec leur accord, les adresses e-mail de vos clients (en boutique ou en message privé) avant d'utiliser ce canal.",
+     "role": "not_suitable"
+    }
+   ],
+   "content": [],
+   "schedule": null,
+   "constraints": {
+    "campaign_budget_mad": 0.0,
+    "allowed_feature_source": "product_name_only",
+    "prohibited_claims": [
+     {
+      "id": "physical_store_action",
+      "description": "Aucune action physique en magasin (vitrine, caisse, essayage, dégustation)."
+     },
+     {
+      "id": "store_mention_without_store",
+      "description": "Aucune mention du magasin si sa présence n'est pas confirmée."
+     },
+     {
+      "id": "email_or_list_messaging",
+      "description": "Aucun e-mail, SMS, newsletter ou envoi à une liste."
+     },
+     {
+      "id": "unsolicited_messages",
+      "description": "Aucun message privé envoyé à des abonnés qui n'ont pas écrit."
+     },
+     {
+      "id": "other_platforms",
+      "description": "Aucune action sur une autre plateforme qu'Instagram."
+     },
+     {
+      "id": "paid_promotion",
+      "description": "Aucune publicité payante, sponsorisation ou collaboration rémunérée."
+     },
+     {
+      "id": "sales_figures_and_forecasts",
+      "description": "Aucun chiffre de ventes, prévision ou score interne."
+     },
+     {
+      "id": "availability_without_stock",
+      "description": "Aucune disponibilité affirmée sans stock positif confirmé."
+     },
+     {
+      "id": "scarcity_and_urgency",
+      "description": "Aucune rareté ou urgence (dernières pièces, stock limité)."
+     },
+     {
+      "id": "delivery_terms",
+      "description": "Aucune condition de livraison (zones, délais, gratuité)."
+     },
+     {
+      "id": "payment_terms",
+      "description": "Aucun mode de paiement (paiement à la livraison, en plusieurs fois)."
+     },
+     {
+      "id": "returns_and_refunds",
+      "description": "Aucun échange, retour ou remboursement."
+     },
+     {
+      "id": "invented_social_proof",
+      "description": "Aucun avis, témoignage, note ou photo de cliente inventé."
+     },
+     {
+      "id": "discounts",
+      "description": "Aucune remise, réduction, code promo ou prix barré."
+     },
+     {
+      "id": "unconfirmed_price",
+      "description": "Aucun prix autre que le prix confirmé en MAD."
+     },
+     {
+      "id": "unconfirmed_product_features",
+      "description": "Aucune matière, taille, couleur, nouveauté ou solidité absente du nom du produit."
+     },
+     {
+      "id": "technical_references",
+      "description": "Aucune référence technique (identifiant Olist)."
+     }
+    ],
+    "stock_limitation": "Stock déclaré : 6 unité(s), à reconfirmer le jour de la publication.",
+    "missing_information": [
+     "Profil : type d'activité",
+     "Profil : secteur",
+     "Profil : description",
+     "Profil : canaux utilisés",
+     "Profil : clientèle visée",
+     "Analyse : Métriques Instagram indisponibles : le critère d'engagement est exclu du score.",
+     "Statistiques Instagram du produit non renseignées."
+    ],
+    "assumptions": [
+     "Les indicateurs de demande viennent d'une simulation historique Olist (ventes brésiliennes de 2018) : ce ne sont ni des ventes de la boutique ni une prévision pour elle. Ils ne doivent jamais être cités dans un contenu.",
+     "Niveaux de compatibilité et temps des canaux : hypothèses initiales de ShopPilot."
+    ]
+   },
+   "validation": null
+  }
+ },
+ "insights": {
+  "status": "generated",
+  "report_id": "49143e0336bbb214193974014252793d3963d3a2984d9636226dde6794b64666",
+  "insights": {
+   "insights_version": "1.0",
+   "report_id": "49143e0336bbb214193974014252793d3963d3a2984d9636226dde6794b64666",
+   "language": "fr",
+   "generated_by": "llm",
+   "model": "gemini-3.1-flash-lite",
+   "generated_at": "2026-12-23T16:01:46.062918Z",
+   "selected_product_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "presented_product_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "readiness": "limited",
+   "executive_summary": "Le produit retenu est expliqué ci-dessous ; la demande vient d'une simulation Olist, pas de vos ventes.",
+   "diagnosis_explanation": "Les recommandations reposent en partie sur une simulation.",
+   "products": [
+    {
+     "product_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "commercial_name": "Sac rose",
+     "rank": 1,
+     "selected": true,
+     "eligible_for_promotion": true,
+     "confidence": "high",
+     "explanation": "Retenu : meilleur indice parmi les produits éligibles.",
+     "evidence_ids": [
+      "product.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.name"
+     ]
+    },
+    {
+     "product_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+     "commercial_name": "Sac noir",
+     "rank": 2,
+     "selected": false,
+     "eligible_for_promotion": true,
+     "confidence": "high",
+     "explanation": "Non retenu : son indice est plus faible que celui du produit retenu.",
+     "evidence_ids": [
+      "product.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.name"
+     ]
+    }
+   ],
+   "opportunities": [
+    {
+     "text": "Sac rose peut être présenté avec un stock déclaré, un prix confirmé en MAD et un nom commercial.",
+     "evidence_ids": [
+      "opportunity.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.ready"
+     ]
+    }
+   ],
+   "risks": [
+    {
+     "text": "Stock déclaré inférieur à la projection simulée : risque de rupture pendant la campagne (projection issue de la simulation Olist).",
+     "evidence_ids": [
+      "risk.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.stock_below_projection"
+     ]
+    },
+    {
+     "text": "L'objectif de ventes est évalué sur une simulation historique, sans ventes réelles de la boutique.",
+     "evidence_ids": [
+      "risk.simulated_demand"
+     ]
+    },
+    {
+     "text": "Clientèle visée non renseignée : aucun segment ne peut être priorisé.",
+     "evidence_ids": [
+      "risk.audience_missing"
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "priority": 1,
+     "action": "Préparer le Reel du produit retenu sur Instagram.",
+     "reason": "Instagram est le canal déjà couvert par la campagne.",
+     "evidence_ids": [
+      "situation.objectives"
+     ]
+    }
+   ],
+   "channels": [
+    {
+     "channel_id": "instagram",
+     "name": "Instagram",
+     "level": "Prioritaire",
+     "role": "executed",
+     "explanation": "Instagram : Prioritaire.",
+     "evidence_ids": [
+      "situation.objectives"
+     ]
+    },
+    {
+     "channel_id": "whatsapp",
+     "name": "WhatsApp Business",
+     "level": "Prioritaire",
+     "role": "recommended_not_generated",
+     "explanation": "WhatsApp Business : Prioritaire.",
+     "evidence_ids": [
+      "situation.objectives"
+     ]
+    },
+    {
+     "channel_id": "tiktok",
+     "name": "TikTok",
+     "level": "Recommandé",
+     "role": "recommended_not_generated",
+     "explanation": "TikTok : Recommandé.",
+     "evidence_ids": [
+      "situation.objectives"
+     ]
+    },
+    {
+     "channel_id": "facebook",
+     "name": "Facebook",
+     "level": "Recommandé",
+     "role": "recommended_not_generated",
+     "explanation": "Facebook : Recommandé.",
+     "evidence_ids": [
+      "situation.objectives"
+     ]
+    },
+    {
+     "channel_id": "in_store",
+     "name": "Promotion en boutique",
+     "level": "Non adapté actuellement",
+     "role": "not_suitable",
+     "explanation": "Promotion en boutique : Non adapté actuellement.",
+     "evidence_ids": [
+      "situation.objectives"
+     ]
+    },
+    {
+     "channel_id": "email",
+     "name": "E-mail",
+     "level": "Non adapté actuellement",
+     "role": "not_suitable",
+     "explanation": "E-mail : Non adapté actuellement.",
+     "evidence_ids": [
+      "situation.objectives"
+     ]
+    }
+   ],
+   "missing_information": [
+    {
+     "text": "Type d'activité non renseigné.",
+     "evidence_ids": [
+      "missing.business.business_type"
+     ]
+    },
+    {
+     "text": "Secteur non renseigné.",
+     "evidence_ids": [
+      "missing.business.sector"
+     ]
+    }
+   ],
+   "first_priority": "Commencez par la campagne Instagram du produit retenu.",
+   "review_conditions": [
+    {
+     "text": "Le stock déclaré du produit passe à 0.",
+     "evidence_ids": [
+      "review.stock_out"
+     ]
+    },
+    {
+     "text": "Fin de la campagne (jour 7).",
+     "evidence_ids": [
+      "review.end_of_week"
+     ]
+    },
+    {
+     "text": "Le stock, le prix ou les statistiques Instagram sont mis à jour.",
+     "evidence_ids": [
+      "review.catalogue_update"
+     ]
+    },
+    {
+     "text": "Les objectifs, leur importance, le magasin physique, la liste de contacts ou le temps disponible changent.",
+     "evidence_ids": [
+      "review.profile_update"
+     ]
+    },
+    {
+     "text": "Des ventes réelles de la boutique deviennent disponibles.",
+     "evidence_ids": [
+      "review.real_sales"
+     ]
+    }
+   ],
+   "notice": "Explications rédigées par une IA à partir des résultats calculés par ShopPilot ; les décisions (produit, canaux, indicateurs) viennent du moteur ShopPilot."
+  },
+  "issues": [],
+  "message": null,
+  "error_type": null,
+  "attempts": 1
+ },
+ "data": {
+  "simulated_demand": true,
+  "demand_source": "Simulation historique Olist (Brésil, 2018) : ce ne sont pas les ventes de la boutique.",
+  "actual_sales": "not_recorded",
+  "ignored_rows": []
+ },
+ "error": null
+}

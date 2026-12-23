@@ -1,0 +1,9 @@
+{
+  "status": "error",
+  "user": null,
+  "error": {
+    "code": "email_taken",
+    "message": "Un compte existe déjà avec cette adresse email.",
+    "field": "email"
+  }
+}

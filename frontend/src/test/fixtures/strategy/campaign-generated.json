@@ -1,0 +1,165 @@
+{
+ "status": "ok",
+ "report_id": "49143e0336bbb214193974014252793d3963d3a2984d9636226dde6794b64666",
+ "campaign": {
+  "campaign_version": "1.0",
+  "status": "generated",
+  "report_id": "49143e0336bbb214193974014252793d3963d3a2984d9636226dde6794b64666",
+  "language": "fr",
+  "generated_at": "2026-12-23T16:01:46.133580Z",
+  "product_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "product_name": "Sac rose",
+  "mode": "promotion",
+  "product_confidence": "high",
+  "objectives": [
+   {
+    "objective": "increase_sales",
+    "label": "Augmenter les ventes",
+    "share": 1.0
+   }
+  ],
+  "target_audience": null,
+  "channels_executed": [
+   {
+    "channel_id": "instagram",
+    "name": "Instagram",
+    "role": "executed"
+   }
+  ],
+  "channels_later": [
+   {
+    "channel_id": "whatsapp",
+    "name": "WhatsApp Business",
+    "role": "recommended_not_generated"
+   },
+   {
+    "channel_id": "tiktok",
+    "name": "TikTok",
+    "role": "recommended_not_generated"
+   },
+   {
+    "channel_id": "facebook",
+    "name": "Facebook",
+    "role": "recommended_not_generated"
+   }
+  ],
+  "product_strengths": [
+   "Point fort relatif : potentiel de demande (simulation Olist) de 100.0/100 parmi les produits comparés (simulation Olist)."
+  ],
+  "product_limitations": [
+   "Statistiques Instagram du produit non renseignées."
+  ],
+  "risks": [
+   "Stock déclaré inférieur à la projection simulée : risque de rupture pendant la campagne (projection issue de la simulation Olist).",
+   "L'objectif de ventes est évalué sur une simulation historique, sans ventes réelles de la boutique.",
+   "Clientèle visée non renseignée : aucun segment ne peut être priorisé."
+  ],
+  "concept": "Faire découvrir le sac à travers la façon de le porter.",
+  "key_message": "Un sac à porter au quotidien.",
+  "content_angle": "Montrer le sac porté, sans promesse sur ses caractéristiques.",
+  "content_ideas": [
+   "Filmer le sac porté à l'épaule sous plusieurs angles.",
+   "Publier une photo en gros plan du sac sur le fil.",
+   "Publier une Story avec un sondage sur le style préféré.",
+   "Répondre aux commentaires reçus sous le Reel.",
+   "Épingler le Reel en haut du profil.",
+   "Poser une question ouverte en légende d'une photo."
+  ],
+  "reel": {
+   "day": 1,
+   "concept": "Le sac porté à l'épaule, filmé sous plusieurs angles.",
+   "action": "Filmer le sac porté à l'épaule sous plusieurs angles.",
+   "caption": "Notre sac du jour, à porter à l'épaule.\n\nEnvie d’en savoir plus ? Envoyez-nous INFO en DM."
+  },
+  "story": {
+   "day": 3,
+   "concept": "Un sondage sur le style préféré des abonnées.",
+   "action": "Publier une Story avec un sondage sur le style préféré.",
+   "caption": "Quel style préférez-vous ?\n\nEnvie d’en savoir plus ? Envoyez-nous INFO en DM."
+  },
+  "call_to_action": "Envie d’en savoir plus ? Envoyez-nous INFO en DM.",
+  "schedule": [
+   {
+    "day": 1,
+    "format": "reel",
+    "action": "Filmer le sac porté à l'épaule sous plusieurs angles.",
+    "minutes": 60,
+    "cost_mad": 0
+   },
+   {
+    "day": 2,
+    "format": "autre",
+    "action": "Publier une photo en gros plan du sac sur le fil.",
+    "minutes": 30,
+    "cost_mad": 0
+   },
+   {
+    "day": 3,
+    "format": "story",
+    "action": "Publier une Story avec un sondage sur le style préféré.",
+    "minutes": 45,
+    "cost_mad": 0
+   },
+   {
+    "day": 4,
+    "format": "autre",
+    "action": "Répondre aux commentaires reçus sous le Reel.",
+    "minutes": 30,
+    "cost_mad": 0
+   },
+   {
+    "day": 5,
+    "format": "autre",
+    "action": "Épingler le Reel en haut du profil.",
+    "minutes": 15,
+    "cost_mad": 0
+   },
+   {
+    "day": 6,
+    "format": "autre",
+    "action": "Poser une question ouverte en légende d'une photo.",
+    "minutes": 30,
+    "cost_mad": 0
+   },
+   {
+    "day": 7,
+    "format": "autre",
+    "action": "Compter les comptes uniques ayant envoyé INFO.",
+    "minutes": 30,
+    "cost_mad": 0
+   }
+  ],
+  "total_minutes": 240,
+  "total_cost_mad": 0,
+  "measurement": [
+   {
+    "name": "Comptes uniques ayant envoyé INFO en message privé",
+    "how_to_measure": "Compter une seule fois chaque compte qui envoie INFO en DM pendant les 7 jours de la campagne.",
+    "baseline": "Aucun comptage précédent n'est enregistré dans ShopPilot : la première semaine sert de référence."
+   },
+   {
+    "name": "Unités vendues du produit pendant la campagne",
+    "how_to_measure": "Relever les ventes réelles du produit pendant la semaine de campagne.",
+    "baseline": "Les chiffres de la simulation Olist ne sont pas une référence pour la boutique ; aucune vente réelle n'est enregistrée."
+   }
+  ],
+  "review_conditions": [
+   "Le stock déclaré du produit passe à 0. → Suspendre la promotion de vente et ne suivre que les demandes existantes.",
+   "Fin de la campagne (jour 7). → Relever les KPI, les comparer à la référence et décider de la suite ; fixer un premier objectif seulement après une semaine mesurée.",
+   "Le stock, le prix ou les statistiques Instagram sont mis à jour. → Relancer l'analyse : le classement et le diagnostic peuvent changer.",
+   "Les objectifs, leur importance, le magasin physique, la liste de contacts ou le temps disponible changent. → Relancer l'analyse et la sélection des canaux.",
+   "Des ventes réelles de la boutique deviennent disponibles. → Les utiliser à la place de la simulation Olist pour évaluer la demande."
+  ],
+  "insights_used": false,
+  "validation": {
+   "valid": true,
+   "issues": []
+  },
+  "issues": [],
+  "message": null,
+  "error_type": null,
+  "attempts": 1
+ },
+ "insights": null,
+ "error": null
+}

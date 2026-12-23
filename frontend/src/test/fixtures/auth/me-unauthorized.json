@@ -1,0 +1,9 @@
+{
+  "status": "error",
+  "user": null,
+  "error": {
+    "code": "unauthorized",
+    "message": "Vous n'êtes pas connecté.",
+    "field": null
+  }
+}

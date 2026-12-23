@@ -4,9 +4,11 @@ Run (Windows, from the project folder, after installing requirements-api.txt):
     .\\.venv-fix\\Scripts\\python.exe -m uvicorn api.main:create_app --factory --host 127.0.0.1 --port 8000
 
 Routes: GET /health, POST /api/strategy/analyze, POST /api/strategy/campaign,
-GET|PUT /api/business/profile, GET /api/business/options|channels, GET|PUT /api/business/catalogue.
+GET|PUT /api/business/profile, GET /api/business/options|channels, GET|PUT /api/business/catalogue,
+POST /api/auth/register|login|logout, GET /api/auth/me.
 Interactive documentation: http://127.0.0.1:8000/docs
-No authentication is implemented: keep it on localhost until it is.
+With SHOPPILOT_AUTH=1 the business and strategy routes need a session (cookie from /api/auth)
+and each user works on their own database; otherwise one configured profile, without login.
 """
 
 from __future__ import annotations
@@ -18,6 +20,9 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
+from .dependencies import SESSION_COOKIE, NotAuthenticated
+from .routes.auth import UNAUTHORIZED, _clear_session
+from .routes.auth import router as auth_router
 from .routes.business import router as business_router
 from .routes.strategy import router as strategy_router
 from .settings import ROOT, Settings, settings_from_env
@@ -50,6 +55,14 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         return _error(422, "invalid_request", "Requête invalide : vérifiez les paramètres.",
                       ".".join(location) or None)
 
+    @app.exception_handler(NotAuthenticated)
+    async def not_authenticated(request: Request, error: NotAuthenticated):
+        response = _error(401, "unauthorized", UNAUTHORIZED)
+        response.headers["Cache-Control"] = "no-store"
+        if request.cookies.get(SESSION_COOKIE):
+            _clear_session(response, request)  # Expired or revoked: remove the stale cookie
+        return response
+
     @app.exception_handler(Exception)
     async def unexpected(request: Request, error: Exception):
         LOGGER.exception("Erreur inattendue de l'API")  # Details in the server log only
@@ -62,10 +75,11 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             "database": "available" if settings.db_path.exists() else "missing",
             "mode": "demo" if settings.demo else "main",
             "llm": "configured" if settings.llm_configured else "not_configured",
-            "authentication": "not_implemented",
+            "authentication": "enabled" if settings.auth_enabled else "disabled",
         }
 
     app.include_router(strategy_router)
     app.include_router(business_router)
+    app.include_router(auth_router)
     return app
 

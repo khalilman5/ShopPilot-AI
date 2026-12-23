@@ -1,0 +1,239 @@
+{
+ "status": "ok",
+ "channels": [
+  {
+   "channel_id": "instagram",
+   "name": "Instagram",
+   "level": "prioritaire",
+   "level_label": "Prioritaire",
+   "suitability_score": 90,
+   "data_coverage": 1.0,
+   "feasibility": "feasible",
+   "feasibility_detail": "Aucune condition particulière.",
+   "usage": "used",
+   "usage_label": "Déjà utilisé",
+   "reasons": [
+    "Soutien fort à l'objectif « Augmenter les ventes ».",
+    "Adapté au type d'activité « Boutique de mode ».",
+    "Temps disponible (120 min/semaine) suffisant pour un usage régulier (environ 120 min estimées)."
+   ],
+   "neutral_points": [
+    "Soutien partiel à l'objectif « Déstocker »."
+   ],
+   "limitations": [
+    "Demande des publications régulières pour rester visible."
+   ],
+   "missing_information": [],
+   "supported_objectives": [
+    "increase_sales",
+    "clear_stock"
+   ],
+   "resources": [
+    "Smartphone avec appareil photo",
+    "Compte professionnel Instagram"
+   ],
+   "weekly_minutes_estimate": [
+    60,
+    120
+   ],
+   "first_action": "Publier une Story présentant un produit disponible et inviter à écrire en message privé."
+  },
+  {
+   "channel_id": "whatsapp",
+   "name": "WhatsApp Business",
+   "level": "prioritaire",
+   "level_label": "Prioritaire",
+   "suitability_score": 88,
+   "data_coverage": 1.0,
+   "feasibility": "feasible",
+   "feasibility_detail": "Aucune condition particulière.",
+   "usage": "used",
+   "usage_label": "Déjà utilisé",
+   "reasons": [
+    "Soutien fort à l'objectif « Augmenter les ventes ».",
+    "Soutien fort à l'objectif « Déstocker ».",
+    "Temps disponible (120 min/semaine) suffisant pour un usage régulier (environ 60 min estimées)."
+   ],
+   "neutral_points": [
+    "Type d'activité « Boutique de mode » : neutre (aucune hypothèse)."
+   ],
+   "limitations": [
+    "Touche surtout des personnes qui connaissent déjà la boutique.",
+    "Les messages ne doivent être envoyés qu'aux clients qui l'ont accepté."
+   ],
+   "missing_information": [],
+   "supported_objectives": [
+    "increase_sales",
+    "clear_stock"
+   ],
+   "resources": [
+    "Application WhatsApp Business",
+    "Numéro de téléphone de la boutique"
+   ],
+   "weekly_minutes_estimate": [
+    30,
+    60
+   ],
+   "first_action": "Créer le catalogue WhatsApp Business avec les produits disponibles."
+  },
+  {
+   "channel_id": "in_store",
+   "name": "Promotion en boutique",
+   "level": "recommande",
+   "level_label": "Recommandé",
+   "suitability_score": 88,
+   "data_coverage": 1.0,
+   "feasibility": "feasible",
+   "feasibility_detail": "Magasin physique confirmé.",
+   "usage": "not_used",
+   "usage_label": "Pas encore utilisé",
+   "reasons": [
+    "Soutien fort à l'objectif « Augmenter les ventes ».",
+    "Soutien fort à l'objectif « Déstocker ».",
+    "Temps disponible (120 min/semaine) suffisant pour un usage régulier (environ 45 min estimées)."
+   ],
+   "neutral_points": [
+    "Type d'activité « Boutique de mode » : neutre (aucune hypothèse)."
+   ],
+   "limitations": [
+    "Non prioritaire pour l'instant : le temps disponible ne permet pas plus de 2 canal(aux) prioritaire(s).",
+    "Limité aux personnes qui viennent en magasin."
+   ],
+   "missing_information": [],
+   "supported_objectives": [
+    "increase_sales",
+    "clear_stock"
+   ],
+   "resources": [
+    "Magasin physique",
+    "Affiches ou étiquettes"
+   ],
+   "weekly_minutes_estimate": [
+    15,
+    45
+   ],
+   "first_action": "Placer un produit disponible en vitrine ou près de la caisse avec une étiquette claire."
+  },
+  {
+   "channel_id": "facebook",
+   "name": "Facebook",
+   "level": "recommande",
+   "level_label": "Recommandé",
+   "suitability_score": 63,
+   "data_coverage": 1.0,
+   "feasibility": "feasible",
+   "feasibility_detail": "Aucune condition particulière.",
+   "usage": "not_used",
+   "usage_label": "Pas encore utilisé",
+   "reasons": [
+    "Temps disponible (120 min/semaine) suffisant pour un usage régulier (environ 90 min estimées)."
+   ],
+   "neutral_points": [
+    "Soutien partiel à l'objectif « Augmenter les ventes ».",
+    "Soutien partiel à l'objectif « Déstocker ».",
+    "Type d'activité « Boutique de mode » : neutre (aucune hypothèse)."
+   ],
+   "limitations": [
+    "La portée gratuite d'une page peut être limitée."
+   ],
+   "missing_information": [],
+   "supported_objectives": [
+    "increase_sales",
+    "clear_stock"
+   ],
+   "resources": [
+    "Page Facebook de la boutique"
+   ],
+   "weekly_minutes_estimate": [
+    45,
+    90
+   ],
+   "first_action": "Publier sur la page de la boutique une annonce claire d'un produit disponible."
+  },
+  {
+   "channel_id": "tiktok",
+   "name": "TikTok",
+   "level": "recommande",
+   "level_label": "Recommandé",
+   "suitability_score": 53,
+   "data_coverage": 1.0,
+   "feasibility": "feasible",
+   "feasibility_detail": "Aucune condition particulière.",
+   "usage": "not_used",
+   "usage_label": "Pas encore utilisé",
+   "reasons": [
+    "Adapté au type d'activité « Boutique de mode »."
+   ],
+   "neutral_points": [
+    "Soutien partiel à l'objectif « Augmenter les ventes ».",
+    "Temps disponible suffisant pour un usage minimal (environ 90 min estimées), pas pour un usage régulier."
+   ],
+   "limitations": [
+    "Soutien faible à l'objectif « Déstocker ».",
+    "La production de vidéos demande du temps.",
+    "La visibilité d'une vidéo est difficile à prévoir."
+   ],
+   "missing_information": [],
+   "supported_objectives": [
+    "increase_sales"
+   ],
+   "resources": [
+    "Smartphone avec caméra",
+    "Compte TikTok",
+    "Montage vidéo simple"
+   ],
+   "weekly_minutes_estimate": [
+    90,
+    180
+   ],
+   "first_action": "Tourner une vidéo de 15 à 30 secondes montrant un produit en situation d'utilisation."
+  },
+  {
+   "channel_id": "email",
+   "name": "E-mail",
+   "level": "a_verifier",
+   "level_label": "À vérifier",
+   "suitability_score": 72,
+   "data_coverage": 1.0,
+   "feasibility": "to_verify",
+   "feasibility_detail": "Liste de contacts clients non renseignée : à vérifier avant de choisir ce canal.",
+   "usage": "not_used",
+   "usage_label": "Pas encore utilisé",
+   "reasons": [
+    "Soutien fort à l'objectif « Déstocker ».",
+    "Temps disponible (120 min/semaine) suffisant pour un usage régulier (environ 90 min estimées)."
+   ],
+   "neutral_points": [
+    "Soutien partiel à l'objectif « Augmenter les ventes ».",
+    "Type d'activité « Boutique de mode » : neutre (aucune hypothèse)."
+   ],
+   "limitations": [
+    "Ne touche que les clients déjà inscrits.",
+    "Nécessite le consentement des clients."
+   ],
+   "missing_information": [
+    "Liste de contacts clients non renseignée : à vérifier avant de choisir ce canal."
+   ],
+   "supported_objectives": [
+    "increase_sales",
+    "clear_stock"
+   ],
+   "resources": [
+    "Liste d'adresses e-mail de clients ayant accepté d'être contactés",
+    "Outil d'envoi d'e-mails"
+   ],
+   "weekly_minutes_estimate": [
+    45,
+    90
+   ],
+   "first_action": "Vérifier si vous disposez d'une liste de clients ayant accepté de recevoir vos e-mails, puis l'indiquer dans le profil."
+  }
+ ],
+ "priority_limit": 2,
+ "notes": [
+  "Le score indique l'adéquation du canal à votre profil. Ce n'est pas une probabilité de résultat.",
+  "Les niveaux de compatibilité et les temps estimés sont des hypothèses initiales de ShopPilot, pas des mesures de performance.",
+  "Seule l'utilisation gratuite (organique) des canaux est évaluée. Les options payantes seront étudiées avec la répartition du budget."
+ ],
+ "error": null
+}

@@ -34,8 +34,30 @@ ROOT = Path(__file__).resolve().parents[1]
 Simulation = Callable[[str], object]  # week -> predictions DataFrame (test_inference format)
 
 
+# The Olist CSV files read by olist_simulation/test_inference.py. They are not versioned
+# (.gitignore): a new clone must copy them into olist_simulation/original data/.
+OLIST_DATA_DIR = ROOT / "olist_simulation" / "original data"
+REQUIRED_OLIST_FILES = (
+    "olist_orders_dataset.csv",
+    "olist_order_items_dataset.csv",
+    "olist_products_dataset.csv",
+    "product_category_name_translation.csv",
+)
+
+
+def missing_olist_files(data_dir: Path = OLIST_DATA_DIR) -> tuple[str, ...]:
+    """Required Olist CSV files that are absent from data_dir (empty when all are present)."""
+    return tuple(name for name in REQUIRED_OLIST_FILES if not (Path(data_dir) / name).is_file())
+
+
 def olist_simulation(week: str):
     """The existing LightGBM projection on the Olist simulation (unchanged)."""
+    missing = missing_olist_files(OLIST_DATA_DIR)
+    if missing:
+        # Explicit cause in the server log (callers log it, the merchant gets a 503).
+        raise FileNotFoundError(
+            f"Données Olist manquantes dans {OLIST_DATA_DIR} : {', '.join(missing)}. "
+            "Copiez-y les fichiers CSV Olist (voir README).")
     model_dir = str(ROOT / "olist_simulation")
     if model_dir not in sys.path:
         sys.path.insert(0, model_dir)

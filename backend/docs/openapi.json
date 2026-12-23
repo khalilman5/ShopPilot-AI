@@ -151,6 +151,107 @@
     "title": "Audience",
     "type": "object"
    },
+   "AuthError": {
+    "additionalProperties": false,
+    "properties": {
+     "code": {
+      "enum": [
+       "invalid_request",
+       "invalid_input",
+       "email_taken",
+       "invalid_credentials",
+       "unauthorized",
+       "internal_error"
+      ],
+      "title": "Code",
+      "type": "string"
+     },
+     "field": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Field"
+     },
+     "message": {
+      "title": "Message",
+      "type": "string"
+     }
+    },
+    "required": [
+     "code",
+     "message"
+    ],
+    "title": "AuthError",
+    "type": "object"
+   },
+   "AuthResponse": {
+    "additionalProperties": false,
+    "properties": {
+     "error": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/AuthError"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "status": {
+      "enum": [
+       "ok",
+       "error"
+      ],
+      "title": "Status",
+      "type": "string"
+     },
+     "user": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/AuthUser"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "required": [
+     "status"
+    ],
+    "title": "AuthResponse",
+    "type": "object"
+   },
+   "AuthUser": {
+    "additionalProperties": false,
+    "description": "What the client may know about the account: never the password hash or the token.",
+    "properties": {
+     "email": {
+      "title": "Email",
+      "type": "string"
+     },
+     "id": {
+      "title": "Id",
+      "type": "string"
+     },
+     "name": {
+      "title": "Name",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "name",
+     "email"
+    ],
+    "title": "AuthUser",
+    "type": "object"
+   },
    "Baseline": {
     "additionalProperties": false,
     "properties": {
@@ -2225,6 +2326,27 @@
     "title": "KPI",
     "type": "object"
    },
+   "LoginInput": {
+    "additionalProperties": false,
+    "properties": {
+     "email": {
+      "maxLength": 320,
+      "title": "Email",
+      "type": "string"
+     },
+     "password": {
+      "maxLength": 1024,
+      "title": "Password",
+      "type": "string"
+     }
+    },
+    "required": [
+     "email",
+     "password"
+    ],
+    "title": "LoginInput",
+    "type": "object"
+   },
    "MeasureItem": {
     "additionalProperties": false,
     "properties": {
@@ -3435,6 +3557,33 @@
     "title": "Readiness",
     "type": "object"
    },
+   "RegisterInput": {
+    "additionalProperties": false,
+    "properties": {
+     "email": {
+      "maxLength": 320,
+      "title": "Email",
+      "type": "string"
+     },
+     "name": {
+      "maxLength": 200,
+      "title": "Name",
+      "type": "string"
+     },
+     "password": {
+      "maxLength": 1024,
+      "title": "Password",
+      "type": "string"
+     }
+    },
+    "required": [
+     "name",
+     "email",
+     "password"
+    ],
+    "title": "RegisterInput",
+    "type": "object"
+   },
    "ReviewCondition": {
     "additionalProperties": false,
     "properties": {
@@ -4386,6 +4535,50 @@
     "title": "TimeAllocation",
     "type": "object"
    },
+   "UnauthorizedError": {
+    "additionalProperties": false,
+    "properties": {
+     "code": {
+      "const": "unauthorized",
+      "title": "Code",
+      "type": "string"
+     },
+     "field": {
+      "title": "Field",
+      "type": "null"
+     },
+     "message": {
+      "title": "Message",
+      "type": "string"
+     }
+    },
+    "required": [
+     "code",
+     "message"
+    ],
+    "title": "UnauthorizedError",
+    "type": "object"
+   },
+   "UnauthorizedResponse": {
+    "additionalProperties": false,
+    "description": "Answer of a protected route without a valid session (authentication enabled).",
+    "properties": {
+     "error": {
+      "$ref": "#/components/schemas/UnauthorizedError"
+     },
+     "status": {
+      "const": "error",
+      "title": "Status",
+      "type": "string"
+     }
+    },
+    "required": [
+     "status",
+     "error"
+    ],
+    "title": "UnauthorizedResponse",
+    "type": "object"
+   },
    "Validation": {
     "additionalProperties": false,
     "properties": {
@@ -4509,6 +4702,164 @@
  },
  "openapi": "3.1.0",
  "paths": {
+  "/api/auth/login": {
+   "post": {
+    "description": "Check the email and password, purge expired sessions and open a new session.",
+    "operationId": "login_api_auth_login_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/LoginInput"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AuthResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AuthResponse"
+        }
+       }
+      },
+      "description": "invalid_credentials : message identique que l'email existe ou non."
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AuthResponse"
+        }
+       }
+      },
+      "description": "invalid_request : corps de requête invalide."
+     }
+    },
+    "summary": "Login",
+    "tags": [
+     "auth"
+    ]
+   }
+  },
+  "/api/auth/logout": {
+   "post": {
+    "description": "Revoke only this browser's session; the cookie is always cleared.",
+    "operationId": "logout_api_auth_logout_post",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AuthResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Logout",
+    "tags": [
+     "auth"
+    ]
+   }
+  },
+  "/api/auth/me": {
+   "get": {
+    "description": "The connected user (id, name, email).",
+    "operationId": "me_api_auth_me_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AuthResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AuthResponse"
+        }
+       }
+      },
+      "description": "unauthorized : aucune session valide (absente, expirée ou révoquée)."
+     }
+    },
+    "summary": "Me",
+    "tags": [
+     "auth"
+    ]
+   }
+  },
+  "/api/auth/register": {
+   "post": {
+    "description": "Create the account, then open a session (cookie shoppilot_session).",
+    "operationId": "register_api_auth_register_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/RegisterInput"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AuthResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AuthResponse"
+        }
+       }
+      },
+      "description": "email_taken : un compte existe déjà avec cet email."
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AuthResponse"
+        }
+       }
+      },
+      "description": "invalid_request ou invalid_input (nom, email ou mot de passe refusé ; champ dans error.field)."
+     }
+    },
+    "summary": "Register",
+    "tags": [
+     "auth"
+    ]
+   }
+  },
   "/api/business/catalogue": {
    "get": {
     "operationId": "read_catalogue_api_business_catalogue_get",
@@ -4538,6 +4889,16 @@
        }
       },
       "description": "Successful Response"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/UnauthorizedResponse"
+        }
+       }
+      },
+      "description": "unauthorized : aucune session valide (seulement quand l'authentification est activée)."
      },
      "422": {
       "content": {
@@ -4598,6 +4959,16 @@
       },
       "description": "Successful Response"
      },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/UnauthorizedResponse"
+        }
+       }
+      },
+      "description": "unauthorized : aucune session valide (seulement quand l'authentification est activée)."
+     },
      "422": {
       "content": {
        "application/json": {
@@ -4648,6 +5019,16 @@
        }
       },
       "description": "Successful Response"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/UnauthorizedResponse"
+        }
+       }
+      },
+      "description": "unauthorized : aucune session valide (seulement quand l'authentification est activée)."
      },
      "404": {
       "content": {
@@ -4710,6 +5091,16 @@
        }
       },
       "description": "Successful Response"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/UnauthorizedResponse"
+        }
+       }
+      },
+      "description": "unauthorized : aucune session valide (seulement quand l'authentification est activée)."
      },
      "500": {
       "content": {
@@ -4777,6 +5168,16 @@
       },
       "description": "Successful Response"
      },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/UnauthorizedResponse"
+        }
+       }
+      },
+      "description": "unauthorized : aucune session valide (seulement quand l'authentification est activée)."
+     },
      "422": {
       "content": {
        "application/json": {
@@ -4843,6 +5244,16 @@
        }
       },
       "description": "Successful Response"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/UnauthorizedResponse"
+        }
+       }
+      },
+      "description": "unauthorized : aucune session valide (seulement quand l'authentification est activée)."
      },
      "404": {
       "content": {
@@ -4935,6 +5346,16 @@
        }
       },
       "description": "Successful Response"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/UnauthorizedResponse"
+        }
+       }
+      },
+      "description": "unauthorized : aucune session valide (seulement quand l'authentification est activée)."
      },
      "404": {
       "content": {

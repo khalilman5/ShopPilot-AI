@@ -1,0 +1,9 @@
+{
+  "status": "error",
+  "user": null,
+  "error": {
+    "code": "invalid_credentials",
+    "message": "Email ou mot de passe incorrect.",
+    "field": null
+  }
+}

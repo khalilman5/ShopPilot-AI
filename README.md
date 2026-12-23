@@ -6,20 +6,34 @@ its own Python environment and its own documentation.
 
 | Part | Folder | Contribution | Status |
 | --- | --- | --- | --- |
-| 1 · Business Management (profile, catalogue, SQLite) | `backend/` | Our contribution | Implemented (Streamlit UI) |
+| 1 · Business Management (profile, catalogue, SQLite) | `backend/` | Our contribution | Implemented (Streamlit UI and React interface) |
 | 2 · LLM component | — | Future coordination | Contract only: `backend/docs/LLM_PROVIDER_CONTRACT.md` |
 | 3 · Strategy Lab / Strategy Agent (scoring, channels, plan, AI explanations, guided campaign, FastAPI) | `backend/` | Our contribution | Implemented |
 | 4 · Creative Studio | — | Future coordination | Contract only: `backend/docs/CAMPAIGN_BRIEF.md` (CampaignBrief v1.0) |
+| Frontend (React) · Landing Page, accounts, Ma boutique, Strategy Lab | `frontend/` | Our contribution | Implemented (other modules shown as "À venir") |
 | 5 · ML / XAI / Inventory Intelligence (M5 forecast, SHAP, replenishment, Qwen advisor, Flask dashboard) | `predection model/m5/` | Khalil | Implemented |
 
 The two backends are independent. The Strategy Agent (`backend/`) uses its own Olist
 simulation (`backend/olist_simulation/`) and does not call the M5 model of Part 5.
+
+## What works today (React frontend + FastAPI backend)
+
+- **Accounts**: registration, login, logout and a session kept across page reloads
+  (HttpOnly cookie). Each account has its own shop when authentication is enabled (see below).
+- **Ma boutique**: the shop profile and the product catalogue.
+- **Strategy Lab** (Strategy Agent): diagnosis, product ranking, channels, recommendations,
+  optional AI explanations and a 7-day Instagram campaign (Gemini, needs `GEMINI_API_KEY`).
+- Not integrated in the React interface: the Marketing Copilot (branch `feature/chatbot`),
+  Creative Studio, ML + XAI (Part 5 runs on its own, see below) and Learning Loop. The interface
+  shows them as "À venir", without any interaction.
+- Sales figures come from a simulation built on public Olist data, never from a real shop.
 
 ## Repository layout
 
 ```text
 README.md                 this file
 backend/                  Parts 1 and 3 (Python 3.12): see backend/README.md
+frontend/                 React interface (Node.js): see frontend/README.md
 predection model/m5/      Part 5 (Python 3.11): see predection model/m5/README.md
 ShopPilot-Demo.zip        Part 5 archives (trained model and examples)
 ShopPilot-Full.zip
@@ -44,10 +58,51 @@ copy .env.example .env    # then put your own GEMINI_API_KEY in .env (never comm
 .\.venv-fix\Scripts\python.exe scripts\smoke_gemini.py                                  # real Gemini check
 ```
 
-Local data is not versioned: the SQLite database goes in `backend/data/`, and the Olist
+### Authentication (`SHOPPILOT_AUTH`)
+
+Authentication is **disabled by default**, to keep the historical behaviour of the API (one
+configured shop profile in `data/shoppilot.db`, no login), which the existing tests rely on.
+The Streamlit UI (`app.py`) does not use accounts and keeps using `data/shoppilot.db` (or the demo database).
+
+To enable it, set `SHOPPILOT_AUTH=1` for the API, either in `backend/.env` (read at start-up)
+or in the terminal before starting it (`$env:SHOPPILOT_AUTH = "1"` in PowerShell). Only `0`,
+`1` or empty are accepted: any other value stops the API at start-up. When enabled:
+
+- the `/api/business/*` routes (except `GET /api/business/options`) and `/api/strategy/*`
+  answer `401` without a valid session;
+- accounts are stored in `backend/data/auth.db` (passwords hashed with scrypt; only a hash of
+  each session token is stored);
+- each user's shop data lives in its own database, `backend/data/users/<user id>.db`, created
+  on first use;
+- with `SHOPPILOT_DEMO=1`, these become `data/auth_demo.db` and `data/users_demo/`.
+
+Keep `SHOPPILOT_COOKIE_SECURE` unset (or `0`) on `http://localhost`; set it to `1` only behind
+HTTPS. The React interface always asks for an account: run the API with `SHOPPILOT_AUTH=1`
+when you use it, so that accounts do not share the same shop.
+
+Local data is not versioned: the SQLite databases go in `backend/data/`, and the Olist
 CSV files used by the simulation go in `backend/olist_simulation/original data/`
 (`olist_orders_dataset.csv`, `olist_order_items_dataset.csv`, `olist_products_dataset.csv`,
 `product_category_name_translation.csv`). The automated tests need neither.
+
+## Frontend (`frontend/`)
+
+Node.js `^22.12.0` or `>=24`. Start the backend API first, then the interface, in two terminals.
+Before terminal 1, activate the Python virtual environment where you installed the backend
+dependencies (see the section above):
+
+```powershell
+# terminal 1, from backend/, with your backend virtual environment activated
+$env:SHOPPILOT_AUTH = "1"
+python -m uvicorn api.main:create_app --factory --host 127.0.0.1 --port 8000
+
+# terminal 2, from frontend/
+npm ci          # first time only
+npm run dev     # http://127.0.0.1:5173 (proxies /api and /health to 127.0.0.1:8000)
+```
+
+Open http://127.0.0.1:5173, then "Commencer gratuitement" to create an account.
+See `frontend/README.md` for the frontend tests and build.
 
 ## Part 5 (`predection model/m5/`)
 

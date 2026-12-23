@@ -67,7 +67,7 @@ class ApiTests(unittest.TestCase):
         self.assertEqual(body["status"], "ok")
         self.assertEqual(body["database"], "available")
         self.assertEqual(body["llm"], "not_configured")
-        self.assertEqual(body["authentication"], "not_implemented")
+        self.assertEqual(body["authentication"], "disabled")  # Historical mode (SHOPPILOT_AUTH unset)
         self.assertNotIn(str(db), json.dumps(body))
 
     # ---------- analyze ----------
@@ -305,7 +305,8 @@ class ApiTests(unittest.TestCase):
         self.assertEqual(published, json.loads(json.dumps(spec)),
                          "regenerate docs/openapi.json (see docs/STRATEGY_API.md)")
         self.assertEqual(sorted(spec["paths"]),
-                         ["/api/business/catalogue", "/api/business/channels",
+                         ["/api/auth/login", "/api/auth/logout", "/api/auth/me", "/api/auth/register",
+                          "/api/business/catalogue", "/api/business/channels",
                           "/api/business/options", "/api/business/profile",
                           "/api/strategy/analyze", "/api/strategy/campaign", "/health"])
         week = spec["components"]["schemas"]["AnalyzeOptions"]["properties"]["simulation_week"]

@@ -1,0 +1,11 @@
+{
+ "status": "error",
+ "report_id": "49143e0336bbb214193974014252793d3963d3a2984d9636226dde6794b64666",
+ "campaign": null,
+ "insights": null,
+ "error": {
+  "code": "report_outdated",
+  "message": "Le report_id fourni ne correspond pas à l'analyse actuelle : les données ont changé, ou la semaine ou la langue diffèrent de celles de l'analyse. Relancez l'analyse avec les mêmes paramètres et utilisez son report.report_id (le report_id actuel est renvoyé dans cette réponse).",
+  "field": "expected_report_id"
+ }
+}

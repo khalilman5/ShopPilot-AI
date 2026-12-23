@@ -1,0 +1,43 @@
+{
+ "status": "ok",
+ "simulation_week": "2018-06-16",
+ "products": [
+  {
+   "product_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "name": "Sac rose",
+   "name_is_default": false,
+   "category": "fashion_bags_accessories",
+   "stock_quantity": 6,
+   "price": 180.0,
+   "instagram_views": 200,
+   "instagram_likes": 10,
+   "instagram_comments": 4,
+   "instagram_shares": 6,
+   "engagement_rate": 10.0,
+   "saved": true,
+   "issue": null
+  },
+  {
+   "product_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+   "name": "Sac noir",
+   "name_is_default": false,
+   "category": "fashion_bags_accessories",
+   "stock_quantity": 0,
+   "price": null,
+   "instagram_views": null,
+   "instagram_likes": null,
+   "instagram_comments": null,
+   "instagram_shares": null,
+   "engagement_rate": null,
+   "saved": true,
+   "issue": null
+  }
+ ],
+ "excluded": [],
+ "notice": {
+  "simulated_demand": true,
+  "demand_source": "Simulation historique Olist (Brésil, 2018) : les produits de la semaine viennent de cette simulation, pas des ventes de la boutique.",
+  "currency": "MAD"
+ },
+ "error": null
+}

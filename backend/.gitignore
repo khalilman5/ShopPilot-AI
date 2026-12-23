@@ -11,6 +11,8 @@ __pycache__/
 # Local merchant data and backups
 data/*.db
 data/*.db-*
+data/users/
+data/users_demo/
 backups/
 
 # Large Olist datasets and generated files (kept on disk, not versioned)

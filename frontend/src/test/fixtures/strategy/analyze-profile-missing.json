@@ -1,0 +1,11 @@
+{
+ "status": "error",
+ "report": null,
+ "insights": null,
+ "data": null,
+ "error": {
+  "code": "profile_missing",
+  "message": "Enregistrez le profil de la boutique.",
+  "field": null
+ }
+}

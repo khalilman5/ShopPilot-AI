@@ -1,0 +1,403 @@
+{
+ "status": "ok",
+ "report": {
+  "report_version": "1.0",
+  "report_id": "d9443ec7cf44df0c19744723f09f208fe445a9e5e79659489b1c4795041b4914",
+  "generated_at": "2026-12-23T16:01:46.357121+00:00",
+  "simulation_week": "2018-06-16",
+  "language": "fr",
+  "selected_product_id": null,
+  "presented_product_id": null,
+  "promotion_status": "no_products",
+  "context": {
+   "simulation_week": "2018-06-16",
+   "product_ids": [],
+   "evidence": [
+    {
+     "id": "business.name",
+     "subject": "business",
+     "field": "name",
+     "statement": "Nom de la boutique : Boutique Test.",
+     "value": "Boutique Test",
+     "source": "business_profile.business_name",
+     "kind": "declared",
+     "reliability": "Déclaré par le commerçant, non vérifié par ShopPilot.",
+     "content_use": "allowed",
+     "caveat": null
+    },
+    {
+     "id": "business.city",
+     "subject": "business",
+     "field": "city",
+     "statement": "Ville : Rabat.",
+     "value": "Rabat",
+     "source": "business_profile.city",
+     "kind": "declared",
+     "reliability": "Déclaré par le commerçant, non vérifié par ShopPilot.",
+     "content_use": "allowed",
+     "caveat": null
+    },
+    {
+     "id": "business.objective.increase_sales",
+     "subject": "business",
+     "field": "objective.increase_sales",
+     "statement": "Objectif : Augmenter les ventes (importance 100%).",
+     "value": 1.0,
+     "source": "business_profile.objectives",
+     "kind": "declared",
+     "reliability": "Déclaré par le commerçant, non vérifié par ShopPilot.",
+     "content_use": "context_only",
+     "caveat": null
+    },
+    {
+     "id": "business.budget_mad",
+     "subject": "business",
+     "field": "budget_mad",
+     "statement": "Budget marketing déclaré : 2750 MAD (non réparti par ShopPilot).",
+     "value": 2750.0,
+     "source": "business_profile.budget_mad",
+     "kind": "declared",
+     "reliability": "Déclaré par le commerçant, non vérifié par ShopPilot.",
+     "content_use": "not_allowed",
+     "caveat": "Les campagnes actuelles restent organiques (0 MAD)."
+    },
+    {
+     "id": "business.weekly_minutes",
+     "subject": "business",
+     "field": "weekly_minutes",
+     "statement": "Temps disponible : 300 minutes par semaine.",
+     "value": 300,
+     "source": "business_profile.available_minutes",
+     "kind": "declared",
+     "reliability": "Déclaré par le commerçant, non vérifié par ShopPilot.",
+     "content_use": "context_only",
+     "caveat": null
+    },
+    {
+     "id": "business.has_physical_store",
+     "subject": "business",
+     "field": "has_physical_store",
+     "statement": "Magasin physique : Non.",
+     "value": false,
+     "source": "business_profile.has_physical_store",
+     "kind": "declared",
+     "reliability": "Déclaré par le commerçant, non vérifié par ShopPilot.",
+     "content_use": "context_only",
+     "caveat": null
+    },
+    {
+     "id": "business.has_customer_contacts",
+     "subject": "business",
+     "field": "has_customer_contacts",
+     "statement": "Liste de contacts clients : Non.",
+     "value": false,
+     "source": "business_profile.has_customer_contacts",
+     "kind": "declared",
+     "reliability": "Déclaré par le commerçant, non vérifié par ShopPilot.",
+     "content_use": "context_only",
+     "caveat": null
+    }
+   ],
+   "missing": [
+    {
+     "id": "missing.business.business_type",
+     "subject": "business",
+     "field": "business_type",
+     "statement": "Type d'activité non renseigné.",
+     "impact": "L'adéquation des canaux au type d'activité est neutre.",
+     "reason": "not_provided"
+    },
+    {
+     "id": "missing.business.sector",
+     "subject": "business",
+     "field": "sector",
+     "statement": "Secteur non renseigné.",
+     "impact": "Contexte d'activité réduit.",
+     "reason": "not_provided"
+    },
+    {
+     "id": "missing.business.description",
+     "subject": "business",
+     "field": "description",
+     "statement": "Description de la boutique non renseignée.",
+     "impact": "Contexte d'activité réduit.",
+     "reason": "not_provided"
+    },
+    {
+     "id": "missing.business.target_customers",
+     "subject": "business",
+     "field": "target_customers",
+     "statement": "Clientèle visée non renseignée.",
+     "impact": "Aucun segment de clientèle ne peut être priorisé.",
+     "reason": "not_provided"
+    },
+    {
+     "id": "missing.business.channels_used",
+     "subject": "business",
+     "field": "channels_used",
+     "statement": "Canaux déjà utilisés non renseignés.",
+     "impact": "L'usage actuel des canaux est inconnu.",
+     "reason": "not_provided"
+    }
+   ]
+  },
+  "diagnosis": {
+   "selected_product_id": null,
+   "situation": [
+    {
+     "id": "situation.objectives",
+     "category": "situation",
+     "subject": "business",
+     "statement": "Objectifs déclarés, par importance : Augmenter les ventes (100%).",
+     "basis": "fact",
+     "evidence_ids": [
+      "business.objective.increase_sales"
+     ],
+     "missing_ids": []
+    },
+    {
+     "id": "situation.products",
+     "category": "situation",
+     "subject": "business",
+     "statement": "0 produit(s) analysé(s), dont 0 éligible(s) à une promotion.",
+     "basis": "calculated",
+     "evidence_ids": [],
+     "missing_ids": []
+    },
+    {
+     "id": "situation.resources",
+     "category": "situation",
+     "subject": "business",
+     "statement": "Ressources déclarées : 300 minutes par semaine et 2750 MAD de budget, non réparti par ShopPilot ; la campagne actuelle reste organique (0 MAD).",
+     "basis": "fact",
+     "evidence_ids": [
+      "business.weekly_minutes",
+      "business.budget_mad"
+     ],
+     "missing_ids": []
+    },
+    {
+     "id": "situation.has_physical_store",
+     "category": "situation",
+     "subject": "business",
+     "statement": "Magasin physique : Non.",
+     "basis": "fact",
+     "evidence_ids": [
+      "business.has_physical_store"
+     ],
+     "missing_ids": []
+    },
+    {
+     "id": "situation.has_customer_contacts",
+     "category": "situation",
+     "subject": "business",
+     "statement": "Liste de contacts clients : Non.",
+     "basis": "fact",
+     "evidence_ids": [
+      "business.has_customer_contacts"
+     ],
+     "missing_ids": []
+    }
+   ],
+   "products": [],
+   "opportunities": [],
+   "risks": [
+    {
+     "id": "risk.no_product",
+     "category": "risk",
+     "subject": "business",
+     "statement": "Aucun produit à analyser.",
+     "basis": "calculated",
+     "evidence_ids": [],
+     "missing_ids": []
+    },
+    {
+     "id": "risk.audience_missing",
+     "category": "risk",
+     "subject": "business",
+     "statement": "Clientèle visée non renseignée : aucun segment ne peut être priorisé.",
+     "basis": "missing",
+     "evidence_ids": [],
+     "missing_ids": [
+      "missing.business.target_customers"
+     ]
+    }
+   ],
+   "data_quality": {
+    "products_analysed": 0,
+    "eligible_products": 0,
+    "stock_known": 0,
+    "price_confirmed": 0,
+    "engagement_known": 0,
+    "commercial_name_known": 0,
+    "selected_data_coverage": null,
+    "evidence_by_kind": {
+     "declared": 7
+    },
+    "missing_items": 5,
+    "demand_source": "olist_simulation",
+    "notes": [
+     {
+      "id": "data_quality.gap.1",
+      "category": "data_quality",
+      "subject": "business",
+      "statement": "Aucun produit candidat n'a été fourni.",
+      "basis": "calculated",
+      "evidence_ids": [],
+      "missing_ids": []
+     }
+    ]
+   },
+   "readiness": {
+    "level": "insufficient",
+    "blocking": [
+     "Aucun produit à analyser."
+    ],
+    "limiting": [
+     "clientèle visée non renseignée"
+    ]
+   }
+  },
+  "plan": {
+   "product_id": null,
+   "kpis": [],
+   "review_conditions": [
+    {
+     "id": "review.end_of_week",
+     "trigger": "Fin de la campagne (jour 7).",
+     "action": "Relever les KPI, les comparer à la référence et décider de la suite ; fixer un premier objectif seulement après une semaine mesurée.",
+     "evidence_ids": [],
+     "missing_ids": []
+    },
+    {
+     "id": "review.catalogue_update",
+     "trigger": "Le stock, le prix ou les statistiques Instagram sont mis à jour.",
+     "action": "Relancer l'analyse : le classement et le diagnostic peuvent changer.",
+     "evidence_ids": [],
+     "missing_ids": []
+    },
+    {
+     "id": "review.profile_update",
+     "trigger": "Les objectifs, leur importance, le magasin physique, la liste de contacts ou le temps disponible changent.",
+     "action": "Relancer l'analyse et la sélection des canaux.",
+     "evidence_ids": [
+      "business.weekly_minutes"
+     ],
+     "missing_ids": []
+    },
+    {
+     "id": "review.real_sales",
+     "trigger": "Des ventes réelles de la boutique deviennent disponibles.",
+     "action": "Les utiliser à la place de la simulation Olist pour évaluer la demande.",
+     "evidence_ids": [],
+     "missing_ids": []
+    }
+   ],
+   "channel_roles": [
+    {
+     "channel_id": "instagram",
+     "name": "Instagram",
+     "level": "prioritaire",
+     "role": "executed",
+     "weekly_minutes_estimate": [
+      60,
+      120
+     ],
+     "note": "Canal de la campagne générée (contenus Instagram uniquement)."
+    },
+    {
+     "channel_id": "whatsapp",
+     "name": "WhatsApp Business",
+     "level": "prioritaire",
+     "role": "recommended_not_generated",
+     "weekly_minutes_estimate": [
+      30,
+      60
+     ],
+     "note": "Recommandation pour plus tard : aucun contenu n'est généré."
+    },
+    {
+     "channel_id": "tiktok",
+     "name": "TikTok",
+     "level": "recommande",
+     "role": "recommended_not_generated",
+     "weekly_minutes_estimate": [
+      90,
+      180
+     ],
+     "note": "Recommandation pour plus tard : aucun contenu n'est généré."
+    },
+    {
+     "channel_id": "facebook",
+     "name": "Facebook",
+     "level": "recommande",
+     "role": "recommended_not_generated",
+     "weekly_minutes_estimate": [
+      45,
+      90
+     ],
+     "note": "Recommandation pour plus tard : aucun contenu n'est généré."
+    },
+    {
+     "channel_id": "in_store",
+     "name": "Promotion en boutique",
+     "level": "non_adapte",
+     "role": "not_suitable",
+     "weekly_minutes_estimate": [
+      15,
+      45
+     ],
+     "note": "Non adapté actuellement au profil déclaré."
+    },
+    {
+     "channel_id": "email",
+     "name": "E-mail",
+     "level": "non_adapte",
+     "role": "not_suitable",
+     "weekly_minutes_estimate": [
+      45,
+      90
+     ],
+     "note": "Non adapté actuellement au profil déclaré."
+    }
+   ],
+   "time_allocation": {
+    "weekly_minutes_available": 300,
+    "executed_channel": "instagram",
+    "executed_channel_estimate": [
+     60,
+     120
+    ],
+    "executed_channel_fits": true,
+    "other_priority_channels": [
+     "whatsapp"
+    ],
+    "priority_channels_minimum_total": 90,
+    "priority_channels_fit": true,
+    "evidence_ids": [
+     "business.weekly_minutes"
+    ],
+    "note": "Les temps par canal sont des hypothèses initiales de ShopPilot. La campagne Instagram respecte le temps total déclaré ; ShopPilot ne répartit pas encore le temps entre plusieurs canaux."
+   },
+   "budget": {
+    "declared_mad": 2750.0,
+    "campaign_mad": 0.0,
+    "allocation_status": "not_available",
+    "evidence_ids": [
+     "business.budget_mad"
+    ],
+    "note": "Budget déclaré enregistré mais non réparti : la répartition du budget n'est pas encore disponible et la campagne reste organique."
+   },
+   "data_to_collect": []
+  },
+  "brief": null
+ },
+ "insights": null,
+ "data": {
+  "simulated_demand": true,
+  "demand_source": "Simulation historique Olist (Brésil, 2018) : ce ne sont pas les ventes de la boutique.",
+  "actual_sales": "not_recorded",
+  "ignored_rows": []
+ },
+ "error": null
+}

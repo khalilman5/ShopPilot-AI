@@ -1,0 +1,110 @@
+{
+ "status": "ok",
+ "business_types": [
+  {
+   "value": "fashion",
+   "label": "Boutique de mode"
+  },
+  {
+   "value": "beauty",
+   "label": "Beauté et cosmétiques"
+  },
+  {
+   "value": "electronics",
+   "label": "Électronique"
+  },
+  {
+   "value": "food",
+   "label": "Alimentation et épicerie"
+  },
+  {
+   "value": "home_decor",
+   "label": "Décoration de la maison"
+  },
+  {
+   "value": "general_retail",
+   "label": "Commerce général"
+  },
+  {
+   "value": "other",
+   "label": "Autre"
+  }
+ ],
+ "objectives": [
+  {
+   "value": "increase_sales",
+   "label": "Augmenter les ventes"
+  },
+  {
+   "value": "clear_stock",
+   "label": "Déstocker"
+  },
+  {
+   "value": "increase_engagement",
+   "label": "Améliorer l'engagement Instagram"
+  }
+ ],
+ "channels": [
+  {
+   "value": "instagram",
+   "label": "Instagram"
+  },
+  {
+   "value": "tiktok",
+   "label": "TikTok"
+  },
+  {
+   "value": "facebook",
+   "label": "Facebook"
+  },
+  {
+   "value": "whatsapp",
+   "label": "WhatsApp Business"
+  },
+  {
+   "value": "email",
+   "label": "E-mail"
+  },
+  {
+   "value": "in_store",
+   "label": "Promotion en boutique"
+  }
+ ],
+ "languages": [
+  {
+   "value": "fr",
+   "label": "Français"
+  },
+  {
+   "value": "ary",
+   "label": "الدارجة المغربية"
+  }
+ ],
+ "text_limits": {
+  "business_name": 120,
+  "city": 80,
+  "sector": 80,
+  "description": 500,
+  "target_customers": 300
+ },
+ "simulation_weeks": [
+  "2018-06-16",
+  "2018-06-23"
+ ],
+ "profile_defaults": {
+  "objectives": [
+   "increase_sales",
+   "clear_stock",
+   "increase_engagement"
+  ],
+  "objective_weights": {
+   "increase_sales": 1.0,
+   "clear_stock": 1.0,
+   "increase_engagement": 1.0
+  },
+  "budget_mad": 0.0,
+  "available_minutes": 120,
+  "preferred_language": "fr",
+  "target_customers_basis": "assumption"
+ }
+}
