@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 204" fill="none">
+  <defs>
+    <linearGradient id="wall" x2="0" y2="1">
+      <stop stop-color="#b49cf7"/><stop offset=".35" stop-color="#e5dcff"/><stop offset="1" stop-color="#cdb9fc"/>
+    </linearGradient>
+    <linearGradient id="roof" x2=".3" y2="1">
+      <stop stop-color="#ac8cfe"/><stop offset=".45" stop-color="#8857fa"/><stop offset="1" stop-color="#6b37db"/>
+    </linearGradient>
+    <linearGradient id="cream" x2=".2" y2="1">
+      <stop stop-color="#ebe5ff"/><stop offset=".25" stop-color="#fff"/><stop offset="1" stop-color="#fbf9ff"/>
+    </linearGradient>
+    <linearGradient id="glass" x2=".4" y2="1">
+      <stop stop-color="#5543af"/><stop offset=".55" stop-color="#897de9"/><stop offset="1" stop-color="#aea8ff"/>
+    </linearGradient>
+    <linearGradient id="tree" x2=".85" y2=".7">
+      <stop stop-color="#92d5c4"/><stop offset="1" stop-color="#47ac9f"/>
+    </linearGradient>
+    <linearGradient id="pot" x2="1" y2="0">
+      <stop stop-color="#ffcfb3"/><stop offset="1" stop-color="#f39888"/>
+    </linearGradient>
+    <linearGradient id="city" x2="0" y2="1">
+      <stop stop-color="#e1d9ff"/><stop offset="1" stop-color="#f6f2ff"/>
+    </linearGradient>
+    <path id="star" d="M0-7Q.6-.7 6 0 1 .5 0 7-.5 1-6 0-.5-.7 0-7"/>
+    <path id="cloud" d="M0 0a9 8 0 0 1 11-8 14 14 0 0 1 27 2 8 7 0 0 1 11 6Z"/>
+    <g id="building">
+      <rect width="30" height="76" rx="3" fill="url(#city)"/>
+      <path d="M7 10h4m7 0h4M7 21h4m7 0h4M7 32h4m7 0h4M7 43h4m7 0h4" stroke="#fff" stroke-opacity=".65" stroke-width="5"/>
+    </g>
+    <g id="awning">
+      <path d="M0 0h20v5a10 10 0 0 1-20 0Z" fill="#5e2bcd"/>
+      <path d="M20 0h20v5a10 10 0 0 1-20 0Z" fill="#e9dfff"/>
+    </g>
+  </defs>
+  <!-- Skyline and paper plane -->
+  <circle cx="178" cy="128" r="99" fill="#eae4ff"/>
+  <g fill="#fff" opacity=".95">
+    <use href="#cloud" transform="translate(24 77) scale(1.12)"/>
+    <use href="#cloud" transform="translate(265 99) scale(1.22)"/>
+    <use href="#cloud" transform="translate(114 44) scale(.62)"/>
+  </g>
+  <g fill="#aa86ff">
+    <use href="#star" x="81" y="44"/>
+    <use href="#star" x="51" y="101"/>
+    <use href="#star" x="229" y="30"/>
+    <use href="#star" x="320" y="71"/>
+    <circle cx="61" cy="31" r="2"/><circle cx="306" cy="110" r="2.4"/>
+    <circle cx="165" cy="25" r="1.6"/><circle cx="100" cy="67" r="1.7"/>
+  </g>
+  <path d="M253 95c-3-19 43-27 25-35-10-4-25 23 5 9 7-3 12-12 13-18" stroke="#a885ff" stroke-width="1.8" stroke-dasharray="3 5" stroke-linecap="round"/>
+  <path d="m267 40 46-16-17 38-10-14Z" fill="#8861f9"/>
+  <path d="m283 47 30-23-24 27-5 7Z" fill="#c4acff"/>
+  <path d="m284 58 5-7 3 4Z" fill="#592bc1"/>
+  <path d="m313 24-17 38-7-11Z" fill="#7142e3"/>
+  <use href="#building" x="16" y="125"/>
+  <use href="#building" x="61" y="104"/>
+  <use href="#building" x="276" y="119"/>
+  <use href="#building" x="315" y="100"/>
+  <path d="M0 181v-35h23v15q23-11 32-1 9-15 29-3h187q17-15 34-4 15-16 32-2l7-17h16v47Z" fill="#e8e0ff"/>
+  <path d="M0 182q23-28 39-8 9-22 42-5l202-3q17-14 29-4 24-13 48 20" fill="#d8cafb"/>
+  <path d="M0 182h360v22H0Z" fill="#fff"/>
+  <ellipse cx="180" cy="183" rx="139" ry="6" fill="#ebe5ff"/>
+  <ellipse cx="175" cy="182" rx="106" ry="3.5" fill="#d3c2ff"/>
+  <!-- Boutique -->
+  <rect x="101" y="67" width="154" height="111" rx="3" fill="url(#wall)"/>
+  <path d="M104 107v68m148-66v65" stroke="#f7f3ff" stroke-width="4"/>
+  <rect x="99" y="62" width="158" height="15" rx="4" fill="#5c29bb"/>
+  <rect x="98" y="58" width="160" height="10" rx="4" fill="url(#roof)"/>
+  <path d="M103 60h150" stroke="#c1a3ff" stroke-width="2" stroke-linecap="round"/>
+  <rect x="97" y="174" width="162" height="7" rx="2" fill="#9b71f1"/>
+  <rect x="94" y="178" width="168" height="5" rx="2.5" fill="#7455c6"/>
+  <rect x="113" y="109" width="74" height="54" rx="2" fill="url(#glass)" stroke="#faf9ff" stroke-width="5"/>
+  <path d="m115 137 25-26h8l-33 35Zm0 14 39-40h3l-42 44Zm26 9 43-43v13l-30 30Z" fill="#fff" opacity=".2"/>
+  <path d="M150 110v50" stroke="#ece9ff" stroke-width="3"/>
+  <rect x="107" y="161" width="84" height="6" rx="3" fill="#9c83e7"/>
+  <rect x="107" y="159" width="84" height="5" rx="2" fill="white"/>
+  <path d="M198 176v-65q0-4 4-4h37q4 0 4 4v65Z" fill="#7350cc" stroke="#fff" stroke-width="4"/>
+  <rect x="204" y="114" width="33" height="44" rx="2" fill="url(#glass)"/>
+  <path d="m204 141 26-27h7l-33 34Zm6 17 27-27v3l-24 24Z" fill="#fff" opacity=".24"/>
+  <rect x="204" y="162" width="33" height="9" rx="1" fill="#977ae8"/>
+  <rect x="202" y="139" width="4" height="13" rx="2" fill="#ffcf93"/>
+  <rect x="193" y="175" width="55" height="5" rx="2" fill="white"/>
+  <rect x="189" y="179" width="62" height="4" rx="2" fill="#d6c8ff"/>
+  <g transform="rotate(-8 150 139)">
+    <path d="m138 133 12-11 12 11" stroke="white" stroke-width="1.2"/>
+    <rect x="133" y="132" width="34" height="15" rx="3" fill="#fff"/>
+    <path d="M139 137q-2 0-2 2.5t2 2.5 2-2.5-2-2.5Zm5 5v-5h2a1.5 1.5 0 0 1 0 3h-2m10-3h-3v5h3m-3-2.5h2.5m4 2.5v-5l4 5v-5" stroke="#7151cb" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- Scalloped awning -->
+  <path d="M101 69h154l13 24v5H88v-5Z" fill="url(#roof)"/>
+  <path d="m118 69-10 24v5h20v-5l7-24Zm34 0-4 24v5h20v-5l1-24Zm35 0 1 24v5h20v-5l-4-24Zm34 0 7 24v5h20v-5l-10-24Z" fill="url(#cream)"/>
+  <use href="#awning" x="88" y="93"/><use href="#awning" x="128" y="93"/>
+  <use href="#awning" x="168" y="93"/><use href="#awning" x="208" y="93"/>
+  <path d="M248 93h20v5a10 10 0 0 1-20 0Z" fill="#5e2bcd"/>
+  <path d="M89 92h178" stroke="#fff" stroke-opacity=".3" stroke-width="2"/>
+  <!-- Topiary and sidewalk sign -->
+  <path d="M81 111c-12 0-20 33-14 41 6 10 26 9 29-3 3-10-4-38-15-38Z" fill="url(#tree)"/>
+  <path d="M82 163v-37m0 15-7-7m7 17 9-10" stroke="#378781" stroke-linecap="round" stroke-width="2.5"/>
+  <path d="m70 162 3 18q.4 3 3 3h12q3 0 3-3l3-18Z" fill="url(#pot)"/>
+  <rect x="68" y="159" width="28" height="6" rx="2" fill="#ffb493"/>
+  <path d="M294 177q-16-21-5-31 9 4 6 25 1-18 11-17 2 13-12 23" fill="url(#tree)"/>
+  <path d="M286 172h17l-2 10h-13Z" fill="url(#pot)"/>
+  <path d="m277 182-5-32h-22l6 32" stroke="#9967b0" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="m244 183 5-33h23l-6 33" fill="#ffc79d" stroke="#ffc79d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="m247 179 4-26h18l-4 26Z" fill="#594499"/>
+  <path d="M254 160h10m-11 5h10m-11 5h6" stroke="#e1d8ff" stroke-linecap="round" stroke-width="1.5"/>
+</svg>
