@@ -43,6 +43,7 @@ describe("Landing Page", () => {
       "Marketing Copilot",
       "Strategy Lab",
       "Creative Studio",
+      "ML + XAI",
     ]);
   });
 

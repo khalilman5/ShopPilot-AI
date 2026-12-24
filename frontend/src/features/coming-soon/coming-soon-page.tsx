@@ -13,10 +13,6 @@ const DETAILS: Record<string, { description: string; waiting: string }> = {
     description: "La préparation des contenus créatifs de vos campagnes.",
     waiting: "Ce module n'est pas encore relié à ShopPilot AI. Il recevra la stratégie sous forme de brief de campagne.",
   },
-  "ml-xai": {
-    description: "Les prévisions et l'explication des résultats des modèles.",
-    waiting: "Ce module existe séparément et n'est pas encore relié à cette application.",
-  },
   learning: {
     description: "La mesure des résultats et l'amélioration des stratégies au fil du temps.",
     waiting: "Ce module n'est pas encore développé.",

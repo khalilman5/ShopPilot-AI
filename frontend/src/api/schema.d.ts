@@ -343,6 +343,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/ml-xai/categories": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Categories */
+        get: operations["categories_api_ml_xai_categories_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/ml-xai/forecast": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Forecast */
+        post: operations["forecast_api_ml_xai_forecast_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/strategy/analyze": {
         parameters: {
             query?: never;
@@ -1359,6 +1393,19 @@ export interface components {
             /** Value */
             value?: string | boolean | number | string[] | null;
         };
+        /** Forecast */
+        Forecast: {
+            /** Baseline */
+            baseline: number;
+            /** Contributions */
+            contributions: {
+                [key: string]: number;
+            };
+            /** Predicted Units */
+            predicted_units: number;
+            /** Raw Prediction */
+            raw_prediction: number;
+        };
         /** HTTPValidationError */
         HTTPValidationError: {
             /** Detail */
@@ -2010,6 +2057,21 @@ export interface components {
              * Format: uuid
              */
             version: string;
+        };
+        /** Scenario */
+        Scenario: {
+            /** Freight Value */
+            freight_value: number;
+            /** Price */
+            price: number;
+            /** Product Category Name */
+            product_category_name: string;
+            /** Units Sold Last 30 Days */
+            units_sold_last_30_days: number;
+            /** Units Sold Last 7 Days */
+            units_sold_last_7_days: number;
+            /** Units Sold Last 90 Days */
+            units_sold_last_90_days: number;
         };
         /** Schedule */
         Schedule: {
@@ -3240,6 +3302,59 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["DashboardResponse"];
+                };
+            };
+        };
+    };
+    categories_api_ml_xai_categories_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": string[];
+                };
+            };
+        };
+    };
+    forecast_api_ml_xai_forecast_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Scenario"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Forecast"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };

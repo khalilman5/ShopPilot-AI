@@ -2861,6 +2861,37 @@
     "title": "Evidence",
     "type": "object"
    },
+   "Forecast": {
+    "properties": {
+     "baseline": {
+      "title": "Baseline",
+      "type": "number"
+     },
+     "contributions": {
+      "additionalProperties": {
+       "type": "number"
+      },
+      "title": "Contributions",
+      "type": "object"
+     },
+     "predicted_units": {
+      "title": "Predicted Units",
+      "type": "number"
+     },
+     "raw_prediction": {
+      "title": "Raw Prediction",
+      "type": "number"
+     }
+    },
+    "required": [
+     "predicted_units",
+     "baseline",
+     "raw_prediction",
+     "contributions"
+    ],
+    "title": "Forecast",
+    "type": "object"
+   },
    "HTTPValidationError": {
     "properties": {
      "detail": {
@@ -4723,6 +4754,49 @@
      "version"
     ],
     "title": "Revision",
+    "type": "object"
+   },
+   "Scenario": {
+    "properties": {
+     "freight_value": {
+      "minimum": 0.0,
+      "title": "Freight Value",
+      "type": "number"
+     },
+     "price": {
+      "minimum": 0.0,
+      "title": "Price",
+      "type": "number"
+     },
+     "product_category_name": {
+      "title": "Product Category Name",
+      "type": "string"
+     },
+     "units_sold_last_30_days": {
+      "minimum": 0.0,
+      "title": "Units Sold Last 30 Days",
+      "type": "integer"
+     },
+     "units_sold_last_7_days": {
+      "minimum": 0.0,
+      "title": "Units Sold Last 7 Days",
+      "type": "integer"
+     },
+     "units_sold_last_90_days": {
+      "minimum": 0.0,
+      "title": "Units Sold Last 90 Days",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "units_sold_last_7_days",
+     "units_sold_last_30_days",
+     "units_sold_last_90_days",
+     "price",
+     "freight_value",
+     "product_category_name"
+    ],
+    "title": "Scenario",
     "type": "object"
    },
    "Schedule": {
@@ -6958,6 +7032,66 @@
     "tags": [
      "dashboard"
     ]
+   }
+  },
+  "/api/ml-xai/categories": {
+   "get": {
+    "operationId": "categories_api_ml_xai_categories_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Response Categories Api Ml Xai Categories Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Categories"
+   }
+  },
+  "/api/ml-xai/forecast": {
+   "post": {
+    "operationId": "forecast_api_ml_xai_forecast_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Scenario"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Forecast"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Forecast"
    }
   },
   "/api/strategy/analyze": {

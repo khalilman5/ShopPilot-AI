@@ -315,6 +315,7 @@ class ApiTests(unittest.TestCase):
                           "/api/creative/claimguard/analyze", "/api/creative/images/generate",
                           "/api/creative/images/{job_id}", "/api/creative/images/{job_id}/image",
                           "/api/dashboard/summary",
+                          "/api/ml-xai/categories", "/api/ml-xai/forecast",
                           "/api/strategy/analyze", "/api/strategy/campaign", "/health"])
         week = spec["components"]["schemas"]["AnalyzeOptions"]["properties"]["simulation_week"]
         self.assertEqual(week["enum"], ["2018-06-16", "2018-06-23"])

@@ -158,6 +158,14 @@ class SalesLightGBM:
         preds = self.model.predict(X)
         return np.clip(preds, 0, None)
 
+    def explain(self, df: pd.DataFrame) -> pd.DataFrame:
+        """Signed TreeSHAP contributions in units, before the forecast's zero floor."""
+        if self.model is None:
+            raise ValueError("Model is not fitted yet. Call fit() first.")
+        features, _ = self._prepare_data(df)
+        values = self.model.booster_.predict(features, pred_contrib=True)
+        return pd.DataFrame(values, index=df.index, columns=[*self.feature_names, "baseline"])
+
     def evaluate(self, df: pd.DataFrame) -> Dict[str, float]:
         """
         Evaluates predictions against true targets in df.

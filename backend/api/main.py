@@ -36,6 +36,7 @@ from creative.services.image_jobs import ImageJobs
 from creative.services.claimguard import close_worker
 
 from .routes.business import router as business_router
+from .routes.ml_xai import router as ml_xai_router
 from .routes.dashboard import router as dashboard_router
 from .routes.strategy import router as strategy_router
 from .settings import ROOT, Settings, settings_from_env
@@ -121,6 +122,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(images_router)
     app.include_router(strategy_router)
     app.include_router(business_router)
+    app.include_router(ml_xai_router)
     app.include_router(auth_router)
     app.include_router(copilot_router)  # Marketing Copilot (Partie 2, feature/chatbot)
     app.include_router(dashboard_router)  # Vue d'ensemble, lecture seule

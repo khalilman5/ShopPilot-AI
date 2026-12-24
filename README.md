@@ -30,7 +30,7 @@ simulation (`backend/olist_simulation/`) and does not call the M5 model of Part 
   (`qwen3:4b` by default, `ollama pull qwen3:4b`), based on the Ma boutique profile (never the
   budget), with saved conversations per account. Documents and the knowledge base come later.
 - **Creative Studio**: product-ad drafts with Qwen3:4b, ClaimGuard screening and human approval, local ComfyUI/RealVisXL imagery, and browser-side Canvas composition. Local model runtimes are required for generation; see setup below.
-- ML + XAI (Part 5 runs on its own) and Learning Loop are not integrated in this interface.
+- **ML + XAI**: enter a product scenario to explore the Olist LightGBM seven-day forecast and its signed TreeSHAP contributions. The saved model runs without the original Olist CSVs. The separate Part 5 M5 dashboard still runs independently. Learning Loop is planned.
 - Sales figures come from a simulation built on public Olist data, never from a real shop.
 
 ## Repository layout
