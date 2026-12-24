@@ -9,7 +9,7 @@ its own Python environment and its own documentation.
 | 1 · Business Management (profile, catalogue, SQLite) | `backend/` | Our contribution | Implemented (Streamlit UI and React interface) |
 | 2 · Marketing Copilot (chat with a local Ollama model, history, grounding rules; RAG code included, not yet enabled) | `backend/copilot/`, `frontend/src/features/copilot/` | roumaissaeeljzr-pixel (branch `feature/chatbot`, `b8861c0`), integrated by us | MVP integrated: see `backend/copilot/README.md` |
 | 3 · Strategy Lab / Strategy Agent (scoring, channels, plan, AI explanations, guided campaign, FastAPI) | `backend/` | Our contribution | Implemented |
-| 4 · Creative Studio | — | Future coordination | Contract only: `backend/docs/CAMPAIGN_BRIEF.md` (CampaignBrief v1.0) |
+| 4 - Creative Studio | `backend/creative/`, `frontend/src/features/creative/` | Integrated | Qwen3:4b drafts, ClaimGuard SetFit V2 review, human approval, ComfyUI/RealVisXL imagery and browser Canvas; see `backend/docs/CREATIVE_STUDIO.md` |
 | Frontend (React) · Landing Page, accounts, Ma boutique, Strategy Lab, Marketing Copilot page (chat components of `feature/chatbot`) | `frontend/` | Our contribution (Copilot components: roumaissaeeljzr-pixel) | Implemented (other modules shown as "À venir") |
 | 5 · ML / XAI / Inventory Intelligence (M5 forecast, SHAP, replenishment, Qwen advisor, Flask dashboard) | `predection model/m5/` | Khalil | Implemented |
 
@@ -29,8 +29,8 @@ simulation (`backend/olist_simulation/`) and does not call the M5 model of Part 
 - **Marketing Copilot** (Part 2): marketing questions answered by a local Ollama model
   (`qwen3:4b` by default, `ollama pull qwen3:4b`), based on the Ma boutique profile (never the
   budget), with saved conversations per account. Documents and the knowledge base come later.
-- Not integrated in the React interface: Creative Studio, ML + XAI (Part 5 runs on its own, see below) and Learning Loop. The interface
-  shows them as "À venir", without any interaction.
+- **Creative Studio**: product-ad drafts with Qwen3:4b, ClaimGuard screening and human approval, local ComfyUI/RealVisXL imagery, and browser-side Canvas composition. Local model runtimes are required for generation; see setup below.
+- ML + XAI (Part 5 runs on its own) and Learning Loop are not integrated in this interface.
 - Sales figures come from a simulation built on public Olist data, never from a real shop.
 
 ## Repository layout
@@ -113,6 +113,18 @@ npm run dev     # http://127.0.0.1:5173 (proxies /api and /health to 127.0.0.1:8
 
 Open http://127.0.0.1:5173, then "Commencer gratuitement" to create an account.
 See `frontend/README.md` for the frontend tests and build.
+
+## Creative Studio local services
+
+Use the same backend and React setup above. From `frontend/`, `npm run dev` serves the app at `http://127.0.0.1:5173`; open `/app/creative` after signing in and saving a shop profile. The API uses the authenticated shop catalogue and profile. Keep one backend process running because pending human approvals and temporary image jobs are held in memory.
+
+- **Gemini**: copy `backend/.env.example` to `backend/.env`, set `GEMINI_API_KEY` locally, then restart the API. Never commit `.env`; the example intentionally has an empty key. Strategy Lab uses Gemini when configured and falls back to Ollama when available.
+- **Ollama / Qwen3:4b**: install and start Ollama, then run `ollama pull qwen3:4b`. The default endpoint is `http://127.0.0.1:11434`; optional `OLLAMA_BASE_URL`, `OLLAMA_MODEL`, and `OLLAMA_TIMEOUT_SECONDS` can be set in `backend/.env`. Creative Studio uses the Copilot Ollama settings and defaults to `qwen3:4b`.
+- **ClaimGuard SetFit V2**: install the isolated runtime dependencies from `backend/requirements-claimguard.txt` in a local Python 3.12 environment. Point `CLAIMGUARD_PYTHON` to that environment's interpreter and `CLAIMGUARD_MODEL_DIR` to a locally obtained, approved `setfit_v2_final` model directory (encoder plus classifier head). The default model path is `backend/data/nlp/artifacts/setfit_v2_final`. Runtime and weights are excluded from Git. Missing or uncertain classifier output blocks approval; a human must review and approve, and edits require a fresh review.
+- **ComfyUI / RealVisXL**: install ComfyUI separately, start it at `http://127.0.0.1:8188`, and place `RealVisXL_V5.0_fp16.safetensors` in ComfyUI's local checkpoint directory. The versioned workflow is `backend/creative/workflow.json` and expects `SaveImageAdvanced`. Checkpoint weights are not included. Canvas layout and text are composed in the browser after image generation.
+- **Olist data**: the Strategy Lab simulation expects the four CSV files listed above under `backend/olist_simulation/original data/`. Obtain permitted copies locally; these datasets are ignored and not shipped. Tests use fixtures/mocks and do not require the CSV files.
+
+Install the backend's normal requirements (`requirements.txt` and `requirements-api.txt`) for the API. The optional ClaimGuard dependencies are separate because of their size and version constraints. Current limitations: image/text generation requires the local services, SetFit assets, and suitable hardware; outputs can fail validation; generated images may contain visual artifacts; human review remains required. No training or model optimization is part of this integration.
 
 ## Part 5 (`predection model/m5/`)
 

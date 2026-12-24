@@ -431,6 +431,10 @@ RÈGLES
   ni mode de paiement, ni clientèle. Aucune dépense publicitaire : la campagne est organique.
 - N'écris jamais les identifiants techniques des produits dans les textes ; utilise le nom
   commercial, ou « ce produit » s'il n'y en a pas.
+- Si le stock n'est pas confirmé, ne dis jamais qu'un produit est disponible ou en stock et
+  n'invite pas à commander ; recommande seulement de vérifier le stock avant publication.
+- Un identifiant, une catégorie, une image ou un nom générique ne prouve aucune
+  caractéristique du produit.
 - products : une explication pour CHAQUE produit de la liste obligatoire ci-dessous, avec son
   product_id ; cite l'« id » de sa fiche (product.<product_id>) ou de ses faits. Les autres
   produits du bloc sont facultatifs.
@@ -438,6 +442,13 @@ RÈGLES
   channel_id ; cite l'« id » de sa fiche (channel.<channel_id>). Les autres canaux du bloc
   sont facultatifs.
 - N'omets aucun sujet obligatoire, n'ajoute aucun product_id ni channel_id absent du bloc et
+- N'utilise jamais le mot « disponible » dans les textes ; pour le stock, parle seulement
+  de le vérifier avant publication.
+- Pour parler du temps, emploie uniquement « volume horaire déclaré », sans adjectif.
+- Formule les raisons comme des constats factuels ; ne promets pas qu'une vérification
+  assurera un résultat ou sa fiabilité.
+- Pour parler des ressources, emploie « temps déclaré » ; lorsque le stock est inconnu,
+  ne qualifie jamais un canal ou le temps avec un terme de disponibilité.
   n'explique pas deux fois le même sujet.
 - Les chiffres repris des données peuvent être arrondis (82.07 → 82,1). Quand tu parles de
   demande ou de ventes, précise toujours qu'il s'agit de la simulation Olist.

@@ -128,6 +128,71 @@
     "title": "AnalyzeResponse",
     "type": "object"
    },
+   "Approval": {
+    "additionalProperties": false,
+    "properties": {
+     "ad_id": {
+      "format": "uuid",
+      "title": "Ad Id",
+      "type": "string"
+     },
+     "body": {
+      "maxLength": 550,
+      "minLength": 1,
+      "title": "Body",
+      "type": "string"
+     },
+     "brief": {
+      "$ref": "#/components/schemas/Brief"
+     },
+     "cta": {
+      "maxLength": 100,
+      "minLength": 1,
+      "title": "Cta",
+      "type": "string"
+     },
+     "evidence_confirmed_for": {
+      "anyOf": [
+       {
+        "format": "uuid",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Evidence Confirmed For"
+     },
+     "text": {
+      "maxLength": 10000,
+      "minLength": 1,
+      "title": "Text",
+      "type": "string"
+     },
+     "title": {
+      "maxLength": 120,
+      "minLength": 1,
+      "title": "Title",
+      "type": "string"
+     },
+     "version": {
+      "format": "uuid",
+      "title": "Version",
+      "type": "string"
+     }
+    },
+    "required": [
+     "ad_id",
+     "version",
+     "text",
+     "brief",
+     "title",
+     "body",
+     "cta"
+    ],
+    "title": "Approval",
+    "type": "object"
+   },
    "Audience": {
     "additionalProperties": false,
     "properties": {
@@ -309,6 +374,66 @@
      "note"
     ],
     "title": "Baseline",
+    "type": "object"
+   },
+   "Brief": {
+    "additionalProperties": false,
+    "properties": {
+     "channel": {
+      "enum": [
+       "Instagram",
+       "Facebook",
+       "LinkedIn",
+       "Google Ads"
+      ],
+      "title": "Channel",
+      "type": "string"
+     },
+     "count": {
+      "default": 3,
+      "maximum": 5.0,
+      "minimum": 1.0,
+      "title": "Count",
+      "type": "integer"
+     },
+     "language": {
+      "enum": [
+       "French",
+       "English",
+       "both"
+      ],
+      "title": "Language",
+      "type": "string"
+     },
+     "notes": {
+      "default": "",
+      "maxLength": 400,
+      "title": "Notes",
+      "type": "string"
+     },
+     "product": {
+      "maxLength": 160,
+      "minLength": 1,
+      "title": "Product",
+      "type": "string"
+     },
+     "tone": {
+      "enum": [
+       "friendly",
+       "professional",
+       "playful"
+      ],
+      "title": "Tone",
+      "type": "string"
+     }
+    },
+    "required": [
+     "product",
+     "language",
+     "channel",
+     "tone"
+    ],
+    "title": "Brief",
     "type": "object"
    },
    "BudgetPosition": {
@@ -1546,6 +1671,64 @@
     "title": "Choice",
     "type": "object"
    },
+   "ClaimGuardRequest": {
+    "properties": {
+     "text": {
+      "maxLength": 10000,
+      "minLength": 1,
+      "title": "Text",
+      "type": "string"
+     }
+    },
+    "required": [
+     "text"
+    ],
+    "title": "ClaimGuardRequest",
+    "type": "object"
+   },
+   "ClaimGuardResponse": {
+    "properties": {
+     "category": {
+      "title": "Category",
+      "type": "string"
+     },
+     "evidence": {
+      "title": "Evidence",
+      "type": "string"
+     },
+     "human_validation_required": {
+      "title": "Human Validation Required",
+      "type": "boolean"
+     },
+     "label": {
+      "title": "Label",
+      "type": "string"
+     },
+     "model": {
+      "default": "setfit_v2_final",
+      "title": "Model",
+      "type": "string"
+     },
+     "reason": {
+      "title": "Reason",
+      "type": "string"
+     },
+     "status": {
+      "title": "Status",
+      "type": "string"
+     }
+    },
+    "required": [
+     "label",
+     "status",
+     "category",
+     "evidence",
+     "reason",
+     "human_validation_required"
+    ],
+    "title": "ClaimGuardResponse",
+    "type": "object"
+   },
    "Constraints": {
     "additionalProperties": false,
     "properties": {
@@ -2472,6 +2655,109 @@
     "title": "Diagnosis",
     "type": "object"
    },
+   "Draft": {
+    "additionalProperties": false,
+    "properties": {
+     "ad_id": {
+      "format": "uuid",
+      "title": "Ad Id",
+      "type": "string"
+     },
+     "analysis": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/ClaimGuardResponse"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "body": {
+      "maxLength": 550,
+      "minLength": 1,
+      "title": "Body",
+      "type": "string"
+     },
+     "cta": {
+      "maxLength": 100,
+      "minLength": 1,
+      "title": "Cta",
+      "type": "string"
+     },
+     "language": {
+      "enum": [
+       "French",
+       "English"
+      ],
+      "title": "Language",
+      "type": "string"
+     },
+     "origin": {
+      "enum": [
+       "generated",
+       "template"
+      ],
+      "title": "Origin",
+      "type": "string"
+     },
+     "quality_warning": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Quality Warning"
+     },
+     "reformulated": {
+      "default": false,
+      "title": "Reformulated",
+      "type": "boolean"
+     },
+     "review_token": {
+      "title": "Review Token",
+      "type": "string"
+     },
+     "source_model": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Source Model"
+     },
+     "title": {
+      "maxLength": 120,
+      "minLength": 1,
+      "title": "Title",
+      "type": "string"
+     },
+     "version": {
+      "format": "uuid",
+      "title": "Version",
+      "type": "string"
+     }
+    },
+    "required": [
+     "title",
+     "body",
+     "cta",
+     "origin",
+     "language",
+     "analysis",
+     "ad_id",
+     "version",
+     "review_token"
+    ],
+    "title": "Draft",
+    "type": "object"
+   },
    "Evidence": {
     "additionalProperties": false,
     "properties": {
@@ -2586,6 +2872,155 @@
      }
     },
     "title": "HTTPValidationError",
+    "type": "object"
+   },
+   "ImageRequest": {
+    "additionalProperties": false,
+    "properties": {
+     "ad_id": {
+      "format": "uuid",
+      "title": "Ad Id",
+      "type": "string"
+     },
+     "body": {
+      "maxLength": 550,
+      "minLength": 1,
+      "title": "Body",
+      "type": "string"
+     },
+     "brief": {
+      "$ref": "#/components/schemas/Brief"
+     },
+     "cta": {
+      "maxLength": 100,
+      "minLength": 1,
+      "title": "Cta",
+      "type": "string"
+     },
+     "seed": {
+      "anyOf": [
+       {
+        "maximum": 9007199254740991.0,
+        "minimum": 0.0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Seed"
+     },
+     "text": {
+      "maxLength": 10000,
+      "minLength": 1,
+      "title": "Text",
+      "type": "string"
+     },
+     "title": {
+      "maxLength": 120,
+      "minLength": 1,
+      "title": "Title",
+      "type": "string"
+     },
+     "version": {
+      "format": "uuid",
+      "title": "Version",
+      "type": "string"
+     }
+    },
+    "required": [
+     "ad_id",
+     "version",
+     "text",
+     "brief",
+     "title",
+     "body",
+     "cta"
+    ],
+    "title": "ImageRequest",
+    "type": "object"
+   },
+   "ImageStatus": {
+    "properties": {
+     "error": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Error"
+     },
+     "error_status": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Error Status"
+     },
+     "job_id": {
+      "format": "uuid",
+      "title": "Job Id",
+      "type": "string"
+     },
+     "seed": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Seed"
+     },
+     "status": {
+      "enum": [
+       "queued",
+       "running",
+       "ready",
+       "failed"
+      ],
+      "title": "Status",
+      "type": "string"
+     }
+    },
+    "required": [
+     "job_id",
+     "status"
+    ],
+    "title": "ImageStatus",
+    "type": "object"
+   },
+   "ImageTicket": {
+    "properties": {
+     "access_token": {
+      "title": "Access Token",
+      "type": "string"
+     },
+     "job_id": {
+      "format": "uuid",
+      "title": "Job Id",
+      "type": "string"
+     },
+     "status": {
+      "const": "queued",
+      "default": "queued",
+      "title": "Status",
+      "type": "string"
+     }
+    },
+    "required": [
+     "job_id",
+     "access_token"
+    ],
+    "title": "ImageTicket",
     "type": "object"
    },
    "Indicator": {
@@ -4175,6 +4610,59 @@
     "title": "RegisterInput",
     "type": "object"
    },
+   "Review": {
+    "additionalProperties": false,
+    "properties": {
+     "ad_id": {
+      "format": "uuid",
+      "title": "Ad Id",
+      "type": "string"
+     },
+     "body": {
+      "maxLength": 550,
+      "minLength": 1,
+      "title": "Body",
+      "type": "string"
+     },
+     "brief": {
+      "$ref": "#/components/schemas/Brief"
+     },
+     "cta": {
+      "maxLength": 100,
+      "minLength": 1,
+      "title": "Cta",
+      "type": "string"
+     },
+     "text": {
+      "maxLength": 10000,
+      "minLength": 1,
+      "title": "Text",
+      "type": "string"
+     },
+     "title": {
+      "maxLength": 120,
+      "minLength": 1,
+      "title": "Title",
+      "type": "string"
+     },
+     "version": {
+      "format": "uuid",
+      "title": "Version",
+      "type": "string"
+     }
+    },
+    "required": [
+     "ad_id",
+     "version",
+     "text",
+     "brief",
+     "title",
+     "body",
+     "cta"
+    ],
+    "title": "Review",
+    "type": "object"
+   },
    "ReviewCondition": {
     "additionalProperties": false,
     "properties": {
@@ -4214,6 +4702,27 @@
      "action"
     ],
     "title": "ReviewCondition",
+    "type": "object"
+   },
+   "Revision": {
+    "additionalProperties": false,
+    "properties": {
+     "ad_id": {
+      "format": "uuid",
+      "title": "Ad Id",
+      "type": "string"
+     },
+     "version": {
+      "format": "uuid",
+      "title": "Version",
+      "type": "string"
+     }
+    },
+    "required": [
+     "ad_id",
+     "version"
+    ],
+    "title": "Revision",
     "type": "object"
    },
    "Schedule": {
@@ -5370,6 +5879,12 @@
     "title": "ScheduleItem",
     "type": "object"
    }
+  },
+  "securitySchemes": {
+   "HTTPBearer": {
+    "scheme": "bearer",
+    "type": "http"
+   }
   }
  },
  "info": {
@@ -6040,6 +6555,367 @@
     "summary": "Send Message",
     "tags": [
      "Marketing Copilot"
+    ]
+   }
+  },
+  "/api/creative/ads/approve": {
+   "post": {
+    "operationId": "approve_api_creative_ads_approve_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Approval"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Approve",
+    "tags": [
+     "Creative Studio"
+    ]
+   }
+  },
+  "/api/creative/ads/generate": {
+   "post": {
+    "operationId": "generate_api_creative_ads_generate_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Brief"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/Draft"
+         },
+         "title": "Response Generate Api Creative Ads Generate Post",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Generate",
+    "tags": [
+     "Creative Studio"
+    ]
+   }
+  },
+  "/api/creative/ads/invalidate": {
+   "post": {
+    "operationId": "invalidate_api_creative_ads_invalidate_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Revision"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Invalidate",
+    "tags": [
+     "Creative Studio"
+    ]
+   }
+  },
+  "/api/creative/ads/recheck": {
+   "post": {
+    "operationId": "recheck_api_creative_ads_recheck_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Review"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Recheck",
+    "tags": [
+     "Creative Studio"
+    ]
+   }
+  },
+  "/api/creative/claimguard/analyze": {
+   "post": {
+    "operationId": "analyze_api_creative_claimguard_analyze_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ClaimGuardRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ClaimGuardResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Analyze",
+    "tags": [
+     "ClaimGuard"
+    ]
+   }
+  },
+  "/api/creative/images/generate": {
+   "post": {
+    "operationId": "generate_api_creative_images_generate_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ImageRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "202": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ImageTicket"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Generate",
+    "tags": [
+     "Creative Studio"
+    ]
+   }
+  },
+  "/api/creative/images/{job_id}": {
+   "get": {
+    "operationId": "get_status_api_creative_images__job_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "job_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Job Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ImageStatus"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Get Status",
+    "tags": [
+     "Creative Studio"
+    ]
+   }
+  },
+  "/api/creative/images/{job_id}/image": {
+   "get": {
+    "operationId": "get_image_api_creative_images__job_id__image_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "job_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Job Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "image/png": {
+        "schema": {
+         "format": "binary",
+         "type": "string"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Get Image",
+    "tags": [
+     "Creative Studio"
     ]
    }
   },

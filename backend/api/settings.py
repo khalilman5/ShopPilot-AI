@@ -82,7 +82,7 @@ def settings_from_env(env: Mapping[str, str] | None = None) -> Settings:
         users_dir=data / ("users_demo" if demo else "users"),
         cookie_secure=env.get("SHOPPILOT_COOKIE_SECURE", "").strip() == "1",
         auth_enabled=_flag(env, "SHOPPILOT_AUTH"),
-        llm_configured=llm_config.gemini_configured(env),
+        llm_configured=llm_config.insights_configured(env),
         cors_origins=_origins(env.get("SHOPPILOT_CORS_ORIGINS")),
         gemini_client_factory=lambda: llm_config.gemini_client(env),
     )

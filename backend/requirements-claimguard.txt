@@ -1,0 +1,5 @@
+# Python 3.12, uv pip install --torch-backend cpu -r requirements-claimguard.txt
+sentence-transformers==6.3.0
+transformers==5.9.0
+scikit-learn==1.7.2
+torch==2.14.1

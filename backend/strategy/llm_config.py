@@ -21,6 +21,12 @@ def gemini_configured(env: Mapping[str, str] | None = None) -> bool:
     return gemini_api_key(env) is not None
 
 
+def insights_configured(env: Mapping[str, str] | None = None) -> bool:
+    """An API key is optional when the local Ollama provider is available."""
+    values = os.environ if env is None else env
+    return gemini_configured(values) or bool(values.get("OLLAMA_MODEL", "qwen3:4b").strip())
+
+
 def gemini_client(env: Mapping[str, str] | None = None):
     """A google-genai client, or None when no key is configured."""
     key = gemini_api_key(env)
@@ -32,9 +38,23 @@ def gemini_client(env: Mapping[str, str] | None = None):
 
 
 def insights_provider(client):
-    """The current Part 3 adapter; Part 2 can supply any StructuredLLM instead."""
-    if client is None:
-        return None
-    from .insights import GeminiStructuredLLM
+    """Prefer Gemini when configured, otherwise use the existing local Ollama service."""
+    if client is not None:
+        from .insights import GeminiStructuredLLM
 
-    return GeminiStructuredLLM(client)
+        return GeminiStructuredLLM(client)
+    if not insights_configured():
+        return None
+    from copilot.services.ollama import OllamaChat, OllamaSettings
+
+    settings = OllamaSettings.from_environment()
+
+    class OllamaInsights:
+        model_name = settings.model
+
+        def generate_json(self, prompt, schema):
+            result = OllamaChat(settings).generate(
+                [{"role": "user", "content": prompt}], schema, num_predict=2048)
+            return result.model_dump_json()
+
+    return OllamaInsights()

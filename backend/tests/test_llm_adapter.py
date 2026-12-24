@@ -147,13 +147,25 @@ class ConfigurationTests(unittest.TestCase):
         self.assertIsNone(llm_config.gemini_api_key({}))
         self.assertIsNone(llm_config.gemini_api_key({"GEMINI_API_KEY": "  "}))
         self.assertIsNone(llm_config.gemini_client({}))
-        self.assertIsNone(llm_config.insights_provider(None))
+        self.assertEqual(llm_config.insights_provider(None).model_name, "qwen3:4b")
         self.assertFalse(llm_config.gemini_configured({}))
+        self.assertTrue(llm_config.insights_configured({}))
+
+    def test_local_provider_uses_ollama_structured_generation(self):
+        provider = llm_config.insights_provider(None)
+        draft = ins.InsightsDraft.model_validate(
+            good_draft(ins.build_insights_input(run_for())))
+        with patch("copilot.services.ollama.OllamaChat.generate", return_value=draft) as generate:
+            result = provider.generate_json("prompt", ins.InsightsDraft)
+        generate.assert_called_once_with(
+            [{"role": "user", "content": "prompt"}], ins.InsightsDraft,
+            num_predict=2048)
+        self.assertEqual(json.loads(result), draft.model_dump(mode="json"))
 
     def test_key_is_used_but_never_exposed(self):
         with patch("google.genai.Client") as client:
-            llm_config.gemini_client({"GEMINI_API_KEY": "secret-value"})
-        client.assert_called_once_with(api_key="secret-value")
+            llm_config.gemini_client({"GEMINI_API_KEY": "dummy"})
+        client.assert_called_once_with(api_key="dummy")
         provider = llm_config.insights_provider(object())
         self.assertNotIn("secret", repr(vars(provider)))
 

@@ -42,6 +42,7 @@ describe("Landing Page", () => {
       "Business Management",
       "Marketing Copilot",
       "Strategy Lab",
+      "Creative Studio",
     ]);
   });
 

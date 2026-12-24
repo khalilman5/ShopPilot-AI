@@ -79,7 +79,8 @@ def analyze(options: Annotated[AnalyzeOptions, Body(openapi_examples=_ANALYZE_EX
     with _gemini(settings) if options.include_insights else _none() as client:
         response = analyze_business(
             service_request, db_path=shop.db_path, simulate=settings.simulate,
-            insights_provider=llm_config.insights_provider(client))
+            insights_provider=(llm_config.insights_provider(client)
+                               if settings.llm_configured else None))
     return _respond(response)
 
 
@@ -95,7 +96,9 @@ def campaign(options: Annotated[CampaignOptions, Body(openapi_examples=_CAMPAIGN
     with _gemini(settings) as client:
         response = generate_campaign(
             service_request, db_path=shop.db_path, simulate=settings.simulate,
-            gemini_client=client, insights_provider=llm_config.insights_provider(client))
+            gemini_client=client,
+            insights_provider=(llm_config.insights_provider(client)
+                               if settings.llm_configured else None))
     return _respond(response)
 
 

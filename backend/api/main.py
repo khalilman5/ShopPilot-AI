@@ -14,6 +14,7 @@ and each user works on their own database; otherwise one configured profile, wit
 from __future__ import annotations
 
 import logging
+from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
@@ -25,6 +26,14 @@ from .routes.auth import UNAUTHORIZED, _clear_session
 from .routes.auth import router as auth_router
 from copilot.api.copilot import CopilotError
 from copilot.api.copilot import router as copilot_router
+
+from creative.api import CreativeError
+from creative.api.advertisements import router as ads_router
+from creative.api.claimguard import router as claim_router
+from creative.api.images import router as images_router
+from creative.services.ad_reviews import ReviewConflict
+from creative.services.image_jobs import ImageJobs
+from creative.services.claimguard import close_worker
 
 from .routes.business import router as business_router
 from .routes.dashboard import router as dashboard_router
@@ -46,11 +55,20 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
         load_dotenv(ROOT / ".env")  # GEMINI_API_KEY stays in the server process
         settings = settings_from_env()
-    app = FastAPI(title="ShopPilot AI — Strategy API", version=VERSION)
+    @asynccontextmanager
+    async def lifespan(app: FastAPI):
+        try:
+            yield
+        finally:
+            await app.state.image_jobs.close()
+            close_worker()
+
+    app = FastAPI(lifespan=lifespan, title="ShopPilot AI — Strategy API", version=VERSION)
     app.state.settings = settings
+    app.state.image_jobs = ImageJobs()
     app.add_middleware(CORSMiddleware, allow_origins=list(settings.cors_origins),
                        allow_credentials=False, allow_methods=["GET", "POST", "PUT"],
-                       allow_headers=["Content-Type"])
+                       allow_headers=["Content-Type", "Authorization"])
 
     @app.exception_handler(RequestValidationError)
     async def invalid_request(request: Request, error: RequestValidationError):
@@ -58,6 +76,17 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         location = [str(p) for p in first.get("loc", ()) if p != "body"]
         return _error(422, "invalid_request", "Requête invalide : vérifiez les paramètres.",
                       ".".join(location) or None)
+
+    @app.exception_handler(CreativeError)
+    async def creative_error(request: Request, error: CreativeError):
+        response = _error(error.status, "creative_error", str(error))
+        response.headers.update(error.headers)
+        response.headers["Cache-Control"] = "no-store"
+        return response
+
+    @app.exception_handler(ReviewConflict)
+    async def review_conflict(request: Request, error: ReviewConflict):
+        return _error(409, "review_conflict", "Profil absent ou brouillon expiré. Vérifiez Ma boutique et recommencez.")
 
     @app.exception_handler(CopilotError)
     async def copilot_error(request: Request, error: CopilotError):
@@ -87,6 +116,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             "authentication": "enabled" if settings.auth_enabled else "disabled",
         }
 
+    app.include_router(ads_router)
+    app.include_router(claim_router)
+    app.include_router(images_router)
     app.include_router(strategy_router)
     app.include_router(business_router)
     app.include_router(auth_router)

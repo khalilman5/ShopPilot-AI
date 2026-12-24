@@ -6,7 +6,7 @@ import { defineConfig } from "vite";
 
 // The FastAPI backend (backend/api) listens on 127.0.0.1:8000 in development.
 // The proxy keeps the browser on one origin: no CORS, no secret in the frontend.
-const API_TARGET = "http://127.0.0.1:8000";
+const API_TARGET = process.env.SHOPPILOT_API_TARGET || "http://127.0.0.1:8000";
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],

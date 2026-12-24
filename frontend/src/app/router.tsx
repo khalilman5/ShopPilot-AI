@@ -38,7 +38,7 @@ export const routes: RouteObject[] = [
       { path: "business", lazy: async () => ({ Component: (await import("@/features/business/business-page")).BusinessPage }) },
       { path: "copilot", lazy: async () => ({ Component: (await import("@/features/copilot/copilot-page")).CopilotPage }) },
       { path: "strategy", lazy: async () => ({ Component: (await import("@/features/strategy/strategy-page")).StrategyPage }) },
-      { path: "creative", lazy: () => comingSoon("creative") },
+      { path: "creative", lazy: async () => ({ Component: (await import("@/features/creative/CreativeStudio")).CreativeStudio }) },
       { path: "ml-xai", lazy: () => comingSoon("ml-xai") },
       { path: "learning", lazy: () => comingSoon("learning") },
       { path: "settings", lazy: async () => ({ Component: (await import("@/features/settings/settings-page")).SettingsPage }) },
@@ -48,7 +48,7 @@ export const routes: RouteObject[] = [
   { path: "*", element: <NotFoundPage /> },
 ];
 
-async function comingSoon(moduleId: "copilot" | "creative" | "ml-xai" | "learning") {
+async function comingSoon(moduleId: "copilot" | "ml-xai" | "learning") {
   const { ComingSoonPage } = await import("@/features/coming-soon/coming-soon-page");
   return { element: <ComingSoonPage moduleId={moduleId} /> };
 }

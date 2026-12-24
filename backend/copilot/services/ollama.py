@@ -60,7 +60,8 @@ class OllamaChat:
         result = self.generate(messages, GroundedAnswer if grounded else FinalAnswer, grounded=grounded)
         return result if grounded else result.answer
 
-    def generate(self, messages, schema: type[BaseModel], *, grounded=False) -> BaseModel:
+    def generate(self, messages, schema: type[BaseModel], *, grounded=False,
+                 num_predict: int = 1024) -> BaseModel:
         settings = self.settings
         deadline = time.monotonic() + settings.timeout
         # Use a smaller KV cache for short conversations on consumer machines.
@@ -74,7 +75,7 @@ class OllamaChat:
                     "model": settings.model, "messages": messages, "stream": False,
                     "think": False, "format": schema.model_json_schema(),
                     "options": {"temperature": 0 if grounded else 0.3, "num_ctx": window,
-                                "num_predict": 1024, "num_gpu": layers},
+                                "num_predict": num_predict, "num_gpu": layers},
                 },
                 timeout=httpx2.Timeout(timeout, connect=min(5, timeout)), trust_env=False,
             )

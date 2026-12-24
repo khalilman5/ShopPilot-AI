@@ -310,6 +310,10 @@ class ApiTests(unittest.TestCase):
                           "/api/business/options", "/api/business/profile",
                           "/api/copilot/conversations",
                           "/api/copilot/conversations/{conversation_id}/messages",
+                          "/api/creative/ads/approve", "/api/creative/ads/generate",
+                          "/api/creative/ads/invalidate", "/api/creative/ads/recheck",
+                          "/api/creative/claimguard/analyze", "/api/creative/images/generate",
+                          "/api/creative/images/{job_id}", "/api/creative/images/{job_id}/image",
                           "/api/dashboard/summary",
                           "/api/strategy/analyze", "/api/strategy/campaign", "/health"])
         week = spec["components"]["schemas"]["AnalyzeOptions"]["properties"]["simulation_week"]

@@ -190,6 +190,142 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/creative/ads/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Approve */
+        post: operations["approve_api_creative_ads_approve_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/creative/ads/generate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Generate */
+        post: operations["generate_api_creative_ads_generate_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/creative/ads/invalidate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Invalidate */
+        post: operations["invalidate_api_creative_ads_invalidate_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/creative/ads/recheck": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Recheck */
+        post: operations["recheck_api_creative_ads_recheck_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/creative/claimguard/analyze": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Analyze */
+        post: operations["analyze_api_creative_claimguard_analyze_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/creative/images/generate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Generate */
+        post: operations["generate_api_creative_images_generate_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/creative/images/{job_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Status */
+        get: operations["get_status_api_creative_images__job_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/creative/images/{job_id}/image": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Image */
+        get: operations["get_image_api_creative_images__job_id__image_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/dashboard/summary": {
         parameters: {
             query?: never;
@@ -304,6 +440,30 @@ export interface components {
              */
             status: "ok" | "error";
         };
+        /** Approval */
+        Approval: {
+            /**
+             * Ad Id
+             * Format: uuid
+             */
+            ad_id: string;
+            /** Body */
+            body: string;
+            brief: components["schemas"]["Brief"];
+            /** Cta */
+            cta: string;
+            /** Evidence Confirmed For */
+            evidence_confirmed_for?: string | null;
+            /** Text */
+            text: string;
+            /** Title */
+            title: string;
+            /**
+             * Version
+             * Format: uuid
+             */
+            version: string;
+        };
         /** Audience */
         Audience: {
             /**
@@ -371,6 +531,36 @@ export interface components {
             unit: string;
             /** Value */
             value?: number | null;
+        };
+        /** Brief */
+        Brief: {
+            /**
+             * Channel
+             * @enum {string}
+             */
+            channel: "Instagram" | "Facebook" | "LinkedIn" | "Google Ads";
+            /**
+             * Count
+             * @default 3
+             */
+            count: number;
+            /**
+             * Language
+             * @enum {string}
+             */
+            language: "French" | "English" | "both";
+            /**
+             * Notes
+             * @default
+             */
+            notes: string;
+            /** Product */
+            product: string;
+            /**
+             * Tone
+             * @enum {string}
+             */
+            tone: "friendly" | "professional" | "playful";
         };
         /** BudgetPosition */
         BudgetPosition: {
@@ -778,6 +968,31 @@ export interface components {
             /** Value */
             value: string;
         };
+        /** ClaimGuardRequest */
+        ClaimGuardRequest: {
+            /** Text */
+            text: string;
+        };
+        /** ClaimGuardResponse */
+        ClaimGuardResponse: {
+            /** Category */
+            category: string;
+            /** Evidence */
+            evidence: string;
+            /** Human Validation Required */
+            human_validation_required: boolean;
+            /** Label */
+            label: string;
+            /**
+             * Model
+             * @default setfit_v2_final
+             */
+            model: string;
+            /** Reason */
+            reason: string;
+            /** Status */
+            status: string;
+        };
         /** Constraints */
         Constraints: {
             /**
@@ -1074,6 +1289,47 @@ export interface components {
             /** Situation */
             situation: components["schemas"]["Observation"][];
         };
+        /** Draft */
+        Draft: {
+            /**
+             * Ad Id
+             * Format: uuid
+             */
+            ad_id: string;
+            analysis: components["schemas"]["ClaimGuardResponse"] | null;
+            /** Body */
+            body: string;
+            /** Cta */
+            cta: string;
+            /**
+             * Language
+             * @enum {string}
+             */
+            language: "French" | "English";
+            /**
+             * Origin
+             * @enum {string}
+             */
+            origin: "generated" | "template";
+            /** Quality Warning */
+            quality_warning?: string | null;
+            /**
+             * Reformulated
+             * @default false
+             */
+            reformulated: boolean;
+            /** Review Token */
+            review_token: string;
+            /** Source Model */
+            source_model?: string | null;
+            /** Title */
+            title: string;
+            /**
+             * Version
+             * Format: uuid
+             */
+            version: string;
+        };
         /** Evidence */
         Evidence: {
             /** Caveat */
@@ -1107,6 +1363,65 @@ export interface components {
         HTTPValidationError: {
             /** Detail */
             detail?: components["schemas"]["ValidationError"][];
+        };
+        /** ImageRequest */
+        ImageRequest: {
+            /**
+             * Ad Id
+             * Format: uuid
+             */
+            ad_id: string;
+            /** Body */
+            body: string;
+            brief: components["schemas"]["Brief"];
+            /** Cta */
+            cta: string;
+            /** Seed */
+            seed?: number | null;
+            /** Text */
+            text: string;
+            /** Title */
+            title: string;
+            /**
+             * Version
+             * Format: uuid
+             */
+            version: string;
+        };
+        /** ImageStatus */
+        ImageStatus: {
+            /** Error */
+            error?: string | null;
+            /** Error Status */
+            error_status?: number | null;
+            /**
+             * Job Id
+             * Format: uuid
+             */
+            job_id: string;
+            /** Seed */
+            seed?: number | null;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "queued" | "running" | "ready" | "failed";
+        };
+        /** ImageTicket */
+        ImageTicket: {
+            /** Access Token */
+            access_token: string;
+            /**
+             * Job Id
+             * Format: uuid
+             */
+            job_id: string;
+            /**
+             * Status
+             * @default queued
+             * @constant
+             */
+            status: "queued";
         };
         /** Indicator */
         Indicator: {
@@ -1642,6 +1957,28 @@ export interface components {
             /** Password */
             password: string;
         };
+        /** Review */
+        Review: {
+            /**
+             * Ad Id
+             * Format: uuid
+             */
+            ad_id: string;
+            /** Body */
+            body: string;
+            brief: components["schemas"]["Brief"];
+            /** Cta */
+            cta: string;
+            /** Text */
+            text: string;
+            /** Title */
+            title: string;
+            /**
+             * Version
+             * Format: uuid
+             */
+            version: string;
+        };
         /** ReviewCondition */
         ReviewCondition: {
             /** Action */
@@ -1660,6 +1997,19 @@ export interface components {
             missing_ids: string[];
             /** Trigger */
             trigger: string;
+        };
+        /** Revision */
+        Revision: {
+            /**
+             * Ad Id
+             * Format: uuid
+             */
+            ad_id: string;
+            /**
+             * Version
+             * Format: uuid
+             */
+            version: string;
         };
         /** Schedule */
         Schedule: {
@@ -2583,6 +2933,266 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ChatTurn"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    approve_api_creative_ads_approve_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Approval"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    generate_api_creative_ads_generate_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Brief"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Draft"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    invalidate_api_creative_ads_invalidate_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Revision"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    recheck_api_creative_ads_recheck_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Review"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    analyze_api_creative_claimguard_analyze_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ClaimGuardRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClaimGuardResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    generate_api_creative_images_generate_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ImageRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ImageTicket"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_status_api_creative_images__job_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                job_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ImageStatus"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_image_api_creative_images__job_id__image_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                job_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "image/png": string;
                 };
             };
             /** @description Validation Error */

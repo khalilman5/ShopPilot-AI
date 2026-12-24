@@ -31,7 +31,7 @@ export const NAV_ITEMS: readonly NavItem[] = [
   { id: "business", label: "Ma boutique", path: "/app/business", icon: Store, status: "available" },
   { id: "copilot", label: "Marketing Copilot", path: "/app/copilot", icon: Bot, status: "available" },
   { id: "strategy", label: "Strategy Lab", path: "/app/strategy", icon: Target, status: "available" },
-  { id: "creative", label: "Creative Studio", path: "/app/creative", icon: Palette, status: "soon" },
+  { id: "creative", label: "Creative Studio", path: "/app/creative", icon: Palette, status: "available" },
   { id: "ml-xai", label: "ML + XAI", path: "/app/ml-xai", icon: BrainCircuit, status: "soon" },
   { id: "learning", label: "Learning Loop", path: "/app/learning", icon: RefreshCcw, status: "soon" },
   { id: "settings", label: "Paramètres", path: "/app/settings", icon: Settings, status: "available" },
@@ -73,7 +73,7 @@ export const PRODUCT_MODULES: readonly ProductModule[] = [
     title: "Creative Studio",
     description: "Préparer les contenus créatifs des campagnes.",
     icon: Palette,
-    status: "soon",
+    status: "available",
   },
   {
     id: "ml-xai",
