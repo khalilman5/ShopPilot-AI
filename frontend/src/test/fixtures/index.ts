@@ -4,12 +4,14 @@
  * Strategy answers come from the real /api/strategy routes with the fake simulation and fake
  * Gemini client of backend/tests (no network, no key).
  */
-import type { AuthResponse, AnalyzeResponse, CampaignResponse, CatalogueResponse, ChannelsResponse, OptionsResponse, ProfileResponse } from "@/api/types";
+import type { AuthResponse, AnalyzeResponse, CampaignResponse, CatalogueResponse, ChannelsResponse, DashboardResponse, OptionsResponse, ProfileResponse } from "@/api/types";
 
 import catalogueEmptyDb from "./catalogue-empty-db.json";
 import catalogueExcluded from "./catalogue-excluded.json";
 import catalogueSaved from "./catalogue-saved.json";
 import channels from "./channels.json";
+import dashboard from "./dashboard.json";
+import dashboardEmpty from "./dashboard-empty.json";
 import options from "./options.json";
 import profileNotSaved from "./profile-not-saved.json";
 import profileSaved from "./profile-saved.json";
@@ -31,6 +33,9 @@ import campaignRejected from "./strategy/campaign-rejected.json";
 import campaignUnavailable from "./strategy/campaign-unavailable.json";
 
 export const fixtures = {
+  /** Real answers of /api/dashboard/summary (backend TestClient, temporary databases). */
+  dashboard: dashboard as unknown as DashboardResponse,
+  dashboardEmpty: dashboardEmpty as unknown as DashboardResponse,
   options: options as OptionsResponse,
   profileNotSaved: profileNotSaved as ProfileResponse,
   profileSaved: profileSaved as ProfileResponse,

@@ -42,6 +42,7 @@ export function useSaveBusinessProfile() {
         client.invalidateQueries({ queryKey: queryKeys.business.profile }),
         client.invalidateQueries({ queryKey: queryKeys.business.channels }),
         client.invalidateQueries({ queryKey: queryKeys.strategy.all }),
+        client.invalidateQueries({ queryKey: queryKeys.dashboard }),
       ]);
     },
   });
@@ -65,6 +66,7 @@ export function useSaveBusinessCatalogue() {
       await Promise.all([
         client.invalidateQueries({ queryKey: ["business", "catalogue"] }),
         client.invalidateQueries({ queryKey: queryKeys.strategy.all }),
+        client.invalidateQueries({ queryKey: queryKeys.dashboard }),
       ]);
     },
   });

@@ -1,0 +1,35 @@
+{
+ "status": "ok",
+ "profile": {
+  "state": "not_saved",
+  "business_name": null,
+  "business_type": null,
+  "sector": null,
+  "city": null,
+  "description": null,
+  "objectives": [],
+  "channels": null,
+  "preferred_language": null,
+  "missing_information": [],
+  "updated_at": null
+ },
+ "catalogue": {
+  "saved_products": 0,
+  "products": [],
+  "total_stock": null,
+  "out_of_stock": [],
+  "incomplete_products": 0,
+  "with_instagram_statistics": 0
+ },
+ "copilot": {
+  "conversations": 0,
+  "messages": 0,
+  "last_conversation_title": null,
+  "last_activity_at": null
+ },
+ "strategy": {
+  "campaign_generation": "not_configured",
+  "analysis_stored": false
+ },
+ "error": null
+}

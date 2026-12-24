@@ -50,3 +50,7 @@ export type AuthUser = Schemas["AuthUser"];
 export type AuthErrorCode = Schemas["AuthError"]["code"];
 export type RegisterInput = Schemas["RegisterInput"];
 export type LoginInput = Schemas["LoginInput"];
+
+// Dashboard (/api/dashboard/summary): read-only overview of the connected shop
+export type DashboardResponse = Schemas["DashboardResponse"];
+export type DashboardProduct = Schemas["DashboardProduct"];

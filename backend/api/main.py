@@ -23,7 +23,11 @@ from fastapi.responses import JSONResponse
 from .dependencies import SESSION_COOKIE, NotAuthenticated
 from .routes.auth import UNAUTHORIZED, _clear_session
 from .routes.auth import router as auth_router
+from copilot.api.copilot import CopilotError
+from copilot.api.copilot import router as copilot_router
+
 from .routes.business import router as business_router
+from .routes.dashboard import router as dashboard_router
 from .routes.strategy import router as strategy_router
 from .settings import ROOT, Settings, settings_from_env
 
@@ -55,6 +59,11 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         return _error(422, "invalid_request", "Requête invalide : vérifiez les paramètres.",
                       ".".join(location) or None)
 
+    @app.exception_handler(CopilotError)
+    async def copilot_error(request: Request, error: CopilotError):
+        # Marketing Copilot (Partie 2): its errors in the ShopPilot envelope.
+        return _error(error.status, error.code, error.message)
+
     @app.exception_handler(NotAuthenticated)
     async def not_authenticated(request: Request, error: NotAuthenticated):
         response = _error(401, "unauthorized", UNAUTHORIZED)
@@ -81,5 +90,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(strategy_router)
     app.include_router(business_router)
     app.include_router(auth_router)
+    app.include_router(copilot_router)  # Marketing Copilot (Partie 2, feature/chatbot)
+    app.include_router(dashboard_router)  # Vue d'ensemble, lecture seule
     return app
 

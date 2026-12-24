@@ -40,6 +40,7 @@ describe("Landing Page", () => {
     });
     expect(PRODUCT_MODULES.filter((m) => m.status === "available").map((m) => m.title)).toEqual([
       "Business Management",
+      "Marketing Copilot",
       "Strategy Lab",
     ]);
   });

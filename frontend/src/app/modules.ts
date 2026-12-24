@@ -29,7 +29,7 @@ export interface NavItem {
 export const NAV_ITEMS: readonly NavItem[] = [
   { id: "dashboard", label: "Dashboard", path: "/app", icon: LayoutDashboard, status: "available", end: true },
   { id: "business", label: "Ma boutique", path: "/app/business", icon: Store, status: "available" },
-  { id: "copilot", label: "Marketing Copilot", path: "/app/copilot", icon: Bot, status: "soon" },
+  { id: "copilot", label: "Marketing Copilot", path: "/app/copilot", icon: Bot, status: "available" },
   { id: "strategy", label: "Strategy Lab", path: "/app/strategy", icon: Target, status: "available" },
   { id: "creative", label: "Creative Studio", path: "/app/creative", icon: Palette, status: "soon" },
   { id: "ml-xai", label: "ML + XAI", path: "/app/ml-xai", icon: BrainCircuit, status: "soon" },
@@ -59,7 +59,7 @@ export const PRODUCT_MODULES: readonly ProductModule[] = [
     title: "Marketing Copilot",
     description: "Comprendre les besoins marketing grâce à une conversation intelligente.",
     icon: Bot,
-    status: "soon",
+    status: "available",
   },
   {
     id: "strategy",

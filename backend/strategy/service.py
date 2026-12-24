@@ -170,7 +170,7 @@ def generate_campaign(request: CampaignRequest | dict | None = None, *, db_path,
     if gemini_client is None and generator is None:
         return CampaignResponse(status="ok", report_id=report_id, campaign=StrategyCampaign(
             status="unavailable", report_id=report_id, error_type="not_configured",
-            message="La génération de campagne n'est pas configurée (clé Gemini absente)."))
+            message="La génération de campagne n'est pas configurée : GEMINI_API_KEY est absente de backend/.env. Ajoutez-la puis redémarrez l'API."))
     outcome = None
     if request.use_insights:
         from .insights import generate_insights

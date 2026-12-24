@@ -4,3 +4,9 @@
 # installed for Streamlit (starlette 1.10.0, pydantic 2.14.4) satisfy it, nothing else changes.
 fastapi==0.168.4
 uvicorn==0.58.0
+# Marketing Copilot (Partie 2, feature/chatbot): versions of chatbot/backend/requirements.txt,
+# checked on Python 3.12 (win_amd64 wheels) with the pins above. faiss-cpu and pypdf are
+# imported by its retrieval services (RAG, enabled in a later phase).
+httpx2==2.18.1
+faiss-cpu==1.16.1
+pypdf==7.4.1

@@ -1,10 +1,10 @@
 import "@testing-library/jest-dom/vitest";
-import { cleanup } from "@testing-library/react";
+import { cleanup, configure } from "@testing-library/react";
 import { afterEach, beforeEach, vi } from "vitest";
 
 import { AxiosError } from "axios";
 
-import { fetchCurrentUser } from "@/api/auth";
+import { fetchCurrentUser, login, logout, register } from "@/api/auth";
 import { http } from "@/api/client";
 import { fetchHealth } from "@/api/health";
 import { clone, fixtures } from "@/test/fixtures";
@@ -22,7 +22,15 @@ vi.mock("@/api/health", async (importOriginal) => ({
 // render as for a connected merchant. Auth tests override it (no session, pending, errors).
 vi.mock("@/api/auth", () => ({ fetchCurrentUser: vi.fn(), login: vi.fn(), register: vi.fn(), logout: vi.fn() }));
 
+// The private pages are lazy routes: their first load (module transform) can take more than the
+// default 1 s of findBy/waitFor on a slower machine (Windows, parallel workers). Waits still end as
+// soon as the element appears; only the upper bound changes.
+configure({ asyncUtilTimeout: 5_000 });
+
 beforeEach(() => {
+  // Full reset first: a one-time answer (mockRejectedValueOnce…) left unused by a test that failed or
+  // timed out must never leak into the next test, whatever the order of the tests.
+  for (const mock of [fetchHealth, fetchCurrentUser, login, register, logout]) vi.mocked(mock).mockReset();
   vi.mocked(fetchHealth).mockRejectedValue(new Error("offline"));
   vi.mocked(fetchCurrentUser).mockResolvedValue(clone(fixtures.auth.me).user!);
 });

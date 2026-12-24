@@ -308,6 +308,9 @@ class ApiTests(unittest.TestCase):
                          ["/api/auth/login", "/api/auth/logout", "/api/auth/me", "/api/auth/register",
                           "/api/business/catalogue", "/api/business/channels",
                           "/api/business/options", "/api/business/profile",
+                          "/api/copilot/conversations",
+                          "/api/copilot/conversations/{conversation_id}/messages",
+                          "/api/dashboard/summary",
                           "/api/strategy/analyze", "/api/strategy/campaign", "/health"])
         week = spec["components"]["schemas"]["AnalyzeOptions"]["properties"]["simulation_week"]
         self.assertEqual(week["enum"], ["2018-06-16", "2018-06-23"])

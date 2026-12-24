@@ -214,6 +214,37 @@ def _saved_rows(db_path, product_ids) -> dict:
     return storage.load_inventory(product_ids, path)
 
 
+def saved_products(db_path) -> tuple[dict, ...]:
+    """All products saved by the merchant (product_inventory), read-only, sorted by name.
+
+    Only merchant-entered values: no Olist simulation is run and no Olist price is used.
+    Shared by the Dashboard and the Marketing Copilot (one source for the saved catalogue).
+    """
+    path = Path(db_path)
+    if not path.is_file():
+        return ()
+    with closing(sqlite3.connect(f"{path.resolve().as_uri()}?mode=ro", uri=True)) as connection:
+        connection.row_factory = sqlite3.Row
+        table = connection.execute(
+            "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'product_inventory'"
+        ).fetchone()
+        if table is None:
+            return ()
+        rows = connection.execute(
+            """SELECT product_id, name, stock_quantity, price, category, instagram_views,
+                      instagram_likes, instagram_comments, instagram_shares, updated_at
+               FROM product_inventory ORDER BY name COLLATE NOCASE, product_id""").fetchall()
+    return tuple(dict(row) for row in rows)
+
+
+def engagement_rate(row: dict) -> float | None:
+    """Ma boutique's engagement rate (inventory.parse_inventory_rows), None when not computable."""
+    try:
+        return parse_inventory_rows([row])[0].engagement_score
+    except (ValueError, TypeError):
+        return None
+
+
 def _count(value):
     return value if isinstance(value, int) and not isinstance(value, bool) else None
 

@@ -1,0 +1,66 @@
+/* Marketing Copilot (Partie 2) : base visuelle de son application (chatbot/frontend/src/App.css et
+   index.css, feature/chatbot b8861c0), limitée à la page du Copilot et reliée aux couleurs ShopPilot
+   (clair et sombre). copilot.css reste inchangé. */
+.copilot-scope {
+  --ink: var(--foreground);
+  --text: var(--foreground);
+  --muted: var(--muted-foreground);
+  --violet: var(--primary);
+  --tint: var(--accent);
+  --line: var(--border);
+  --danger: var(--danger, #b42340);
+  --bar: 4rem;
+  color: var(--foreground);
+}
+.copilot-scope .copilot { height: calc(100dvh - var(--bar) - 7rem); }
+.copilot-scope h1 { font-size: clamp(24px, 2.2vw, 28px); font-weight: 600; letter-spacing: -.02em; }
+.copilot-scope h2 { font-size: 17px; font-weight: 600; }
+.copilot-scope .page-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+.copilot-scope .page-heading p { color: var(--muted); margin-top: 7px; }
+.copilot-scope .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.copilot-scope .avatar, .copilot-scope .tile {
+  display: inline-grid; place-items: center; background: var(--tint); color: var(--violet);
+  width: 37px; height: 37px; border-radius: 10px; flex: none;
+}
+.copilot-scope .avatar { font-size: 17px; font-weight: 650; width: 39px; height: 39px; border-radius: 50%; }
+.copilot-scope .icon-button {
+  display: inline-grid; place-items: center; width: 34px; height: 34px; flex: none;
+  border-radius: 8px; color: var(--muted);
+}
+.copilot-scope .icon-button:hover { color: var(--violet); background: var(--tint); }
+.copilot-scope .card {
+  border: 1px solid var(--line); border-radius: 16px; background: var(--card);
+  box-shadow: 0 2px 5px #27224c04, 0 1px 2px #27224c04;
+}
+.copilot-scope .button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 0 17px;
+  min-height: 42px; border-radius: 9px; border: 1px solid var(--line); background: var(--card);
+  color: var(--text); font-size: 14px; font-weight: 600; white-space: nowrap;
+  transition: background .15s, border-color .15s, box-shadow .15s;
+}
+.copilot-scope .button.primary { background: var(--violet); border-color: var(--violet); color: var(--primary-foreground); padding-inline: 21px; }
+.copilot-scope .button.primary:not(:disabled):hover { background: var(--primary-hover, var(--violet)); }
+.copilot-scope button:disabled { cursor: wait; opacity: .68; }
+.copilot-scope .future, .copilot-scope .load-state {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 60px 23px; gap: 14px; text-align: center;
+}
+.copilot-scope .future p, .copilot-scope .load-state p { max-width: 460px; color: var(--muted); }
+.copilot-scope .future .tile { height: 60px; width: 60px; border-radius: 16px; }
+.copilot-scope .spinner {
+  width: 18px; height: 18px; border: 2px solid currentColor; border-right-color: transparent;
+  border-radius: 50%; animation: copilot-spin .75s linear infinite;
+}
+@keyframes copilot-spin { to { transform: rotate(360deg); } }
+.copilot-scope .error-banner { display: flex; align-items: center; gap: 10px; color: var(--danger); }
+.copilot-scope .error-banner button { margin-left: auto; font-weight: 600; text-decoration: underline; }
+.copilot-scope .language-select { font-size: 13px; color: var(--muted); }
+.copilot-scope .chat-toolbar-link { display: inline-flex; align-items: center; gap: 8px; }
+.copilot-scope dialog {
+  padding: 0; border: none; width: min(570px, 94vw); max-height: 88dvh; border-radius: 18px;
+  color: var(--ink); background: var(--card); box-shadow: 0 16px 70px #16132e2b;
+}
+.copilot-scope dialog::backdrop { background: #16133255; backdrop-filter: blur(3px); }
+.copilot-scope .dialog-body { padding: 25px 28px; }
+.copilot-scope .dialog-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+@media (prefers-reduced-motion: reduce) { .copilot-scope .spinner { animation-duration: .01ms; } }

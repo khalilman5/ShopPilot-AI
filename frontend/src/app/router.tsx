@@ -36,7 +36,7 @@ export const routes: RouteObject[] = [
     children: [
       { index: true, lazy: async () => ({ Component: (await import("@/features/dashboard/dashboard-page")).DashboardPage }) },
       { path: "business", lazy: async () => ({ Component: (await import("@/features/business/business-page")).BusinessPage }) },
-      { path: "copilot", lazy: () => comingSoon("copilot") },
+      { path: "copilot", lazy: async () => ({ Component: (await import("@/features/copilot/copilot-page")).CopilotPage }) },
       { path: "strategy", lazy: async () => ({ Component: (await import("@/features/strategy/strategy-page")).StrategyPage }) },
       { path: "creative", lazy: () => comingSoon("creative") },
       { path: "ml-xai", lazy: () => comingSoon("ml-xai") },

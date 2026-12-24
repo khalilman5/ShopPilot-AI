@@ -1,0 +1,73 @@
+{
+ "status": "ok",
+ "profile": {
+  "state": "saved",
+  "business_name": "Boutique Amal",
+  "business_type": "Boutique de mode",
+  "sector": null,
+  "city": "Berkane",
+  "description": null,
+  "objectives": [
+   "Augmenter les ventes",
+   "Déstocker"
+  ],
+  "channels": [
+   "Instagram",
+   "WhatsApp Business"
+  ],
+  "preferred_language": "Français",
+  "missing_information": [
+   "secteur",
+   "description",
+   "clientèle visée"
+  ],
+  "updated_at": "2026-12-23 22:21:19"
+ },
+ "catalogue": {
+  "saved_products": 2,
+  "products": [
+   {
+    "name": "lip gloss",
+    "price": 96.0,
+    "stock_quantity": 166,
+    "instagram_views": 300,
+    "instagram_likes": 55,
+    "instagram_comments": 20,
+    "instagram_shares": 15,
+    "engagement_rate": 30.0,
+    "missing": []
+   },
+   {
+    "name": "Produit concealer",
+    "price": null,
+    "stock_quantity": 0,
+    "instagram_views": null,
+    "instagram_likes": null,
+    "instagram_comments": null,
+    "instagram_shares": null,
+    "engagement_rate": null,
+    "missing": [
+     "prix",
+     "statistiques Instagram"
+    ]
+   }
+  ],
+  "total_stock": 166,
+  "out_of_stock": [
+   "Produit concealer"
+  ],
+  "incomplete_products": 1,
+  "with_instagram_statistics": 1
+ },
+ "copilot": {
+  "conversations": 1,
+  "messages": 2,
+  "last_conversation_title": "Idées pour le lip gloss",
+  "last_activity_at": "2026-12-23T22:21:19.542225+00:00"
+ },
+ "strategy": {
+  "campaign_generation": "configured",
+  "analysis_stored": false
+ },
+ "error": null
+}

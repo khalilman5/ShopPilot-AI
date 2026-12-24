@@ -1507,6 +1507,26 @@
     "title": "ChannelsResponse",
     "type": "object"
    },
+   "ChatTurn": {
+    "properties": {
+     "assistant": {
+      "$ref": "#/components/schemas/Message"
+     },
+     "conversation": {
+      "$ref": "#/components/schemas/Conversation"
+     },
+     "user": {
+      "$ref": "#/components/schemas/Message"
+     }
+    },
+    "required": [
+     "conversation",
+     "user",
+     "assistant"
+    ],
+    "title": "ChatTurn",
+    "type": "object"
+   },
    "Choice": {
     "additionalProperties": false,
     "properties": {
@@ -1759,6 +1779,493 @@
      "contribution"
     ],
     "title": "Contribution",
+    "type": "object"
+   },
+   "Conversation": {
+    "properties": {
+     "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+     },
+     "id": {
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+     },
+     "profile_id": {
+      "format": "uuid",
+      "title": "Profile Id",
+      "type": "string"
+     },
+     "title": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Title"
+     },
+     "updated_at": {
+      "format": "date-time",
+      "title": "Updated At",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "profile_id",
+     "title",
+     "created_at",
+     "updated_at"
+    ],
+    "title": "Conversation",
+    "type": "object"
+   },
+   "ConversationCreate": {
+    "additionalProperties": false,
+    "properties": {
+     "title": {
+      "anyOf": [
+       {
+        "maxLength": 100,
+        "minLength": 1,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Title"
+     }
+    },
+    "title": "ConversationCreate",
+    "type": "object"
+   },
+   "DashboardCatalogue": {
+    "additionalProperties": false,
+    "properties": {
+     "incomplete_products": {
+      "title": "Incomplete Products",
+      "type": "integer"
+     },
+     "out_of_stock": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Out Of Stock",
+      "type": "array"
+     },
+     "products": {
+      "items": {
+       "$ref": "#/components/schemas/DashboardProduct"
+      },
+      "title": "Products",
+      "type": "array"
+     },
+     "saved_products": {
+      "title": "Saved Products",
+      "type": "integer"
+     },
+     "total_stock": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Total Stock"
+     },
+     "with_instagram_statistics": {
+      "title": "With Instagram Statistics",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "saved_products",
+     "products",
+     "total_stock",
+     "out_of_stock",
+     "incomplete_products",
+     "with_instagram_statistics"
+    ],
+    "title": "DashboardCatalogue",
+    "type": "object"
+   },
+   "DashboardCopilot": {
+    "additionalProperties": false,
+    "properties": {
+     "conversations": {
+      "title": "Conversations",
+      "type": "integer"
+     },
+     "last_activity_at": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Last Activity At"
+     },
+     "last_conversation_title": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Last Conversation Title"
+     },
+     "messages": {
+      "title": "Messages",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "conversations",
+     "messages"
+    ],
+    "title": "DashboardCopilot",
+    "type": "object"
+   },
+   "DashboardProduct": {
+    "additionalProperties": false,
+    "properties": {
+     "engagement_rate": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Engagement Rate"
+     },
+     "instagram_comments": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Instagram Comments"
+     },
+     "instagram_likes": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Instagram Likes"
+     },
+     "instagram_shares": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Instagram Shares"
+     },
+     "instagram_views": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Instagram Views"
+     },
+     "missing": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Missing",
+      "type": "array"
+     },
+     "name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Name"
+     },
+     "price": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Price"
+     },
+     "stock_quantity": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Stock Quantity"
+     }
+    },
+    "required": [
+     "name",
+     "price",
+     "stock_quantity",
+     "instagram_views",
+     "instagram_likes",
+     "instagram_comments",
+     "instagram_shares",
+     "engagement_rate",
+     "missing"
+    ],
+    "title": "DashboardProduct",
+    "type": "object"
+   },
+   "DashboardProfile": {
+    "additionalProperties": false,
+    "properties": {
+     "business_name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Business Name"
+     },
+     "business_type": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Business Type"
+     },
+     "channels": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Channels"
+     },
+     "city": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "City"
+     },
+     "description": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Description"
+     },
+     "missing_information": {
+      "default": [],
+      "items": {
+       "type": "string"
+      },
+      "title": "Missing Information",
+      "type": "array"
+     },
+     "objectives": {
+      "default": [],
+      "items": {
+       "type": "string"
+      },
+      "title": "Objectives",
+      "type": "array"
+     },
+     "preferred_language": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Preferred Language"
+     },
+     "sector": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Sector"
+     },
+     "state": {
+      "enum": [
+       "saved",
+       "not_saved",
+       "unreadable"
+      ],
+      "title": "State",
+      "type": "string"
+     },
+     "updated_at": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Updated At"
+     }
+    },
+    "required": [
+     "state"
+    ],
+    "title": "DashboardProfile",
+    "type": "object"
+   },
+   "DashboardResponse": {
+    "additionalProperties": false,
+    "properties": {
+     "catalogue": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/DashboardCatalogue"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "copilot": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/DashboardCopilot"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "error": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/ServiceError"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "profile": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/DashboardProfile"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "status": {
+      "enum": [
+       "ok",
+       "error"
+      ],
+      "title": "Status",
+      "type": "string"
+     },
+     "strategy": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/DashboardStrategy"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "required": [
+     "status"
+    ],
+    "title": "DashboardResponse",
+    "type": "object"
+   },
+   "DashboardStrategy": {
+    "additionalProperties": false,
+    "properties": {
+     "analysis_stored": {
+      "default": false,
+      "title": "Analysis Stored",
+      "type": "boolean"
+     },
+     "campaign_generation": {
+      "enum": [
+       "configured",
+       "not_configured"
+      ],
+      "title": "Campaign Generation",
+      "type": "string"
+     }
+    },
+    "required": [
+     "campaign_generation"
+    ],
+    "title": "DashboardStrategy",
     "type": "object"
    },
    "DataContext": {
@@ -2066,6 +2573,19 @@
      "content_use"
     ],
     "title": "Evidence",
+    "type": "object"
+   },
+   "HTTPValidationError": {
+    "properties": {
+     "detail": {
+      "items": {
+       "$ref": "#/components/schemas/ValidationError"
+      },
+      "title": "Detail",
+      "type": "array"
+     }
+    },
+    "title": "HTTPValidationError",
     "type": "object"
    },
    "Indicator": {
@@ -2437,6 +2957,77 @@
      "data_to_collect"
     ],
     "title": "MeasurementPlan",
+    "type": "object"
+   },
+   "Message": {
+    "properties": {
+     "content": {
+      "title": "Content",
+      "type": "string"
+     },
+     "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+     },
+     "id": {
+      "title": "Id",
+      "type": "integer"
+     },
+     "role": {
+      "enum": [
+       "user",
+       "assistant"
+      ],
+      "title": "Role",
+      "type": "string"
+     },
+     "sources": {
+      "items": {
+       "$ref": "#/components/schemas/Source"
+      },
+      "title": "Sources",
+      "type": "array"
+     }
+    },
+    "required": [
+     "id",
+     "role",
+     "content",
+     "created_at"
+    ],
+    "title": "Message",
+    "type": "object"
+   },
+   "MessageCreate": {
+    "additionalProperties": false,
+    "properties": {
+     "content": {
+      "maxLength": 2000,
+      "minLength": 1,
+      "title": "Content",
+      "type": "string"
+     },
+     "response_language": {
+      "anyOf": [
+       {
+        "enum": [
+         "French",
+         "English"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Response Language"
+     }
+    },
+    "required": [
+     "content"
+    ],
+    "title": "MessageCreate",
     "type": "object"
    },
    "MissingItem": {
@@ -3702,6 +4293,51 @@
     "title": "ServiceError",
     "type": "object"
    },
+   "Source": {
+    "properties": {
+     "chunk_id": {
+      "title": "Chunk Id",
+      "type": "integer"
+     },
+     "document_id": {
+      "format": "uuid",
+      "title": "Document Id",
+      "type": "string"
+     },
+     "name": {
+      "title": "Name",
+      "type": "string"
+     },
+     "page": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Page"
+     },
+     "scope": {
+      "enum": [
+       "shared",
+       "private"
+      ],
+      "title": "Scope",
+      "type": "string"
+     }
+    },
+    "required": [
+     "document_id",
+     "name",
+     "scope",
+     "page",
+     "chunk_id"
+    ],
+    "title": "Source",
+    "type": "object"
+   },
    "Strategy": {
     "additionalProperties": false,
     "properties": {
@@ -4599,6 +5235,46 @@
     "title": "Validation",
     "type": "object"
    },
+   "ValidationError": {
+    "properties": {
+     "ctx": {
+      "title": "Context",
+      "type": "object"
+     },
+     "input": {
+      "title": "Input"
+     },
+     "loc": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "integer"
+        }
+       ]
+      },
+      "title": "Location",
+      "type": "array"
+     },
+     "msg": {
+      "title": "Message",
+      "type": "string"
+     },
+     "type": {
+      "title": "Error Type",
+      "type": "string"
+     }
+    },
+    "required": [
+     "loc",
+     "msg",
+     "type"
+    ],
+    "title": "ValidationError",
+    "type": "object"
+   },
    "strategy__brief__ScheduleItem": {
     "additionalProperties": false,
     "properties": {
@@ -5202,6 +5878,209 @@
     "summary": "Write Profile",
     "tags": [
      "business"
+    ]
+   }
+  },
+  "/api/copilot/conversations": {
+   "get": {
+    "operationId": "list_conversations_api_copilot_conversations_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/Conversation"
+         },
+         "title": "Response List Conversations Api Copilot Conversations Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "List Conversations",
+    "tags": [
+     "Marketing Copilot"
+    ]
+   },
+   "post": {
+    "operationId": "create_conversation_api_copilot_conversations_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ConversationCreate"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Conversation"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Create Conversation",
+    "tags": [
+     "Marketing Copilot"
+    ]
+   }
+  },
+  "/api/copilot/conversations/{conversation_id}/messages": {
+   "get": {
+    "operationId": "get_messages_api_copilot_conversations__conversation_id__messages_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "conversation_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Conversation Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/Message"
+         },
+         "title": "Response Get Messages Api Copilot Conversations  Conversation Id  Messages Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Get Messages",
+    "tags": [
+     "Marketing Copilot"
+    ]
+   },
+   "post": {
+    "operationId": "send_message_api_copilot_conversations__conversation_id__messages_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "conversation_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Conversation Id",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/MessageCreate"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ChatTurn"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Send Message",
+    "tags": [
+     "Marketing Copilot"
+    ]
+   }
+  },
+  "/api/dashboard/summary": {
+   "get": {
+    "operationId": "summary_api_dashboard_summary_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/DashboardResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/UnauthorizedResponse"
+        }
+       }
+      },
+      "description": "unauthorized : aucune session valide (seulement quand l'authentification est activée)."
+     },
+     "500": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/DashboardResponse"
+        }
+       }
+      },
+      "description": "internal_error : lecture impossible."
+     }
+    },
+    "summary": "Summary",
+    "tags": [
+     "dashboard"
     ]
    }
   },

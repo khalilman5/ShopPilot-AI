@@ -33,7 +33,7 @@
   "insights_used": false,
   "validation": null,
   "issues": [],
-  "message": "La génération de campagne n'est pas configurée (clé Gemini absente).",
+  "message": "La génération de campagne n'est pas configurée : GEMINI_API_KEY est absente de backend/.env. Ajoutez-la puis redémarrez l'API.",
   "error_type": "not_configured",
   "attempts": 0
  },

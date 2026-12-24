@@ -1,6 +1,7 @@
 /** TanStack Query keys, one per backend resource (see backend/docs). */
 export const queryKeys = {
   health: ["health"] as const,
+  dashboard: ["dashboard"] as const,
   auth: { me: ["auth", "me"] as const },
   business: {
     options: ["business", "options"] as const,

@@ -154,6 +154,59 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/copilot/conversations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Conversations */
+        get: operations["list_conversations_api_copilot_conversations_get"];
+        put?: never;
+        /** Create Conversation */
+        post: operations["create_conversation_api_copilot_conversations_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/copilot/conversations/{conversation_id}/messages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Messages */
+        get: operations["get_messages_api_copilot_conversations__conversation_id__messages_get"];
+        put?: never;
+        /** Send Message */
+        post: operations["send_message_api_copilot_conversations__conversation_id__messages_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/dashboard/summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Summary */
+        get: operations["summary_api_dashboard_summary_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/strategy/analyze": {
         parameters: {
             query?: never;
@@ -712,6 +765,12 @@ export interface components {
              */
             status: "ok" | "error";
         };
+        /** ChatTurn */
+        ChatTurn: {
+            assistant: components["schemas"]["Message"];
+            conversation: components["schemas"]["Conversation"];
+            user: components["schemas"]["Message"];
+        };
         /** Choice */
         Choice: {
             /** Label */
@@ -795,6 +854,143 @@ export interface components {
             value_used: number;
             /** Weight */
             weight: number;
+        };
+        /** Conversation */
+        Conversation: {
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Profile Id
+             * Format: uuid
+             */
+            profile_id: string;
+            /** Title */
+            title: string | null;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+        };
+        /** ConversationCreate */
+        ConversationCreate: {
+            /** Title */
+            title?: string | null;
+        };
+        /** DashboardCatalogue */
+        DashboardCatalogue: {
+            /** Incomplete Products */
+            incomplete_products: number;
+            /** Out Of Stock */
+            out_of_stock: string[];
+            /** Products */
+            products: components["schemas"]["DashboardProduct"][];
+            /** Saved Products */
+            saved_products: number;
+            /** Total Stock */
+            total_stock: number | null;
+            /** With Instagram Statistics */
+            with_instagram_statistics: number;
+        };
+        /** DashboardCopilot */
+        DashboardCopilot: {
+            /** Conversations */
+            conversations: number;
+            /** Last Activity At */
+            last_activity_at?: string | null;
+            /** Last Conversation Title */
+            last_conversation_title?: string | null;
+            /** Messages */
+            messages: number;
+        };
+        /** DashboardProduct */
+        DashboardProduct: {
+            /** Engagement Rate */
+            engagement_rate: number | null;
+            /** Instagram Comments */
+            instagram_comments: number | null;
+            /** Instagram Likes */
+            instagram_likes: number | null;
+            /** Instagram Shares */
+            instagram_shares: number | null;
+            /** Instagram Views */
+            instagram_views: number | null;
+            /** Missing */
+            missing: string[];
+            /** Name */
+            name: string | null;
+            /** Price */
+            price: number | null;
+            /** Stock Quantity */
+            stock_quantity: number | null;
+        };
+        /** DashboardProfile */
+        DashboardProfile: {
+            /** Business Name */
+            business_name?: string | null;
+            /** Business Type */
+            business_type?: string | null;
+            /** Channels */
+            channels?: string[] | null;
+            /** City */
+            city?: string | null;
+            /** Description */
+            description?: string | null;
+            /**
+             * Missing Information
+             * @default []
+             */
+            missing_information: string[];
+            /**
+             * Objectives
+             * @default []
+             */
+            objectives: string[];
+            /** Preferred Language */
+            preferred_language?: string | null;
+            /** Sector */
+            sector?: string | null;
+            /**
+             * State
+             * @enum {string}
+             */
+            state: "saved" | "not_saved" | "unreadable";
+            /** Updated At */
+            updated_at?: string | null;
+        };
+        /** DashboardResponse */
+        DashboardResponse: {
+            catalogue?: components["schemas"]["DashboardCatalogue"] | null;
+            copilot?: components["schemas"]["DashboardCopilot"] | null;
+            error?: components["schemas"]["ServiceError"] | null;
+            profile?: components["schemas"]["DashboardProfile"] | null;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "ok" | "error";
+            strategy?: components["schemas"]["DashboardStrategy"] | null;
+        };
+        /** DashboardStrategy */
+        DashboardStrategy: {
+            /**
+             * Analysis Stored
+             * @default false
+             */
+            analysis_stored: boolean;
+            /**
+             * Campaign Generation
+             * @enum {string}
+             */
+            campaign_generation: "configured" | "not_configured";
         };
         /** DataContext */
         DataContext: {
@@ -906,6 +1102,11 @@ export interface components {
             subject: string;
             /** Value */
             value?: string | boolean | number | string[] | null;
+        };
+        /** HTTPValidationError */
+        HTTPValidationError: {
+            /** Detail */
+            detail?: components["schemas"]["ValidationError"][];
         };
         /** Indicator */
         Indicator: {
@@ -1024,6 +1225,32 @@ export interface components {
             /** Review Conditions */
             review_conditions: components["schemas"]["ReviewCondition"][];
             time_allocation: components["schemas"]["TimeAllocation"] | null;
+        };
+        /** Message */
+        Message: {
+            /** Content */
+            content: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Id */
+            id: number;
+            /**
+             * Role
+             * @enum {string}
+             */
+            role: "user" | "assistant";
+            /** Sources */
+            sources?: components["schemas"]["Source"][];
+        };
+        /** MessageCreate */
+        MessageCreate: {
+            /** Content */
+            content: string;
+            /** Response Language */
+            response_language?: ("French" | "English") | null;
         };
         /** MissingItem */
         MissingItem: {
@@ -1457,6 +1684,25 @@ export interface components {
             /** Message */
             message: string;
         };
+        /** Source */
+        Source: {
+            /** Chunk Id */
+            chunk_id: number;
+            /**
+             * Document Id
+             * Format: uuid
+             */
+            document_id: string;
+            /** Name */
+            name: string;
+            /** Page */
+            page: number | null;
+            /**
+             * Scope
+             * @enum {string}
+             */
+            scope: "shared" | "private";
+        };
         /** Strategy */
         Strategy: {
             /** Campaign Angle */
@@ -1774,6 +2020,19 @@ export interface components {
             checked_by: "verifier_campagne";
             /** Checks Passed */
             checks_passed: boolean;
+        };
+        /** ValidationError */
+        ValidationError: {
+            /** Context */
+            ctx?: Record<string, never>;
+            /** Input */
+            input?: unknown;
+            /** Location */
+            loc: (string | number)[];
+            /** Message */
+            msg: string;
+            /** Error Type */
+            type: string;
         };
         /** ScheduleItem */
         strategy__brief__ScheduleItem: {
@@ -2214,6 +2473,163 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ProfileResponse"];
+                };
+            };
+        };
+    };
+    list_conversations_api_copilot_conversations_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Conversation"][];
+                };
+            };
+        };
+    };
+    create_conversation_api_copilot_conversations_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ConversationCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Conversation"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_messages_api_copilot_conversations__conversation_id__messages_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                conversation_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Message"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    send_message_api_copilot_conversations__conversation_id__messages_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                conversation_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MessageCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChatTurn"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    summary_api_dashboard_summary_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DashboardResponse"];
+                };
+            };
+            /** @description unauthorized : aucune session valide (seulement quand l'authentification est activée). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UnauthorizedResponse"];
+                };
+            };
+            /** @description internal_error : lecture impossible. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DashboardResponse"];
                 };
             };
         };

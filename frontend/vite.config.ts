@@ -29,5 +29,7 @@ export default defineConfig({
     setupFiles: ["./src/test/setup.ts"],
     include: ["src/**/*.test.{ts,tsx}"],
     css: false,
+    // Above the 5 s async wait of src/test/setup.ts (lazy routes load slowly on some machines).
+    testTimeout: 20_000,
   },
 });

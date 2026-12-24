@@ -7,10 +7,10 @@ its own Python environment and its own documentation.
 | Part | Folder | Contribution | Status |
 | --- | --- | --- | --- |
 | 1 · Business Management (profile, catalogue, SQLite) | `backend/` | Our contribution | Implemented (Streamlit UI and React interface) |
-| 2 · LLM component | — | Future coordination | Contract only: `backend/docs/LLM_PROVIDER_CONTRACT.md` |
+| 2 · Marketing Copilot (chat with a local Ollama model, history, grounding rules; RAG code included, not yet enabled) | `backend/copilot/`, `frontend/src/features/copilot/` | roumaissaeeljzr-pixel (branch `feature/chatbot`, `b8861c0`), integrated by us | MVP integrated: see `backend/copilot/README.md` |
 | 3 · Strategy Lab / Strategy Agent (scoring, channels, plan, AI explanations, guided campaign, FastAPI) | `backend/` | Our contribution | Implemented |
 | 4 · Creative Studio | — | Future coordination | Contract only: `backend/docs/CAMPAIGN_BRIEF.md` (CampaignBrief v1.0) |
-| Frontend (React) · Landing Page, accounts, Ma boutique, Strategy Lab | `frontend/` | Our contribution | Implemented (other modules shown as "À venir") |
+| Frontend (React) · Landing Page, accounts, Ma boutique, Strategy Lab, Marketing Copilot page (chat components of `feature/chatbot`) | `frontend/` | Our contribution (Copilot components: roumaissaeeljzr-pixel) | Implemented (other modules shown as "À venir") |
 | 5 · ML / XAI / Inventory Intelligence (M5 forecast, SHAP, replenishment, Qwen advisor, Flask dashboard) | `predection model/m5/` | Khalil | Implemented |
 
 The two backends are independent. The Strategy Agent (`backend/`) uses its own Olist
@@ -20,11 +20,16 @@ simulation (`backend/olist_simulation/`) and does not call the M5 model of Part 
 
 - **Accounts**: registration, login, logout and a session kept across page reloads
   (HttpOnly cookie). Each account has its own shop when authentication is enabled (see below).
+- **Dashboard**: a read-only overview of the connected shop (`GET /api/dashboard/summary`): profile,
+  saved catalogue (prices, stocks), Instagram statistics typed in Ma boutique, Copilot activity
+  and whether campaign generation is configured. It never shows Olist simulated sales.
 - **Ma boutique**: the shop profile and the product catalogue.
 - **Strategy Lab** (Strategy Agent): diagnosis, product ranking, channels, recommendations,
   optional AI explanations and a 7-day Instagram campaign (Gemini, needs `GEMINI_API_KEY`).
-- Not integrated in the React interface: the Marketing Copilot (branch `feature/chatbot`),
-  Creative Studio, ML + XAI (Part 5 runs on its own, see below) and Learning Loop. The interface
+- **Marketing Copilot** (Part 2): marketing questions answered by a local Ollama model
+  (`qwen3:4b` by default, `ollama pull qwen3:4b`), based on the Ma boutique profile (never the
+  budget), with saved conversations per account. Documents and the knowledge base come later.
+- Not integrated in the React interface: Creative Studio, ML + XAI (Part 5 runs on its own, see below) and Learning Loop. The interface
   shows them as "À venir", without any interaction.
 - Sales figures come from a simulation built on public Olist data, never from a real shop.
 
@@ -57,6 +62,11 @@ copy .env.example .env    # then put your own GEMINI_API_KEY in .env (never comm
 .\.venv-fix\Scripts\python.exe -m uvicorn api.main:create_app --factory --host 127.0.0.1 --port 8000   # API
 .\.venv-fix\Scripts\python.exe scripts\smoke_gemini.py                                  # real Gemini check
 ```
+
+**Check the configuration** with `GET http://127.0.0.1:8000/health`: `"llm": "configured"` means
+the API found `GEMINI_API_KEY`, `"authentication": "enabled"` means each account has its own shop.
+The key must be in `backend/.env` (the folder you start the API from): a `.env` elsewhere, for
+example next to `.venv-fix`, is not read. Restart the API after changing `.env`.
 
 ### Authentication (`SHOPPILOT_AUTH`)
 
